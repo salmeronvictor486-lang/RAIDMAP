@@ -19,7 +19,8 @@ Atajos: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `P` mi posición, `V` 
 ## Publicarlo en GitHub Pages
 
 1. **Settings → Pages → Source: GitHub Actions**. Con una cuenta gratuita el repositorio tiene que ser público.
-2. Sube cualquier cambio a la rama por defecto o lanza a mano el flujo «Publicar RAIDMAP».
+2. **Settings → General → Default branch: `main`**. Si no, GitHub no ejecuta la actualización de cada 6 horas.
+3. Sube cualquier cambio a `main` o lanza a mano el flujo «Publicar RAIDMAP».
 
 El flujo vuelve a descargar los datos cada 6 horas.
 

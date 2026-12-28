@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   publicar:
-    if: github.ref_name == github.event.repository.default_branch
+    # El entorno github-pages rechaza las demás ramas.
+    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:

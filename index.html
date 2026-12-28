@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAIDMAP</title>
+<meta name="description" content="Mapas interactivos de Escape from Tarkov para usar en plena raid: salidas, jefes, loot, llaves y misiones según modo de juego y bando.">
+<meta name="theme-color" content="#0f1d1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/leaflet.css">
+<style>
+@font-face{font-family:"Sofia Sans Condensed";src:url(assets/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(assets/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{
+  color-scheme:dark;
+  --suelo:#0a1413;--panel:#0f1d1b;--panel2:#172a27;--linea:#28413d;--tinta:#eaf0ea;--tenue:#9db2ac;
+  --coral:#ff6247;--pmc:#4fe08d;--scav:#ff9d3b;--ambos:#46d3e6;--transito:#d08bff;--oro:#f3cf57;--mision:#fff36b;
+  --cond:"Sofia Sans Condensed","Arial Narrow",sans-serif;--texto:"Sofia Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--suelo);color:var(--tinta);font:16px/1.4 var(--texto);display:grid;grid-template-columns:360px 1fr}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+svg.i{width:1.25em;height:1.25em;fill:currentColor;flex:none;display:block}
+h2{font:750 19px/1.1 var(--cond);margin:22px 0 8px;display:flex;align-items:baseline;gap:8px}
+h2 small{font:500 14px var(--texto);color:var(--tenue);margin-left:auto}
+p{margin:6px 0}a{color:inherit}
+.nota{color:var(--tenue);font-size:14px;line-height:1.35}
+[hidden]{display:none!important}
+
+/* ── Panel ─────────────────────────────── */
+#ui-panel{background:var(--panel);display:flex;flex-direction:column;height:100dvh;z-index:20;border-right:1px solid var(--linea)}
+#ui-cabeza{padding:14px 16px 12px;display:grid;gap:10px}
+#ui-mapa{display:flex;align-items:center;gap:8px;font:850 38px/.95 var(--cond);letter-spacing:-.01em;min-height:44px}
+#ui-mapa svg{width:28px;height:28px;color:var(--tenue);transition:transform .15s}
+#ui-mapa:hover svg{color:var(--tinta);transform:translateY(2px)}
+.seg{display:flex;background:var(--suelo);border-radius:9px;padding:3px}
+.seg button{flex:1;text-align:center;min-height:38px;border-radius:7px;font:650 17px var(--cond);color:var(--tenue);padding:0 6px;white-space:nowrap}
+.seg button:hover{color:var(--tinta)}
+.seg button[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
+.dos{display:grid;grid-template-columns:1.45fr 1fr;gap:8px}
+#ui-tabs{display:flex;border-block:1px solid var(--linea)}
+#ui-tabs button{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font:650 17px var(--cond);color:var(--tenue);box-shadow:inset 0 0 0 var(--coral)}
+#ui-tabs button:hover{color:var(--tinta)}
+#ui-tabs button[aria-selected=true]{color:var(--tinta);box-shadow:inset 0 -3px var(--coral)}
+#ui-cuerpo{overflow-y:auto;flex:1;padding:0 16px 24px;scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
+#ui-cuerpo>section>h2:first-child{margin-top:16px}
+#ui-asa{display:none}
+
+/* Reloj */
+#ui-reloj{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 0 12px;border-bottom:1px solid var(--linea)}
+#ui-tiempo{font:800 54px/.9 var(--cond);font-variant-numeric:tabular-nums}
+#ui-tiempo.corto{color:var(--coral)}
+#ui-reloj .botones{display:flex;gap:6px}
+.btn{min-height:44px;min-width:44px;padding:0 13px;border-radius:9px;background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;gap:7px;font:650 17px var(--cond)}
+.btn:hover{background:var(--linea)}
+.btn.fuerte{background:var(--coral);color:#230600}.btn.fuerte:hover{background:#ff7d66}
+.btn[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
+#ui-horas{grid-column:1/-1;color:var(--tenue);font-size:14px;font-variant-numeric:tabular-nums}
+#ui-horas b{color:var(--tinta);font-weight:600}
+#ui-barra{grid-column:1/-1;height:5px;border-radius:3px;background:var(--suelo);overflow:hidden}
+#ui-barra i{display:block;height:100%;background:var(--tinta);width:100%}
+
+/* Listas */
+.lista{display:grid;gap:2px;margin:0 -8px}
+.fila{display:grid;grid-template-columns:26px 1fr auto;gap:2px 9px;align-items:center;padding:7px 8px;border-radius:9px;width:100%;min-height:44px}
+.fila:hover{background:var(--panel2)}
+.fila .n{font-weight:600;line-height:1.2}.fila .s{grid-column:2/-1;color:var(--tenue);font-size:14px;line-height:1.3}
+.fila .v{font:700 17px var(--cond);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.fila .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:var(--suelo);background:var(--c,var(--tinta))}
+.fila .ic svg{width:18px;height:18px}
+.fila img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--panel2);box-shadow:0 0 0 2px var(--coral)}
+.fila img.obj{border-radius:5px;box-shadow:none;object-fit:contain}
+.flecha{display:inline-block;transition:transform .2s}
+.capa{grid-template-columns:26px 1fr auto 40px;cursor:pointer}
+.capa input{position:absolute;opacity:0;pointer-events:none}
+.capa .sw{width:40px;height:24px;border-radius:12px;background:var(--suelo);box-shadow:inset 0 0 0 1px var(--linea);position:relative}
+.capa .sw::after{content:"";position:absolute;inset:4px auto 4px 4px;width:16px;border-radius:50%;background:var(--tenue);transition:left .12s}
+.capa :checked~.sw{background:var(--tinta)}.capa :checked~.sw::after{left:20px;background:var(--suelo)}
+.capa :focus-visible~.sw{outline:2px solid var(--tinta);outline-offset:2px}
+.capa .v{color:var(--tenue)}
+.capa:has(input:not(:checked)) .ic,.capa:has(input:not(:checked)) img{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 11px 0 8px;border-radius:9px;background:var(--panel2);display:inline-flex;align-items:center;gap:6px;font:600 16px var(--cond);color:var(--tenue)}
+.chip svg{color:var(--c)}.chip:hover{color:var(--tinta)}
+.chip[aria-pressed=true]{background:var(--linea);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--c,var(--tinta))}
+.chip b{font-weight:500;color:var(--tenue)}
+.campo{width:100%;min-height:44px;border-radius:9px;background:var(--suelo);border:1px solid var(--linea);padding:0 12px}
+input[type=range]{width:100%;accent-color:var(--oro);height:30px}
+.mis{border-radius:9px}.mis[open]{background:var(--panel2);margin-block:4px}
+.mis summary{list-style:none;display:grid;grid-template-columns:44px 1fr auto;align-items:center;min-height:48px;cursor:pointer;padding-right:10px;border-radius:9px}
+.mis summary::-webkit-details-marker{display:none}.mis summary:hover{background:var(--panel2)}
+.mis .sigue{width:44px;height:48px;display:grid;place-items:center;color:var(--linea)}
+.mis .sigue:hover{color:var(--tenue)}.mis .sigue[aria-pressed=true]{color:var(--mision)}
+.mis .cont{padding:0 12px 12px 44px;font-size:15px}.mis ul{margin:0 0 10px;padding-left:16px}.mis li{margin:5px 0}
+.enlace{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+#ui-pie{color:var(--tenue);font-size:13px;margin-top:28px;border-top:1px solid var(--linea);padding-top:12px}
+
+/* ── Mapa ──────────────────────────────── */
+#ui-zona{position:relative;height:100dvh;overflow:hidden;background:var(--suelo)}
+#ui-lienzo{position:absolute;inset:0;background:var(--suelo);font:inherit;z-index:0}
+#ui-lienzo.colocar{cursor:crosshair}
+#ui-lienzo canvas{pointer-events:none}
+#ui-arriba{position:absolute;inset:12px 12px auto 12px;z-index:5;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#ui-arriba>*{pointer-events:auto}
+#ui-busca{position:relative;flex:0 1 340px}
+#ui-busca input{width:100%;height:46px;border-radius:11px;border:1px solid var(--linea);background:var(--panel);padding:0 40px 0 42px}
+#ui-busca>svg{position:absolute;left:12px;top:13px;color:var(--tenue)}
+#ui-busca kbd{position:absolute;right:11px;top:12px;font:600 14px/22px var(--texto);color:var(--tenue);border:1px solid var(--linea);border-radius:5px;padding:0 7px}
+#ui-busca input:focus~kbd{display:none}
+#ui-res{position:absolute;top:52px;left:0;right:0;background:var(--panel);border:1px solid var(--linea);border-radius:11px;padding:6px 14px;max-height:min(60dvh,460px);overflow:auto}
+#ui-pre{display:flex;gap:4px;background:var(--panel);border:1px solid var(--linea);border-radius:11px;padding:3px}
+#ui-pre button{min-height:38px;padding:0 12px;border-radius:8px;font:650 17px var(--cond);color:var(--tenue);white-space:nowrap}
+#ui-pre button:hover{color:var(--tinta)}#ui-pre button[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
+#ui-foco{position:absolute;top:68px;left:12px;z-index:4;background:var(--tinta);color:var(--suelo);border-radius:10px;display:flex;align-items:center;gap:8px;font-weight:600;padding-left:14px;max-width:calc(100% - 90px)}
+#ui-foco button{width:44px;height:44px;display:grid;place-items:center}
+#ui-der{position:absolute;right:12px;top:72px;bottom:12px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#ui-der>*{pointer-events:auto}
+.pila{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--linea);border-radius:11px;padding:3px;overflow:auto;scrollbar-width:none}
+.pila button{min-height:40px;min-width:42px;padding:0 11px;border-radius:8px;font:650 16px var(--cond);color:var(--tenue);display:flex;align-items:center;justify-content:center;flex:none}
+.pila button:hover{color:var(--tinta)}.pila button[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
+#ui-ctl{margin-top:auto;flex:none}
+#ui-aviso{position:absolute;left:50%;top:72px;transform:translateX(-50%);background:var(--tinta);color:var(--suelo);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:min(92%,460px);text-align:center}
+#ui-globo{position:absolute;z-index:6;pointer-events:none;background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:4px 9px;font-size:14px;font-weight:600;max-width:260px}
+#ui-ficha{position:absolute;left:12px;bottom:12px;width:min(370px,calc(100% - 90px));max-height:min(56%,480px);overflow:auto;background:var(--panel);border:1px solid var(--linea);border-radius:13px;z-index:7;padding:14px 16px 16px;box-shadow:0 12px 40px #0009;scrollbar-width:thin}
+#ui-ficha h3{font:750 23px/1.05 var(--cond);margin:0 40px 4px 0}
+#ui-ficha .x{position:absolute;right:6px;top:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--tenue)}
+#ui-ficha .tipo{color:var(--tenue);font-size:14px;margin:0 40px 2px 0}
+#ui-ficha .datos{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}
+#ui-ficha .datos div{font:750 21px/1 var(--cond)}#ui-ficha .datos small{display:block;font:500 13px/1.3 var(--texto);color:var(--tenue)}
+#ui-ficha .otros{border-top:1px solid var(--linea);margin-top:12px;padding-top:10px}
+#ui-movil{display:none}
+
+/* Plano: paleta propia sobre las clases del SVG de Shebuka */
+.plano .land{fill:#23403b}.plano .trees{fill:#1a322d}.plano .water{fill:#2c5f7c}.plano .cement{fill:#7c8984}
+.plano .tarmac{fill:#56645f}.plano .gravel{fill:#6f6350}.plano .rock{fill:#5f6b5e}.plano .wood{fill:#6b4a2a}
+.plano .building{fill:#0c1514;stroke:#8fa39c;stroke-width:.35}.plano .floor{fill:#8a9690}.plano .locked{fill:#33433f}
+.plano .map_border{fill:none;stroke:#0a1413;stroke-width:2}.plano .fence{fill:none;stroke:#a9bdb4;stroke-width:.7;opacity:.6}
+.plano .road_tarmac{fill:none;stroke:#77857f}.plano .road_gravel{fill:none;stroke:#7d6c50}
+.plano .road_small{stroke-width:5}.plano .road_medium{stroke-width:8}.plano .road_large{stroke-width:12}
+.plano .railroad{fill:none;stroke:#b3694c;stroke-dasharray:6;stroke-width:3}
+.plano .powerline{fill:none;stroke:#cdb65a;stroke-width:1.4;stroke-dasharray:6,6;opacity:.6}
+.plano .danger,.plano .danger_small,.plano .task{display:none}
+.plano .stairs{fill:#e9ddb0}.plano .wall{fill:none;stroke:#000;stroke-width:.2}.plano .structure{fill:#3c4a46}
+.plano .misc{fill:#7c8984}.plano .chopper{fill:#0c1514}.plano .plane{fill:#dfe7e1}
+.plano .fuera{display:none}.plano .apagado{opacity:.48}
+.leaflet-tile-pane .apagado{opacity:.45!important}
+
+/* ── Selector de mapa ──────────────────── */
+#ui-selector{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:var(--suelo);color:var(--tinta);overflow:auto}
+#ui-selector .marco{max-width:1320px;margin:auto;padding:clamp(18px,3vw,40px) max(16px,4vw) 60px}
+#ui-selector header{display:grid;grid-template-columns:1fr minmax(280px,430px);gap:16px 32px;align-items:end;margin-bottom:22px}
+#ui-selector h1{font:900 clamp(44px,7vw,84px)/.85 var(--cond);margin:0;letter-spacing:-.02em}
+#ui-selector header p{margin:12px 0 0;color:var(--tenue);max-width:52ch}
+#ui-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.mapa{position:relative;aspect-ratio:16/10;border-radius:13px;overflow:hidden;background:var(--panel2) center/cover;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.mapa::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a141300 25%,#0a1413e8 82%);z-index:-1}
+.mapa:hover,.mapa:focus-visible{outline:3px solid var(--tinta);outline-offset:0}
+.mapa .t{padding:12px 14px}
+.mapa strong{font:850 30px/.95 var(--cond);display:block}
+.mapa span{font-size:14px;color:#c9d6d0;display:block;margin-top:4px}
+.mapa .jefes{color:var(--tinta)}
+.mapa em{position:absolute;top:10px;left:10px;font:650 15px var(--cond);background:var(--coral);color:#230600;border-radius:7px;padding:4px 9px}
+
+/* ── Móvil ─────────────────────────────── */
+@media(max-width:860px){
+  body{display:block}
+  #ui-zona{position:fixed;inset:0 0 calc(58px + env(safe-area-inset-bottom));height:auto}
+  #ui-panel{position:fixed;inset:auto 0 0;height:auto;max-height:78dvh;border:0;border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom);flex-direction:column-reverse}
+  #ui-cabeza,#ui-cuerpo{display:none}
+  #ui-panel.abierto #ui-cuerpo{display:block}
+  #ui-panel.abierto{border-radius:16px 16px 0 0}
+  #ui-asa{display:none}
+  #ui-panel.abierto #ui-asa{display:grid;place-items:center;min-height:30px;width:100%;order:9}
+  #ui-asa i{width:44px;height:5px;border-radius:3px;background:var(--linea)}
+  #ui-tabs{flex:none;border-bottom:0}#ui-tabs button{flex-direction:column;gap:1px;min-height:58px;font-size:14px}
+  #ui-movil{display:flex;align-items:center;gap:10px;position:absolute;inset:10px 10px auto;z-index:6;height:50px;background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:0 6px 0 14px}
+  #ui-movil .m{flex:1;display:flex;align-items:center;gap:8px;min-height:48px}
+  #ui-movil strong{font:850 23px/1 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ui-movil .modo{color:var(--tenue);font:600 15px var(--cond);white-space:nowrap}
+  #ui-movil .r{font:800 23px var(--cond);font-variant-numeric:tabular-nums;padding:0 8px}
+  #ui-movil .r.corto{color:var(--coral)}
+  #ui-arriba{top:68px;left:10px;right:10px;flex-direction:column}
+  #ui-busca{width:100%;flex:none}#ui-busca kbd{display:none}
+  #ui-pre{max-width:100%;overflow-x:auto;scrollbar-width:none}#ui-pre button{min-height:38px;padding:0 11px}
+  #ui-foco{top:172px;left:10px}#ui-aviso{top:172px}
+  #ui-der{top:172px;left:10px;right:10px;bottom:10px}
+  #ui-plantas{position:absolute;left:0;bottom:0;max-height:min(210px,55%)}
+  #ui-ficha{left:0;right:0;bottom:0;width:100%;max-height:52%;border-radius:16px 16px 0 0;border-width:1px 0 0}
+  #ui-selector header{grid-template-columns:1fr}
+  #ui-rejilla{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+  .mapa{aspect-ratio:1}.mapa .t{padding:10px}.mapa strong{font-size:23px}.mapa span{font-size:13px;line-height:1.25}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside id="ui-panel" aria-label="Controles de la raid">
+  <div id="ui-cabeza">
+    <button id="ui-mapa" title="Cambiar de mapa (M)"><span></span></button>
+    <div class="dos">
+      <div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div>
+      <div class="seg" data-seg="bando" role="group" aria-label="Bando"></div>
+    </div>
+    <div class="seg" id="ui-variante" role="group" aria-label="Versión del mapa"></div>
+  </div>
+  <div id="ui-tabs" role="tablist"></div>
+  <div id="ui-cuerpo"></div>
+  <button id="ui-asa" aria-label="Cerrar panel"><i></i></button>
+</aside>
+
+<main id="ui-zona">
+  <div id="ui-lienzo"></div>
+  <div id="ui-movil"><button class="m"><strong></strong><span class="modo"></span></button><button class="r"></button></div>
+  <div id="ui-arriba">
+    <div id="ui-busca"><input id="ui-q" type="search" autocomplete="off" placeholder="Objeto, llave, jefe, salida…" aria-label="Buscar en el mapa"><kbd>/</kbd><div id="ui-res" hidden></div></div>
+    <div id="ui-pre" role="group" aria-label="Vistas rápidas"></div>
+  </div>
+  <div id="ui-foco" hidden><span></span><button aria-label="Quitar el foco"></button></div>
+  <div id="ui-der">
+    <div class="pila" id="ui-plantas" role="group" aria-label="Plantas"></div>
+    <div class="pila" id="ui-ctl"></div>
+  </div>
+  <div id="ui-globo" hidden></div>
+  <div id="ui-aviso" role="status" hidden></div>
+  <div id="ui-ficha" hidden></div>
+</main>
+
+<dialog id="ui-selector" aria-label="Elegir mapa"><div class="marco">
+  <header>
+    <div><h1>RAIDMAP</h1><p>Elige modo, bando y mapa. Los jefes, las salidas y las misiones cambian con cada combinación.</p></div>
+    <div style="display:grid;gap:8px"><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div><div class="seg" data-seg="bando" role="group" aria-label="Bando"></div></div>
+  </header>
+  <div id="ui-rejilla"></div>
+  <p class="nota" style="margin-top:20px">Datos de <a href="https://tarkov.dev">tarkov.dev</a>. Proyecto de fans sin relación con Battlestate Games.</p>
+</div></dialog>
+
+<script src="assets/leaflet.js"></script>
+<script>
+"use strict";
+/* Iconos: Material Design Icons (Apache 2.0) */
+const ICONOS = {
+  salir: "M13.34,8.17C12.41,8.17 11.65,7.4 11.65,6.47A1.69,1.69 0 0,1 13.34,4.78C14.28,4.78 15.04,5.54 15.04,6.47C15.04,7.4 14.28,8.17 13.34,8.17M10.3,19.93L4.37,18.75L4.71,17.05L8.86,17.9L10.21,11.04L8.69,11.64V14.5H7V10.54L11.4,8.67L12.07,8.59C12.67,8.59 13.17,8.93 13.5,9.44L14.36,10.79C15.04,12 16.39,12.82 18,12.82V14.5C16.14,14.5 14.44,13.67 13.34,12.4L12.84,14.94L14.61,16.63V23H12.92V17.9L11.14,16.21L10.3,19.93M21,23H19V3H6V16.11L4,15.69V1H21V23M6,23H4V19.78L6,20.2V23Z",
+  cambio: "M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z",
+  craneo: "M12,2A9,9 0 0,0 3,11C3,14.03 4.53,16.82 7,18.47V22H9V19H11V22H13V19H15V22H17V18.46C19.47,16.81 21,14 21,11A9,9 0 0,0 12,2M8,11A2,2 0 0,1 10,13A2,2 0 0,1 8,15A2,2 0 0,1 6,13A2,2 0 0,1 8,11M16,11A2,2 0 0,1 18,13A2,2 0 0,1 16,15A2,2 0 0,1 14,13A2,2 0 0,1 16,11M12,14L13.5,17H10.5L12,14Z",
+  mira: "M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z",
+  persona: "M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z",
+  gema: "M16,9H19L14,16M10,9H14L12,17M5,9H8L10,16M15,4H17L19,7H16M11,4H13L14,7H10M7,4H9L8,7H5M6,2L2,8L12,22L22,8L18,2H6Z",
+  safe: "M20 2C21.1 2 22 2.9 22 4V20C22 21.1 21.1 22 20 22H19V23H15V22H9V23H5V22H4C2.9 22 2 21.1 2 20V4C2 2.9 2.9 2 4 2H20M17 12C17 11 16.7 10 16.2 9.2L17.7 7.7L16.3 6.3L14.8 7.8C14 7.3 13 7 12 7C11 7 10 7.3 9.2 7.8L7.8 6.3L6.3 7.8L7.8 9.3C7.3 10 7 11 7 12C7 13 7.3 14 7.8 14.8L6.3 16.3L7.8 17.7L9.3 16.2C10 16.7 11 17 12 17C13 17 14 16.7 14.8 16.2L16.3 17.7L17.7 16.3L16.2 14.8C16.7 14 17 13 17 12M12 9C13.7 9 15 10.3 15 12C15 13.7 13.7 15 12 15C10.3 15 9 13.7 9 12C9 10.3 10.3 9 12 9M12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14Z",
+  caja: "M2,17H22V21H2V17M6.25,7H9V6H6V3H14V6H11V7H17.8C18.8,7 19.8,8 20,9L20.5,16H3.5L4.05,9C4.05,8 5.05,7 6.25,7M13,9V11H18V9H13M6,9V10H8V9H6M9,9V10H11V9H9M6,11V12H8V11H6M9,11V12H11V11H9M6,13V14H8V13H6M9,13V14H11V13H9M7,4V5H13V4H7Z",
+  cofre: "M5,4H19A3,3 0 0,1 22,7V11H15V10H9V11H2V7A3,3 0 0,1 5,4M11,11H13V13H11V11M2,12H9V13L11,15H13L15,13V12H22V20H2V12Z",
+  arma: "M7,5H23V9H22V10H16A1,1 0 0,0 15,11V12A2,2 0 0,1 13,14H9.62C9.24,14 8.89,14.22 8.72,14.56L6.27,19.45C6.1,19.79 5.76,20 5.38,20H2C2,20 -1,20 3,14C3,14 6,10 2,10V5H3L3.5,4H6.5L7,5M14,12V11A1,1 0 0,0 13,10H12C12,10 11,11 12,12A2,2 0 0,1 10,10A1,1 0 0,0 9,11V12A1,1 0 0,0 10,13H13A1,1 0 0,0 14,12Z",
+  balas: "M14,22H10V21H14V22M13,10V7H11V10L10,11.5V20H14V11.5L13,10M12,2C12,2 11,3 11,5V6H13V5C13,5 13,3 12,2M8,22H4V21H8V22M7,10V7H5V10L4,11.5V20H8V11.5L7,10M6,2C6,2 5,3 5,5V6H7V5C7,5 7,3 6,2M20,22H16V21H20V22M19,10V7H17V10L16,11.5V20H20V11.5L19,10M18,2C18,2 17,3 17,5V6H19V5C19,5 19,3 18,2Z",
+  bomba: "M11.25,6A3.25,3.25 0 0,1 14.5,2.75A3.25,3.25 0 0,1 17.75,6C17.75,6.42 18.08,6.75 18.5,6.75C18.92,6.75 19.25,6.42 19.25,6V5.25H20.75V6A2.25,2.25 0 0,1 18.5,8.25A2.25,2.25 0 0,1 16.25,6A1.75,1.75 0 0,0 14.5,4.25A1.75,1.75 0 0,0 12.75,6H14V7.29C16.89,8.15 19,10.83 19,14A7,7 0 0,1 12,21A7,7 0 0,1 5,14C5,10.83 7.11,8.15 10,7.29V6H11.25M22,6H24V7H22V6M19,4V2H20V4H19M20.91,4.38L22.33,2.96L23.04,3.67L21.62,5.09L20.91,4.38Z",
+  pc: "M8,2H16A2,2 0 0,1 18,4V20A2,2 0 0,1 16,22H8A2,2 0 0,1 6,20V4A2,2 0 0,1 8,2M8,4V6H16V4H8M16,8H8V10H16V8M16,18H14V20H16V18Z",
+  herramientas: "M18 16H16V15H8V16H6V15H2V20H22V15H18V16M20 8H17V6C17 4.9 16.1 4 15 4H9C7.9 4 7 4.9 7 6V8H4C2.9 8 2 8.9 2 10V14H6V12H8V14H16V12H18V14H22V10C22 8.9 21.1 8 20 8M15 8H9V6H15V8Z",
+  paquete: "M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5M12,4.15L10.11,5.22L16,8.61L17.96,7.5L12,4.15M6.04,7.5L12,10.85L13.96,9.75L8.08,6.35L6.04,7.5M5,15.91L11,19.29V12.58L5,9.21V15.91M19,15.91V9.21L13,12.58V19.29L19,15.91Z",
+  medico: "M18,14H14V18H10V14H6V10H10V6H14V10H18M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z",
+  pala: "M15.1,1.81L12.27,4.64C11.5,5.42 11.5,6.69 12.27,7.47L13.68,8.88L9.13,13.43L6.31,10.6L4.89,12C-0.06,17 3.5,20.5 3.5,20.5C3.5,20.5 7,24 12,19.09L13.41,17.68L10.61,14.88L15.15,10.34L16.54,11.73C17.32,12.5 18.59,12.5 19.37,11.73L22.2,8.9L15.1,1.81M17.93,10.28L16.55,8.9L15.11,7.46L13.71,6.06L15.12,4.65L19.35,8.88L17.93,10.28Z",
+  barril: "M20 13C20.55 13 21 12.55 21 12S20.55 11 20 11H19V5H20C20.55 5 21 4.55 21 4S20.55 3 20 3H4C3.45 3 3 3.45 3 4S3.45 5 4 5H5V11H4C3.45 11 3 11.45 3 12S3.45 13 4 13H5V19H4C3.45 19 3 19.45 3 20S3.45 21 4 21H20C20.55 21 21 20.55 21 20S20.55 19 20 19H19V13H20M12 16C10.34 16 9 14.68 9 13.05C9 11.75 9.5 11.38 12 8.5C14.47 11.36 15 11.74 15 13.05C15 14.68 13.66 16 12 16Z",
+  comida: "M22,18A4,4 0 0,1 18,22H15A4,4 0 0,1 11,18V16H17.79L20.55,11.23L22.11,12.13L19.87,16H22V18M9,22H2C2,19 2,16 2.33,12.83C2.6,10.3 3.08,7.66 3.6,5H3V3H4L7,3H8V5H7.4C7.92,7.66 8.4,10.3 8.67,12.83C9,16 9,19 9,22Z",
+  bolsa: "M16,5V4A2,2 0 0,0 14,2H10A2,2 0 0,0 8,4V5A4,4 0 0,0 4,9V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V9A4,4 0 0,0 16,5M10,4H14V5H10V4M12,9L14,11L12,13L10,11L12,9M18,16H9V18H8V16H6V15H18V16Z",
+  ropa: "M16,21H8A1,1 0 0,1 7,20V12.07L5.7,13.07C5.31,13.46 4.68,13.46 4.29,13.07L1.46,10.29C1.07,9.9 1.07,9.27 1.46,8.88L7.34,3H9C9,4.1 10.34,5 12,5C13.66,5 15,4.1 15,3H16.66L22.54,8.88C22.93,9.27 22.93,9.9 22.54,10.29L19.71,13.12C19.32,13.5 18.69,13.5 18.3,13.12L17,12.12V20A1,1 0 0,1 16,21",
+  cajon: "M4 3C2.9 3 2 3.9 2 5V8H22V5C22 3.9 21.11 3 20 3H4M10 5H14V6H10V5M2 9V14H22V9H2M10 11H14V12H10V11M2 15V18C2 19.11 2.9 20 4 20V21H6V20H18V21H20V20C21.11 20 22 19.11 22 18V15H2M10 17H14V18H10V17Z",
+  maleta: "M17.03 6C18.11 6 19 6.88 19 8V19C19 20.13 18.11 21 17.03 21C17.03 21.58 16.56 22 16 22C15.5 22 15 21.58 15 21H9C9 21.58 8.5 22 8 22C7.44 22 6.97 21.58 6.97 21C5.89 21 5 20.13 5 19V8C5 6.88 5.89 6 6.97 6H9V3C9 2.42 9.46 2 10 2H14C14.54 2 15 2.42 15 3V6H17.03M13.5 6V3.5H10.5V6H13.5M8 9V18H9.5V9H8M14.5 9V18H16V9H14.5M11.25 9V18H12.75V9H11.25Z",
+  cuerpo: "M12,2A2,2 0 0,1 14,4A2,2 0 0,1 12,6A2,2 0 0,1 10,4A2,2 0 0,1 12,2M10.5,7H13.5A2,2 0 0,1 15.5,9V14.5H14V22H10V14.5H8.5V9A2,2 0 0,1 10.5,7Z",
+  llave: "M22,18V22H18V19H15V16H12L9.74,13.74C9.19,13.91 8.61,14 8,14A6,6 0 0,1 2,8A6,6 0 0,1 8,2A6,6 0 0,1 14,8C14,8.61 13.91,9.19 13.74,9.74L22,18M7,5A2,2 0 0,0 5,7A2,2 0 0,0 7,9A2,2 0 0,0 9,7A2,2 0 0,0 7,5Z",
+  interruptor: "M8 6V18H16V6H8M14 10H10V8H14V10M19.4 1.6C19 1.2 18.5 1 18 1H6C5.5 1 5 1.2 4.6 1.6C4.2 2 4 2.5 4 3V21C4 21.5 4.2 22 4.6 22.4C5 22.8 5.5 23 6 23H18C18.5 23 19 22.8 19.4 22.4C19.8 22 20 21.5 20 21V3C20 2.5 19.8 2 19.4 1.6M18 21H6V3H18V21Z",
+  mina: "M23,13V11H19.93C19.75,9.58 19.19,8.23 18.31,7.1L20.5,4.93L19.07,3.5L16.9,5.69C15.77,4.81 14.42,4.25 13,4.07V1H11V4.07C9.58,4.25 8.23,4.81 7.1,5.69L4.93,3.5L3.5,4.93L5.69,7.1C4.81,8.23 4.25,9.58 4.07,11H1V13H4.07C4.25,14.42 4.81,15.77 5.69,16.9L3.5,19.07L4.93,20.5L7.1,18.31C8.23,19.19 9.58,19.75 11,19.93V23H13V19.93C14.42,19.75 15.77,19.19 16.9,18.31L19.07,20.5L20.5,19.07L18.31,16.9C19.19,15.77 19.75,14.42 19.93,13H23M12,8A4,4 0 0,0 8,12H6A6,6 0 0,1 12,6V8Z",
+  alerta: "M13 14H11V9H13M13 18H11V16H13M1 21H23L12 2L1 21Z",
+  bandera: "M14.4,6L14,4H5V21H7V14H12.6L13,16H20V6H14.4Z",
+  lupa: "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",
+  bus: "M18,11H6V6H18M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M4,16C4,16.88 4.39,17.67 5,18.22V20A1,1 0 0,0 6,21H7A1,1 0 0,0 8,20V19H16V20A1,1 0 0,0 17,21H18A1,1 0 0,0 19,20V18.22C19.61,17.67 20,16.88 20,16V6C20,2.5 16.42,2 12,2C7.58,2 4,2.5 4,6V16Z",
+  chincheta: "M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z",
+  capas: "M12 0L3 7L4.63 8.27L12 14L19.36 8.27L21 7L12 0M19.37 10.73L12 16.47L4.62 10.74L3 12L12 19L21 12L19.37 10.73M19.37 15.73L12 21.47L4.62 15.74L3 17L12 24L21 17L19.37 15.73Z",
+  gps: "M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z",
+  cerrar: "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z",
+  mas: "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z",
+  menos: "M19,13H5V11H19V13Z",
+  camara: "M4,4H7L9,2H15L17,4H20A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z",
+  abajo: "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z",
+  satelite: "M11.62,1L17.28,6.67L15.16,8.79L13.04,6.67L11.62,8.09L13.95,10.41L12.79,11.58L13.24,12.04C14.17,11.61 15.31,11.77 16.07,12.54L12.54,16.07C11.77,15.31 11.61,14.17 12.04,13.24L11.58,12.79L10.41,13.95L8.09,11.62L6.67,13.04L8.79,15.16L6.67,17.28L1,11.62L3.14,9.5L5.26,11.62L6.67,10.21L3.84,7.38C3.06,6.6 3.06,5.33 3.84,4.55L4.55,3.84C5.33,3.06 6.6,3.06 7.38,3.84L10.21,6.67L11.62,5.26L9.5,3.14L11.62,1M18,14A4,4 0 0,1 14,18V16A2,2 0 0,0 16,14H18M22,14A8,8 0 0,1 14,22V20A6,6 0 0,0 20,14H22Z",
+  mapa: "M15,19L9,16.89V5L15,7.11M20.5,3C20.44,3 20.39,3 20.34,3L15,5.1L9,3L3.36,4.9C3.15,4.97 3,5.15 3,5.38V20.5A0.5,0.5 0 0,0 3.5,21C3.55,21 3.61,21 3.66,20.97L9,18.9L15,21L20.64,19.1C20.85,19 21,18.85 21,18.62V3.5A0.5,0.5 0 0,0 20.5,3Z",
+  encuadre: "M17 4H20C21.1 4 22 4.9 22 6V8H20V6H17V4M4 8V6H7V4H4C2.9 4 2 4.9 2 6V8H4M20 16V18H17V20H20C21.1 20 22 19.1 22 18V16H20M7 18H4V16H2V18C2 19.1 2.9 20 4 20H7V18M18 8H6V16H18V8Z",
+  estrella: "M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z",
+  estrella0: "M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z",
+  fuera: "M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z",
+  punto: "M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"
+};
+
+/* ── Utilidades ──────────────────────────────────────────── */
+const $ = (id) => document.getElementById("ui-" + id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const ico = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[n] || ICONOS.punto}"/></svg>`;
+const plano = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const rublos = (n) => (n >= 1e6 ? (n / 1e6).toLocaleString("es", { maximumFractionDigits: 1 }) + " M" : n >= 1e4 ? Math.round(n / 1e3) + "k" : Math.round(n).toLocaleString("es")) + " ₽";
+const pct = (n) => Math.round(n * 100) + "%";
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const COLOR = Object.fromEntries(["coral", "pmc", "scav", "ambos", "transito", "oro", "mision", "tinta", "tenue", "suelo", "panel", "linea"].map((c) => [c, css("--" + c)]));
+const TAU = Math.PI * 2;
+const haceRato = (t) => { const m = Math.max(0, (Date.now() - t) / 6e4); return m < 60 ? `hace ${Math.round(m)} min` : m < 2880 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
+
+const MODOS = { pvp: "PvP", pve: "PvE", season: "Season" };
+const BANDOS = { pmc: "PMC", scav: "Scav" };
+const CONT = {
+  "safe": ["safe", "#f3cf57"], "bank-safe": ["safe", "#f3cf57"], "cash-register": ["caja", "#f3cf57"], "bank-cash-register": ["caja", "#f3cf57"], "shturmans-stash": ["cofre", "#f3cf57"],
+  "weapon-box": ["arma", "#ff8a73"], "wooden-ammo-box": ["balas", "#ff8a73"], "grenade-box": ["bomba", "#ff8a73"],
+  "pc-block": ["pc", "#7fc4ff"], "toolbox": ["herramientas", "#7fc4ff"], "technical-supply-crate": ["paquete", "#7fc4ff"],
+  "medbag": ["medico", "#ff9fc4"], "medcase": ["medico", "#ff9fc4"], "medical-supply-crate": ["medico", "#ff9fc4"],
+  "ground-cache": ["pala", "#c7e07a"], "buried-barrel-cache": ["barril", "#c7e07a"],
+  "ration-supply-crate": ["comida", "#d3c3a8"], "duffle-bag": ["bolsa", "#d3c3a8"], "jacket": ["ropa", "#d3c3a8"], "drawer": ["cajon", "#d3c3a8"],
+  "plastic-suitcase": ["maleta", "#d3c3a8"], "wooden-crate": ["paquete", "#d3c3a8"],
+};
+const ordenCont = (s) => { const i = Object.keys(CONT).indexOf(s); return i < 0 ? 99 : i; };
+const CONT_CUERPO = ["cuerpo", "#d3c3a8"];
+const PELIGRO = { minefield: "Campo de minas", sniper: "Zona de francotiradores", hazard: "Zona peligrosa" };
+const CERRADURA = { door: "Puerta", container: "Caja con llave", trunk: "Vehículo" };
+const PRESETS = {
+  esencial: ["Esencial", (l) => /^(salida|transito|boss:|pmc|inicio|sniper|loose|minas|quest|lugares|btr)/.test(l) || ["c:safe", "c:bank-safe", "c:weapon-box", "c:shturmans-stash"].includes(l)],
+  salidas: ["Salidas", (l) => /^(salida$|transito|minas|sniper|lugares|btr|switch)/.test(l)],
+  loot: ["Loot", (l) => /^(loose|c:|lock|salida$|lugares)/.test(l)],
+  todo: ["Todo", () => true],
+};
+const nivelValor = (v) => (v >= 150000 ? ["#f3cf57", 3] : v >= 75000 ? ["#c79bff", 2] : v >= 30000 ? ["#6fb7ff", 1] : ["#a9b8b2", 0]);
+
+/* ── Estado ──────────────────────────────────────────────── */
+const guardado = (() => { try { return JSON.parse(localStorage.getItem("raidmap") || "{}"); } catch { return {}; } })();
+const E = Object.assign({ mapa: null, modo: "pvp", bando: "pmc", capas: {}, preset: "esencial", estilo: "schema", minimo: 0, sigo: {}, todasMis: false, tab: "raid", fin: 0, dur: 0 }, guardado);
+const T = { planta: -1, foco: null, sel: null, yo: null, colocar: false, vigia: null }; // no se guarda
+const guarda = () => { try { localStorage.setItem("raidmap", JSON.stringify(E)); } catch { /* navegación privada */ } };
+let IDX, OBJ, PRECIO, D, GEO, MAPA, DEF, marcas = [], capas = [], map, lienzo, base = null, extra = null, svgRaiz = null, turno = 0;
+
+const objeto = (i) => { const o = OBJ[i]; return { id: o[0], corto: o[1], n: o[2], en: o[3] || o[2], celdas: o[4] || 1, cat: o[5], precio: PRECIO[i] || 0, img: `https://assets.tarkov.dev/${o[0]}-icon.webp` }; };
+const siguiendo = () => new Set(E.sigo[E.modo] || []);
+
+async function json(url) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return r.json();
+}
+
+/* ── Plantas (misma lógica que tarkov.dev) ───────────────── */
+const dentro = ([a, b], x, z) => x >= Math.min(a[0], b[0]) && x <= Math.max(a[0], b[0]) && z >= Math.min(a[1], b[1]) && z <= Math.max(a[1], b[1]);
+function enPlanta(ext, m) {
+  const top = m.top ?? m.y, bot = m.bot ?? m.y;
+  for (const e of ext) {
+    if (top >= e.height[0] && bot < e.height[1] && (!e.bounds || e.bounds.some((b) => dentro(b, m.x, m.z)))) {
+      return { plena: bot >= e.height[0] && top <= e.height[1], zona: !!e.bounds };
+    }
+  }
+  return null;
+}
+function calculaPlantas(m) {
+  m.pl = [];
+  let tapada = false;
+  GEO.floors.forEach((f, i) => { const r = enPlanta(f.ext, m); if (r) { m.pl.push(i); if (r.plena && r.zona) tapada = true; } });
+  const hr = GEO.heightRange || [-1e6, 1e6];
+  m.base = (!tapada && !!enPlanta([{ height: hr }], m)) || !m.pl.length;
+}
+const visibleAqui = (m) => m.libre || (T.planta < 0 ? m.base : m.pl.includes(T.planta));
+const nombrePlanta = (i) => (i < 0 ? GEO.baseName || "Planta base" : GEO.floors[i].n);
+
+/* ── Construcción de marcadores ──────────────────────────── */
+function centro(pts) { const n = pts.length; return pts.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n, s[2] + p[2] / n], [0, 0, 0]); }
+function envolvente(pts) {
+  const p = pts.map((q) => [q[0], q[2]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 3) return p;
+  const cruz = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const media = (l) => { const h = []; for (const q of l) { while (h.length > 1 && cruz(h.at(-2), h.at(-1), q) <= 0) h.pop(); h.push(q); } h.pop(); return h; };
+  return [...media(p), ...media([...p].reverse())];
+}
+
+function construye() {
+  marcas = []; capas = [];
+  const capa = (id, n, g, icono, color, extra = {}) => { capas.push({ id, n, g, icono, color, num: 0, ...extra }); return capas.at(-1); };
+  const pon = (l, m) => { m.l = l.id; m.color ??= l.color; m.icono ??= l.icono; if (!m.sub) l.num++; calculaPlantas(m); marcas.push(m); };
+  const zona = (z) => ({ x: z[0], y: z[1], z: z[2], top: z[3], bot: z[4], poli: z[5] });
+  const pmc = E.bando === "pmc";
+
+  // Salidas
+  const mias = capa("salida", pmc ? "Tus salidas (PMC)" : "Tus salidas (Scav)", "Salidas", "salir", pmc ? COLOR.pmc : COLOR.scav);
+  const otras = capa("ajena", pmc ? "Salidas solo de Scav" : "Salidas solo de PMC", "Salidas", "salir", pmc ? COLOR.scav : COLOR.pmc);
+  for (const e of D.extracts) {
+    const mia = e.f === "shared" || e.f === E.bando;
+    pon(mia ? mias : otras, { t: "salida", n: e.n, d: e, mia, prio: mia ? 9 : 5, color: e.f === "shared" ? COLOR.ambos : e.f === "pmc" ? COLOR.pmc : COLOR.scav, ...zona(e.z) });
+  }
+  if (pmc && D.transits.length) {
+    const l = capa("transito", "Tránsitos a otro mapa", "Salidas", "cambio", COLOR.transito);
+    for (const t of D.transits) pon(l, { t: "transito", n: t.n, d: t, prio: 7, ...zona(t.z) });
+  }
+
+  // Jefes: un retrato por zona y sus puntos exactos
+  const zonas = {};
+  for (const b of D.bosses) {
+    const l = capa("boss:" + b.s, b.n, "Enemigos", "craneo", COLOR.coral, { img: b.img });
+    const junta = new Map();
+    for (const w of b.w) {
+      const suma = Math.max(1, w.z.reduce((s, z) => s + z.c, 0));
+      for (const z of w.z) {
+        const c = centro(z.p), k = c[0].toFixed() + "," + c[2].toFixed();
+        const v = junta.get(k) || { n: z.n, p: z.p, c, no: 1, k };
+        v.no *= 1 - (w.c * z.c) / suma;
+        junta.set(k, v);
+      }
+    }
+    b.zonas = [...junta.values()].map((v) => ({ ...v, prob: 1 - v.no }));
+    for (const z of b.zonas) {
+      const m = { t: "boss", n: b.n, d: b, zona: z, prio: 8, img: b.img, x: z.c[0], y: z.c[1], z: z.c[2], poli: envolvente(z.p), libre: true };
+      (zonas[z.k] ??= []).push(m);
+      pon(l, m);
+      for (const p of z.p) pon(l, { t: "punto", sub: 1, n: z.n ? `${b.n} · ${z.n}` : b.n, d: b, zona: z, x: p[0], y: p[1], z: p[2], prio: 1 });
+    }
+    l.num = b.zonas.length;
+  }
+  for (const g of Object.values(zonas)) g.forEach((m, i) => (m.fan = i - (g.length - 1) / 2));
+
+  const puntos = (id, n, g, icono, color, lista, t, prio, extra) => { if (!lista.length) return; const l = capa(id, n, g, icono, color); for (const p of lista) pon(l, { t, n, x: p[0], y: p[1], z: p[2], prio, ...(extra?.(p) || {}) }); };
+  puntos("sniper", "Francotiradores Scav", "Enemigos", "mira", COLOR.coral, D.spawns.sniper, "glifo", 6);
+  puntos("pmc", pmc ? "Inicio de PMC" : "Inicio de PMC (enemigos)", "Enemigos", "persona", COLOR.pmc, D.spawns.pmc, "spawn", 2);
+  if (!pmc) puntos("inicio", "Tu posible inicio (Scav)", "Enemigos", "persona", COLOR.ambos, D.spawns.scav.filter((s) => s[3] & 1), "spawn", 2);
+  puntos("scav", "Scavs de la IA", "Enemigos", "persona", COLOR.scav, D.spawns.scav.filter((s) => s[3] & 2), "spawn", 1);
+
+  // Loot
+  if (D.loose.length) {
+    const l = capa("loose", "Loot suelto de valor", "Loot", "gema", COLOR.oro);
+    for (const p of D.loose) {
+      const objs = p[3].map((i) => PRECIO[i] || 0), media = objs.reduce((a, b) => a + b, 0) / objs.length;
+      const [color, nivel] = nivelValor(media);
+      pon(l, { t: "loot", x: p[0], y: p[1], z: p[2], items: p[3], media, max: Math.max(...objs), color, nivel, prio: 2 + nivel / 2, n: p[3].length === 1 ? objeto(p[3][0]).n : `${p[3].length} objetos posibles` });
+    }
+  }
+  for (const [s, lista] of Object.entries(D.containers).sort((a, b) => ordenCont(a[0]) - ordenCont(b[0]))) {
+    const [icono, color] = CONT[s] || CONT_CUERPO;
+    puntos("c:" + s, IDX.containers[s] || s, "Contenedores", icono, color, lista, "glifo", 1.5);
+  }
+  puntos("lock", "Cerraduras y llaves", "Mecanismos", "llave", COLOR.oro, D.locks, "glifo", 4, (p) => ({ t: "lock", llave: p[3], tipo: p[4], luz: p[5], n: objeto(p[3]).n }));
+  puntos("switch", "Interruptores", "Mecanismos", "interruptor", COLOR.ambos, D.switches, "glifo", 5, (p) => ({ n: p[3] }));
+  puntos("gun", "Armas fijas", "Mecanismos", "arma", COLOR.scav, D.guns, "glifo", 3, (p) => ({ n: p[3] }));
+
+  // Peligros
+  if (D.hazards.length) {
+    const l = capa("minas", "Minas y francotiradores del borde", "Peligros", "mina", "#ff3b30");
+    for (const [tipo, ...z] of D.hazards) pon(l, { t: "peligro", n: PELIGRO[tipo] || PELIGRO.hazard, icono: tipo === "minefield" ? "mina" : tipo === "sniper" ? "mira" : "alerta", prio: 1, ...zona(z) });
+  }
+  if (D.mortar.length) { const l = capa("mortero", "Zonas de mortero", "Peligros", "bomba", "#ff8a73"); for (const z of D.mortar) pon(l, { t: "mortero", n: "Zona de mortero", prio: 1, libre: true, ...zona(z) }); }
+
+  // Misiones
+  const lq = capa("quest", "Objetivos de misión", "Misiones", "bandera", COLOR.mision);
+  for (const q of D.quests) for (const o of q.o) {
+    for (const p of o.p || []) pon(lq, { t: "quest", n: q.n, q, o, x: p[0], y: p[1], z: p[2], prio: 6, icono: "lupa" });
+    for (const z of o.z || []) pon(lq, { t: "quest", n: q.n, q, o, prio: 6, ...zona(z) });
+  }
+  puntos("btr", "Paradas del BTR", "Mapa", "bus", COLOR.tinta, D.btr, "glifo", 5, (p) => ({ n: p[3], rotulo: 1 }));
+  if (GEO.labels.length) {
+    const l = capa("lugares", "Nombres de zonas", "Mapa", "chincheta", COLOR.tinta);
+    for (const r of GEO.labels) pon(l, { t: "rotulo", n: r.text, tam: r.size || 100, giro: +r.rotation || 0, x: r.position[0], z: r.position[1], y: r.position[2] ?? 0, top: r.top ?? 1000, bot: r.bottom ?? -1000, prio: 0 });
+  }
+}
+
+const capaOn = (id) => { const v = E.capas[id]; if (v !== undefined) return v; return E.preset === "ninguna" ? false : (PRESETS[E.preset] || PRESETS.esencial)[1](id); };
+function seVe(m) {
+  if (T.foco) return T.foco.test(m) || (m.l === "lugares" && capaOn("lugares"));
+  if (m.t === "quest") return capaOn("quest") && (E.todasMis || T.sigo.has(m.q.id));
+  if (m.t === "loot" && m.media < E.minimo) return false;
+  return capaOn(m.l);
+}
+
+/* ── Lienzo: todos los marcadores en un solo canvas ──────── */
+const trazos = {};
+const trazo = (n) => (trazos[n] ??= new Path2D(ICONOS[n] || ICONOS.punto));
+const fotos = {};
+function foto(url) { let f = fotos[url]; if (!f) { f = fotos[url] = new Image(); f.onload = () => { f.lista = true; lienzo?.pinta(); }; f.src = url; } return f.lista ? f : null; }
+
+const Lienzo = L.Renderer.extend({
+  options: { padding: 0.35, pane: "markerPane" },
+  _initContainer() { this._container = document.createElement("canvas"); },
+  _destroyContainer() { this._container.remove(); },
+  _updatePaths() {},
+  _update() {
+    if (this._map._animatingZoom && this._bounds) return;
+    L.Renderer.prototype._update.call(this);
+    const s = this._bounds.getSize(), c = this._container, k = (this._k = Math.min(2, devicePixelRatio || 1));
+    L.DomUtil.setPosition(c, this._bounds.min);
+    c.width = s.x * k; c.height = s.y * k; c.style.width = s.x + "px"; c.style.height = s.y + "px";
+    this.dibuja();
+  },
+  pinta() { if (!this._cola) this._cola = requestAnimationFrame(() => { this._cola = 0; if (this._map && !this._map._animatingZoom) this.dibuja(); }); },
+  pt(x, z) { return this._map.latLngToLayerPoint([z, x]); },
+  traza(g, poli) { g.beginPath(); poli.forEach(([x, z], i) => { const p = this.pt(x, z); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); }); g.closePath(); },
+  dibuja() {
+    const g = this._container.getContext("2d"), b = this._bounds, k = this._k;
+    if (!b) return;
+    g.setTransform(k, 0, 0, k, -b.min.x * k, -b.min.y * k);
+    g.clearRect(b.min.x, b.min.y, b.getSize().x, b.getSize().y);
+    // metros por píxel: decide cuánto detalle cabe
+    const mpp = 1 / (Math.abs(GEO.transform[0]) * 2 ** this._map.getZoom());
+    if (GEO.grid) this.rejilla(g);
+    const soloTop = E.preset === "esencial" && !T.foco && mpp > 0.5; // alejado, «Esencial» enseña solo el mejor loot
+    const vis = marcas.filter((m) => seVe(m) && !(soloTop && m.t === "loot" && m.nivel < 2)).sort((a, b2) => a.prio - b2.prio);
+    { const a = this._map.containerPointToLayerPoint([4, 0]), z = this._map.containerPointToLayerPoint([this._map.getSize().x - 4, 0]); this.vista = [a.x, z.x]; }
+    this.hits = []; const cajas = [], textos = [];
+    for (const m of vis) {
+      const p = this.pt(m.x, m.z), aqui = visibleAqui(m);
+      if (m.poli && (["peligro", "mortero"].includes(m.t) || m === T.sel || (m.t === "quest" && mpp < 1.2) || (m.t === "boss" && (m === T.sel || T.foco)))) this.zona(g, m, aqui);
+      if (!b.contains(p)) continue;
+      g.globalAlpha = aqui ? 1 : m.prio >= 7 ? 0.62 : 0.28;
+      if (m.t === "rotulo") { this.rotulo(g, m, p, mpp, textos); continue; }
+      const r = this[{ salida: "salida", transito: "salida", boss: "boss", punto: "puntito", spawn: "spawn", loot: "loot" }[m.t] || "glifo"](g, m, p, mpp, textos);
+      if (r) this.hits.push({ m, x: r.x ?? p.x, y: r.y ?? p.y, r: r.r, aqui });
+      if (m === T.sel) { g.globalAlpha = 1; g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.beginPath(); g.arc(r?.x ?? p.x, r?.y ?? p.y, (r?.r || 8) + 5, 0, TAU); g.stroke(); }
+    }
+    this.yo(g);
+    // rótulos al final, por prioridad y sin pisarse
+    textos.sort((a, b2) => b2.prio - a.prio);
+    for (const h of this.hits) if (h.m.prio >= 7) cajas.push([h.x - h.r, h.y - h.r, h.x + h.r, h.y + h.r]);
+    for (const t of textos) this.texto(g, t, cajas);
+    g.globalAlpha = 1;
+  },
+  rejilla(g) {
+    const [[x1, z1], [x2, z2]] = GEO.bounds, a = (v) => Math.ceil(v / 25) * 25;
+    g.strokeStyle = COLOR.linea; g.lineWidth = 1; g.beginPath();
+    for (let x = a(Math.min(x1, x2)); x <= Math.max(x1, x2); x += 25) { const p = this.pt(x, z1), q = this.pt(x, z2); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); }
+    for (let z = a(Math.min(z1, z2)); z <= Math.max(z1, z2); z += 25) { const p = this.pt(x1, z), q = this.pt(x2, z); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); }
+    g.stroke();
+  },
+  zona(g, m, aqui) {
+    this.traza(g, m.poli);
+    g.globalAlpha = (aqui ? 1 : 0.3) * (m.t === "mortero" ? 0.06 : m.icono === "alerta" ? 0.07 : m.t === "peligro" ? 0.2 : 0.16); g.fillStyle = m.color; g.fill();
+    g.globalAlpha = aqui ? 0.75 : 0.25; g.strokeStyle = m.color; g.lineWidth = 1.3; g.setLineDash(m.t === "mortero" ? [7, 6] : []); g.stroke(); g.setLineDash([]);
+  },
+  disco(g, p, r, color, borde = COLOR.suelo) { g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.fillStyle = color; g.fill(); g.lineWidth = 1.5; g.strokeStyle = borde; g.stroke(); },
+  dibujo(g, n, x, y, t, color) { g.save(); g.translate(x - t / 2, y - t / 2); g.scale(t / 24, t / 24); g.fillStyle = color; g.fill(trazo(n)); g.restore(); },
+  puntito(g, m, p) { const r = 2.6; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.fillStyle = m.color; g.fill(); return { r: 4 }; },
+  spawn(g, m, p, mpp) {
+    const r = mpp > 0.6 ? 2.8 : 5;
+    g.beginPath(); g.moveTo(p.x, p.y - r * 1.3); g.lineTo(p.x + r, p.y); g.lineTo(p.x, p.y + r * 1.3); g.lineTo(p.x - r, p.y); g.closePath();
+    g.fillStyle = m.color; g.fill(); g.lineWidth = 1; g.strokeStyle = COLOR.suelo; g.stroke();
+    return { r: r + 1 };
+  },
+  loot(g, m, p, mpp) {
+    const cerca = mpp < 0.17;
+    if (!cerca) { const r = 2.4 + m.nivel * 0.9; g.save(); g.translate(p.x, p.y); g.rotate(Math.PI / 4); g.fillStyle = m.color; g.strokeStyle = COLOR.suelo; g.lineWidth = 1; g.fillRect(-r, -r, r * 2, r * 2); g.strokeRect(-r, -r, r * 2, r * 2); g.restore(); return { r: r + 2 }; }
+    const f = m.items.length === 1 && mpp < 0.1 ? foto(objeto(m.items[0]).img) : null, r = mpp < 0.1 ? 11 : 7.5;
+    g.beginPath(); g.roundRect(p.x - r, p.y - r, r * 2, r * 2, 5); g.fillStyle = f ? "#0c1615" : m.color; g.fill(); g.strokeStyle = f ? m.color : COLOR.suelo; g.lineWidth = f ? 2 : 1.5; g.stroke();
+    if (f) g.drawImage(f, p.x - 9, p.y - 9, 18, 18); else this.dibujo(g, "gema", p.x, p.y, r * 1.45, COLOR.suelo);
+    return { r: r + 1 };
+  },
+  glifo(g, m, p, mpp, textos) {
+    const grande = m.prio >= 5 || T.foco, umbral = m.t === "peligro" || m.t === "mortero" ? 0.7 : m.prio >= 4 ? 0.4 : 0.2;
+    if (!grande && mpp > umbral) { if (m.t === "peligro" || m.t === "mortero") return null; g.fillStyle = m.color; g.strokeStyle = COLOR.suelo; g.lineWidth = 0.8; const r = m.prio >= 4 ? 3 : 2.2; g.fillRect(p.x - r, p.y - r, r * 2, r * 2); g.strokeRect(p.x - r, p.y - r, r * 2, r * 2); return { r: 5 }; }
+    const r = mpp > 1 ? 8 : 10;
+    if (m.t === "quest") { this.disco(g, p, r, m.color); } else { g.beginPath(); g.roundRect(p.x - r, p.y - r, r * 2, r * 2, 5); g.fillStyle = m.color; g.fill(); g.strokeStyle = COLOR.suelo; g.lineWidth = 1.5; g.stroke(); }
+    this.dibujo(g, m.icono, p.x, p.y, r * 1.55, COLOR.suelo);
+    if (m.rotulo && mpp < 1.4) textos.push({ s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: COLOR.tinta, a: g.globalAlpha });
+    return { r: r + 1 };
+  },
+  salida(g, m, p, mpp, textos) {
+    const r = m.prio >= 7 ? 13 : 9;
+    this.disco(g, p, r, m.color); this.dibujo(g, m.icono, p.x, p.y, r * 1.35, COLOR.suelo);
+    if (m.prio >= 7 || mpp < 0.8) textos.push({ s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: m.color, a: g.globalAlpha });
+    return { r };
+  },
+  boss(g, m, p, mpp, textos) {
+    const r = mpp > 1.3 ? 14 : 18, x = p.x + (m.fan || 0) * r * 1.75, f = m.img && foto(m.img), q = { x, y: p.y };
+    this.disco(g, q, r, "#2b1512", m.color);
+    if (f) { g.save(); g.beginPath(); g.arc(x, p.y, r - 1, 0, TAU); g.clip(); g.drawImage(f, x - r, p.y - r, r * 2, r * 2); g.restore(); } else this.dibujo(g, "craneo", x, p.y, r * 1.3, m.color);
+    g.beginPath(); g.arc(x, p.y, r, 0, TAU); g.lineWidth = 2.5; g.strokeStyle = m.color; g.stroke();
+    const s = pct(m.zona.prob); g.font = `750 13px ${css("--cond")}`; g.textAlign = "center"; g.textBaseline = "middle";
+    const w = g.measureText(s).width + 8; g.fillStyle = m.color; g.beginPath(); g.roundRect(x - w / 2, p.y + r - 6, w, 15, 4); g.fill(); g.fillStyle = "#230600"; g.fillText(s, x, p.y + r + 2);
+    return { x, y: p.y, r: r + 2 };
+  },
+  rotulo(g, m, p, mpp, textos) {
+    if (mpp > 2.4 || (mpp > 1.2 && m.tam < 80)) return;
+    textos.push({ s: m.n, x: p.x, y: p.y, prio: 0, zona: 1, giro: m.giro, tam: Math.min(30, Math.max(13, (m.tam / 100) * 11 / Math.max(0.35, mpp ** 0.6))), a: g.globalAlpha * 0.85 });
+  },
+  texto(g, t, cajas) {
+    if (t.zona) {
+      g.font = `700 ${t.tam}px ${css("--cond")}`;
+      const an = g.measureText(t.s).width / 2, al = t.tam / 2, c = Math.abs(Math.cos((t.giro * Math.PI) / 180)), n = Math.abs(Math.sin((t.giro * Math.PI) / 180)), w = an * c + al * n, h = an * n + al * c;
+      if (cajas.some((q) => t.x - w < q[2] && t.x + w > q[0] && t.y - h < q[3] && t.y + h > q[1])) return;
+      cajas.push([t.x - w, t.y - h, t.x + w, t.y + h]);
+      g.save(); g.globalAlpha = t.a; g.translate(t.x, t.y); g.rotate((t.giro * Math.PI) / 180); g.textAlign = "center"; g.textBaseline = "middle";
+      g.lineWidth = 3.5; g.lineJoin = "round"; g.strokeStyle = "#0a1413cc"; g.strokeText(t.s, 0, 0); g.fillStyle = "#dfe9e3"; g.fillText(t.s, 0, 0); g.restore();
+      return;
+    }
+    g.font = `700 15px ${css("--cond")}`; g.textAlign = "left"; g.textBaseline = "middle"; g.globalAlpha = t.a;
+    const w = g.measureText(t.s).width + 10, h = 19, d = t.r + 3;
+    const sitios = [[t.x + d, t.y - h / 2], [t.x - d - w, t.y - h / 2], [t.x - w / 2, t.y + d], [t.x - w / 2, t.y - d - h]];
+    const libre = ([x, y]) => !cajas.some((c) => x < c[2] && x + w > c[0] && y < c[3] && y + h > c[1]);
+    // Con el marcador a la vista, el rótulo va entero dentro de la pantalla (corriéndolo si hace falta) o no va.
+    const v = this.vista, dentro = t.x > v[0] && t.x < v[1], xc = Math.max(v[0] + 4, Math.min(v[1] - w - 4, t.x - w / 2));
+    if (dentro) sitios.push([xc, t.y + d], [xc, t.y - d - h]);
+    const cabe = sitios.find((q) => (!dentro || (q[0] > v[0] && q[0] + w < v[1])) && libre(q));
+    if (!cabe) return;
+    const [x, y] = cabe; cajas.push([x, y, x + w, y + h]);
+    g.fillStyle = "#0a1413e0"; g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill(); g.fillStyle = t.color; g.fillText(t.s, x + 5, y + h / 2 + 1);
+  },
+  yo(g) {
+    if (!T.yo) return;
+    const p = this.pt(T.yo.x, T.yo.z), c = salidasCerca()[0];
+    if (c) { const q = this.pt(c.m.x, c.m.z); g.globalAlpha = 0.9; g.strokeStyle = c.m.color; g.lineWidth = 2; g.setLineDash([3, 7]); g.lineCap = "round"; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); g.setLineDash([]); }
+    g.globalAlpha = 1;
+    if (T.yo.yaw !== undefined) {
+      const q = this.pt(T.yo.x + Math.sin(T.yo.yaw), T.yo.z + Math.cos(T.yo.yaw)), a = Math.atan2(q.y - p.y, q.x - p.x);
+      const lejos = this.pt(T.yo.x + 1e3 * Math.sin(T.yo.yaw), T.yo.z + 1e3 * Math.cos(T.yo.yaw)), ang = Math.atan2(lejos.y - p.y, lejos.x - p.x) || a;
+      const gr = g.createRadialGradient(p.x, p.y, 4, p.x, p.y, 62); gr.addColorStop(0, "#ffffffb0"); gr.addColorStop(1, "#ffffff00");
+      g.fillStyle = gr; g.beginPath(); g.moveTo(p.x, p.y); g.arc(p.x, p.y, 62, ang - 0.55, ang + 0.55); g.fill();
+    }
+    this.disco(g, p, 9, "#fff"); this.disco(g, p, 4.5, COLOR.coral, COLOR.coral);
+  },
+  busca(pt, radio) {
+    return (this.hits || []).map((h) => ({ ...h, d: Math.hypot(h.x - pt.x, h.y - pt.y) - h.r })).filter((h) => h.d < radio)
+      .sort((a, b) => (b.aqui - a.aqui) || (b.m.prio - a.m.prio) || (a.d - b.d));
+  },
+});
+
+/* ── Plano ───────────────────────────────────────────────── */
+function crs(g) {
+  const rota = (ll, a) => { if (!a) return ll; const r = (a * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r); return L.latLng(ll.lng * s + ll.lat * c, ll.lng * c - ll.lat * s); };
+  const t = g.transform;
+  return L.extend({}, L.CRS.Simple, {
+    transformation: new L.Transformation(t[0], t[1], -t[2], t[3]),
+    projection: L.extend({}, L.Projection.LonLat, { project: (ll) => L.Projection.LonLat.project(rota(L.latLng(ll), g.rotation)), unproject: (p) => rota(L.Projection.LonLat.unproject(p), -g.rotation) }),
+  });
+}
+const limites = (b) => L.latLngBounds([b[0][1], b[0][0]], [b[1][1], b[1][0]]);
+
+async function cargaSvg() {
+  const yo = turno;
+  const txt = await fetch(GEO.svgPath).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+  if (yo !== turno) return null;
+  const doc = new DOMParser().parseFromString(txt, "image/svg+xml").documentElement;
+  if (doc.nodeName !== "svg") throw new Error("SVG no válido");
+  doc.querySelectorAll("style,script,foreignObject").forEach((n) => n.remove());
+  for (const n of doc.querySelectorAll("*")) for (const a of [...n.attributes]) if (/^on/i.test(a.name) || (/href$/i.test(a.name) && !a.value.startsWith("#"))) n.removeAttribute(a.name);
+  return document.importNode(doc, true);
+}
+const grupos = (svg) => [...svg.children].filter((c) => c.nodeName === "g" && c.id);
+const esGrupo = (g, n) => g.id === n || g.dataset.keepWithGroup === n;
+
+async function ponPlano() {
+  base?.remove(); extra?.remove(); base = extra = null;
+  const quiere = E.estilo === "schema" ? GEO.svgPath : !GEO.tilePath && GEO.svgPath;
+  const yo = turno;
+  if (GEO.svgPath && !svgRaiz) {
+    try { svgRaiz = await cargaSvg(); } catch { if (yo === turno && quiere) avisa("No se ha podido descargar el plano. Los marcadores siguen funcionando."); }
+    if (yo !== turno || base) return;
+  }
+  if (quiere && svgRaiz) {
+    base = L.svgOverlay(svgRaiz, limites(GEO.svgBounds || GEO.bounds), { className: "plano", interactive: false }).addTo(map);
+  } else if (GEO.tilePath) {
+    base = tesela(GEO.tilePath).addTo(map);
+    base.on("tileerror", () => { if (!base?.fallo && base) { base.fallo = 1; setTimeout(() => base && !base._container?.querySelector(".leaflet-tile-loaded") && avisa("El plano no responde ahora mismo. Los marcadores siguen funcionando."), 2500); } });
+  }
+  ponPlanta();
+}
+const tesela = (u) => L.tileLayer(u, { tileSize: GEO.tileSize || 256, bounds: limites(GEO.bounds), minZoom: 0, maxZoom: map.getMaxZoom(), maxNativeZoom: GEO.maxZoom });
+function ponPlanta() {
+  extra?.remove(); extra = null;
+  const f = GEO.floors[T.planta], enSvg = base instanceof L.SVGOverlay;
+  if (svgRaiz) for (const g of grupos(svgRaiz)) {
+    const b = esGrupo(g, GEO.svgLayer), e = f && enSvg && f.svg && esGrupo(g, f.svg);
+    g.classList.toggle("fuera", !b && !e); g.classList.toggle("apagado", !!f && b);
+  }
+  if (!enSvg) base?.getContainer()?.classList.toggle("apagado", !!f);
+  if (f && !(enSvg && f.svg)) {
+    if (f.tile) extra = tesela(f.tile).addTo(map);
+    else if (f.svg && svgRaiz) {
+      const copia = svgRaiz.cloneNode(true);
+      for (const g of grupos(copia)) { g.classList.remove("apagado"); g.classList.toggle("fuera", !esGrupo(g, f.svg)); }
+      extra = L.svgOverlay(copia, limites(GEO.svgBounds || GEO.bounds), { className: "plano", interactive: false }).addTo(map);
+    }
+  }
+  pintaPlantas(); lienzo?.pinta();
+}
+function cambiaPlanta(i) { if (i === T.planta) return; T.planta = i; ponPlanta(); }
+
+function creaMapa() {
+  map?.remove(); base = extra = svgRaiz = null; T.planta = -1;
+  const b = limites(GEO.bounds);
+  map = L.map($("lienzo"), { crs: crs(GEO), zoomControl: false, attributionControl: false, zoomSnap: 0.1, zoomDelta: 0.8, wheelPxPerZoomLevel: 110, minZoom: 0, maxZoom: Math.max(GEO.maxZoom, 6) + 1.5, maxBounds: b.pad(0.6), maxBoundsViscosity: 0.6 });
+  encuadra(false);
+  lienzo = new Lienzo(); map.addLayer(lienzo);
+  map.on("click", (e) => {
+    if (T.colocar) return aquiEstoy({ x: e.latlng.lng, z: e.latlng.lat });
+    const h = lienzo.busca(e.layerPoint, matchMedia("(pointer:coarse)").matches ? 13 : 5);
+    selecciona(h[0]?.m || null, h.slice(1, 9).map((x) => x.m));
+  });
+  map.on("contextmenu", (e) => aquiEstoy({ x: e.latlng.lng, z: e.latlng.lat }));
+  map.on("mousemove", (e) => {
+    const h = !T.colocar && lienzo.busca(e.layerPoint, 3)[0], g = $("globo");
+    map.getContainer().style.cursor = h ? "pointer" : "";
+    g.hidden = !h; if (!h) return;
+    g.textContent = h.m.t === "boss" ? [h.m.n, h.m.zona.n, pct(h.m.zona.prob)].filter(Boolean).join(" · ") : h.m.n;
+    g.style.left = Math.min(e.containerPoint.x + 14, map.getSize().x - 200) + "px"; g.style.top = e.containerPoint.y + 14 + "px";
+  });
+  map.on("mouseout", () => ($("globo").hidden = true));
+  ponPlano();
+}
+function encuadra(anim = true) {
+  const movil = innerWidth <= 860, op = movil ? { paddingTopLeft: [8, 170], paddingBottomRight: [8, 12] } : { paddingTopLeft: [90, 70], paddingBottomRight: [130, 20] };
+  map.fitBounds(limites(GEO.svgBounds || GEO.bounds), { ...op, animate: anim });
+}
+function vuelaA(m, cerca = 0.35) {
+  const z = Math.min(map.getMaxZoom(), Math.log2(1 / (cerca * Math.abs(GEO.transform[0]))));
+  map.flyTo([m.z, m.x], Math.max(map.getZoom(), z), { duration: 0.6 });
+}
+function vuelaATodos(ms) {
+  if (!ms.length) return;
+  if (ms.length === 1) return vuelaA(ms[0]);
+  map.flyToBounds(L.latLngBounds(ms.map((m) => [m.z, m.x])).pad(0.15), { duration: 0.6, maxZoom: map.getMaxZoom() - 2, paddingTopLeft: [20, 90], paddingBottomRight: [80, 40] });
+}
+
+/* ── Mi posición ─────────────────────────────────────────── */
+function aquiEstoy(p, silencio) {
+  if (p.y !== undefined) { const m = { x: p.x, y: p.y, z: p.z }; calculaPlantas(m); if (GEO.floors.length) cambiaPlanta(m.base ? -1 : m.pl[0]); }
+  T.yo = p; T.colocar = false; $("lienzo").classList.remove("colocar");
+  if (!dentro(GEO.bounds, p.x, p.z)) avisa(`Esa posición queda fuera de ${MAPA.name}. ¿Tienes elegido el mapa correcto?`);
+  else if (!map.getBounds().contains([p.z, p.x])) map.panTo([p.z, p.x]);
+  const c = salidasCerca()[0];
+  if (c && !silencio) avisa(`Salida más cercana: ${c.m.n}, a ${Math.round(c.d)} m`);
+  pintaCuerpo(); pintaCtl(); lienzo.pinta();
+}
+function salidasCerca() {
+  return marcas.filter((m) => m.t === "salida" && m.mia && !m.d.out).map((m) => {
+    if (!T.yo) return { m };
+    const a = map.project([T.yo.z, T.yo.x], 0), b = map.project([m.z, m.x], 0);
+    return { m, d: Math.hypot(m.x - T.yo.x, m.z - T.yo.z), a: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90 };
+  }).sort((p, q) => (T.yo ? p.d - q.d : p.m.n.localeCompare(q.m.n, "es")));
+}
+// Las capturas del juego llevan la posición en el nombre: 2026-01-31[20-15]_12.34, 5.67, -89.01_0.0, 0.7, 0.0, 0.7_… (0).png
+function leeCaptura(nombre) {
+  const n = String.raw`(-?\d+(?:\.\d+)?)`, r = nombre.match(new RegExp(String.raw`\]_?${n}, ${n}, ${n}(?:_?${n}, ${n}, ${n}, ${n})?`));
+  if (!r) return null;
+  const [x, y, z, a, b, c, d] = r.slice(1).map((v) => (v === undefined ? undefined : +v));
+  const p = { x, y, z };
+  if (d !== undefined) p.yaw = Math.atan2(2 * (d * b + a * c), 1 - 2 * (c * c + b * b));
+  return p;
+}
+async function vigila() {
+  if (T.vigia) { clearInterval(T.vigia); T.vigia = null; pintaCuerpo(); return avisa("Seguimiento por capturas desactivado."); }
+  if (!window.showDirectoryPicker) return avisa("Este navegador no deja leer carpetas. Usa Chrome o Edge en el PC, o arrastra la captura encima del mapa.");
+  let dir;
+  try { dir = await showDirectoryPicker({ id: "tarkov", startIn: "documents" }); } catch { return; }
+  const vistas = new Set();
+  const lee = async (primera) => {
+    let ultima = null;
+    try { for await (const n of dir.keys()) if (n.endsWith(".png") && !vistas.has(n)) { vistas.add(n); if (!ultima || n > ultima) ultima = n; } }
+    catch { clearInterval(T.vigia); T.vigia = null; pintaCuerpo(); return avisa("He perdido el acceso a la carpeta. Vuelve a elegirla."); }
+    const p = !primera && ultima && leeCaptura(ultima); if (p) aquiEstoy(p);
+  };
+  await lee(true);
+  T.vigia = setInterval(lee, 1500); pintaCuerpo();
+  avisa("Listo. Haz una captura en el juego y tu posición aparecerá en el mapa.");
+}
+addEventListener("dragover", (e) => e.preventDefault());
+addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (!f || !map) return; const p = leeCaptura(f.name); p ? aquiEstoy(p) : avisa("El nombre de ese archivo no lleva coordenadas. Tiene que ser una captura hecha con la tecla del juego, sin renombrar."); });
+
+/* ── Reloj de raid ───────────────────────────────────────── */
+const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+function horaTarkov(izq) { const d = new Date((Date.now() * 7 + (izq ? 0 : 432e5)) % 864e5); return d.toISOString().slice(11, 16); }
+function tic() {
+  if (!D) return;
+  const total = (E.dur || D.duration) * 6e4, queda = E.fin ? E.fin - Date.now() : total, corto = !!E.fin && queda < 6e5;
+  const t = $("tiempo");
+  if (t) {
+    t.textContent = mmss(queda); t.classList.toggle("corto", corto);
+    $("barra").firstChild.style.width = Math.max(0, Math.min(100, (queda / (D.duration * 6e4)) * 100)) + "%";
+    const h = MAPA.slug === "factory" ? `Siempre a las <b>${DEF.id === "factory" ? "15:28" : "03:28"}</b>` : /^the-l|icebreaker|terminal|end-of/.test(MAPA.slug) ? "" : `En Tarkov son las <b>${horaTarkov(true)}</b> o las <b>${horaTarkov(false)}</b>`;
+    $("horas").innerHTML = (E.fin && queda <= 0 ? "<b>Se acabó el tiempo.</b> " : "") + h;
+  }
+  const r = document.querySelector("#ui-movil .r"); r.textContent = E.fin ? mmss(queda) : ""; r.classList.toggle("corto", corto);
+  document.title = E.fin && queda > 0 ? `${mmss(queda)} · ${MAPA.name}` : `${MAPA.name} · RAIDMAP`;
+  for (const n of document.querySelectorAll("[data-min]")) { const q = E.fin ? queda - (D.duration - n.dataset.min) * 6e4 : 0; n.textContent = !E.fin ? "" : q > 0 ? ` · faltan ${mmss(q)}` : " · ya puede haber salido"; }
+}
+setInterval(tic, 500);
+function reloj(accion) {
+  if (accion === "ini") E.fin = E.fin ? 0 : Date.now() + D.duration * 6e4;
+  else E.fin = (E.fin || Date.now() + D.duration * 6e4) + accion * 6e4;
+  guarda(); pintaCuerpo(); tic();
+}
+
+/* ── Interfaz ────────────────────────────────────────────── */
+let avisoT;
+function avisa(s) { const a = $("aviso"); a.textContent = s; a.hidden = false; clearTimeout(avisoT); avisoT = setTimeout(() => (a.hidden = true), 4200); }
+
+function pintaSeg() {
+  for (const s of document.querySelectorAll("[data-seg]")) { const k = s.dataset.seg, op = k === "modo" ? MODOS : BANDOS; s.innerHTML = Object.entries(op).map(([v, n]) => `<button data-${k}="${v}" aria-pressed="${E[k] === v}">${n}</button>`).join(""); }
+  if (!MAPA) return;
+  $("mapa").innerHTML = `<span>${esc(MAPA.name)}</span>${ico("abajo")}`;
+  const v = $("variante"); v.hidden = MAPA.variants.length < 2;
+  v.innerHTML = MAPA.variants.map((x) => `<button data-var="${x.id}" aria-pressed="${x.id === DEF.id}">${esc(x.label)}</button>`).join("");
+  document.querySelector("#ui-movil strong").textContent = MAPA.name;
+  document.querySelector("#ui-movil .modo").textContent = `${MODOS[E.modo]} · ${BANDOS[E.bando]}`;
+  $("tabs").innerHTML = [["raid", "Raid", "salir"], ["loot", "Loot", "gema"], ["mis", "Misiones", "bandera"], ["capas", "Capas", "capas"]].map(([id, n, i]) => `<button role="tab" data-tab="${id}" aria-selected="${E.tab === id}">${ico(i)}${n}</button>`).join("");
+}
+function pintaPre() { const limpio = !Object.keys(E.capas).length; $("pre").innerHTML = Object.entries(PRESETS).map(([k, [n]]) => `<button data-pre="${k}" aria-pressed="${limpio && E.preset === k}">${n}</button>`).join(""); }
+function pintaPlantas() {
+  const alto = (f) => { const h = f.ext.map((e) => e.height); return Math.min(...h.map((x) => (x[0] > -500 ? x[0] : x[1] < 500 ? x[1] - 50 : 0))); };
+  const hr = GEO.heightRange || [0, 0], suelo = hr[0] > -500 ? hr[0] : 0;
+  const filas = GEO.floors.map((f, i) => ({ i, n: f.n, h: alto(f) })).concat({ i: -1, n: GEO.baseName || "Base", h: suelo }).sort((a, b) => b.h - a.h);
+  const c = $("plantas"); c.hidden = !GEO.floors.length;
+  c.innerHTML = filas.map((f) => `<button data-planta="${f.i}" aria-pressed="${f.i === T.planta}">${esc(f.n)}</button>`).join("");
+  const act = c.querySelector("[aria-pressed=true]"); if (act) c.scrollTop = act.offsetTop - (c.clientHeight - act.offsetHeight) / 2;
+}
+function pintaCtl() {
+  const dos = GEO.svgPath && GEO.tilePath;
+  $("ctl").innerHTML = `<button data-act="yo" aria-pressed="${T.colocar}" title="Marcar dónde estás (P)" aria-label="Marcar dónde estás">${ico("gps")}</button>` +
+    (dos ? `<button data-act="estilo" title="Cambiar entre esquema y satélite (V)" aria-label="Cambiar entre esquema y satélite">${ico(E.estilo === "schema" ? "satelite" : "mapa")}</button>` : "") +
+    `<button data-act="todo" title="Ver el mapa entero (0)" aria-label="Ver el mapa entero">${ico("encuadre")}</button><button data-act="mas" aria-label="Acercar">${ico("mas")}</button><button data-act="menos" aria-label="Alejar">${ico("menos")}</button>`;
+}
+
+const etiquetasSalida = (d) => [d.coop && "Coop.: un PMC y un Scav juntos", d.flare && "Pide bengala verde", d.car && "Vehículo, un solo viaje", d.item && (objeto(d.item[0]).id === "5449016a4bdc2d6f028b456f" ? `Cuesta ${d.item[1].toLocaleString("es")} ₽` : `Necesitas ${objeto(d.item[0]).n}${d.item[1] > 1 ? " ×" + d.item[1].toLocaleString("es") : ""}`), d.out && "Fuera del plano según los datos"].filter(Boolean);
+const filaMarca = (m, s, v, icono) => `<button class="fila" data-m="${marcas.indexOf(m)}" style="--c:${m.color}">${icono || `<span class="ic">${ico(m.icono)}</span>`}<span class="n">${esc(m.n)}</span><span class="v">${v || ""}</span>${s ? `<span class="s">${s}</span>` : ""}</button>`;
+
+function vistaRaid() {
+  const cerca = salidasCerca(), tr = marcas.filter((m) => m.t === "transito"), jefes = D.bosses.filter((b) => b.s !== "santa-claus");
+  const goons = IDX.goons[E.modo]?.[0];
+  let h = `<div id="ui-reloj"><div id="ui-tiempo"></div><div class="botones"><button class="btn ${E.fin ? "" : "fuerte"}" data-rel="ini">${E.fin ? "Parar" : "Empezar"}</button><button class="btn" data-rel="-1" aria-label="Quitar un minuto">−1</button><button class="btn" data-rel="1" aria-label="Añadir un minuto">+1</button></div><div id="ui-barra"><i></i></div><div id="ui-horas"></div></div>`;
+  if (E.bando === "scav" && !MAPA.scav) h += `<p style="color:var(--scav);font-weight:600;margin-top:16px">En este mapa solo se juega como PMC.</p>`;
+  h += `<h2>Tus salidas <small>${cerca.length + (tr.length ? ` y ${tr.length} ${tr.length === 1 ? "tránsito" : "tránsitos"}` : "")}</small></h2>`;
+  if (!T.yo) h += `<div class="chips"><button class="btn" data-act="yo">${ico("gps")}Marcar dónde estoy</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo capturas" : "Seguir mis capturas"}</button></div>`;
+  else h += `<div class="chips"><button class="btn" data-act="borrayo">${ico("cerrar")}Quitar mi posición</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo" : "Seguir capturas"}</button></div>`;
+  h += `<p class="nota">${E.bando === "pmc" ? "Tus salidas dependen de dónde empiezas" : "Como Scav solo tendrás algunas de estas"}: pulsa O dos veces en el juego para ver las que te tocan.</p>`;
+  h += cerca.length ? `<div class="lista">${cerca.map(({ m, d, a }) => filaMarca(m, etiquetasSalida(m.d).map(esc).join(" · "), d === undefined ? "" : `${Math.round(d)} m <span class="flecha" style="transform:rotate(${a.toFixed()}deg)">↑</span>`)).join("")}</div>` : `<p class="nota">tarkov.dev no publica salidas para ${E.bando === "scav" && !MAPA.scav ? "Scav en este mapa." : "esta versión del mapa."}</p>`;
+  if (tr.length) h += `<div class="lista">${tr.map((m) => filaMarca(m)).join("")}</div>`;
+  h += `<h2>Jefes y grupos <small>${MODOS[E.modo]}</small></h2>`;
+  if (goons) h += `<p class="nota">Goons vistos por última vez en <b style="color:var(--tinta)">${esc(IDX.maps.find((m) => m.slug === goons.m)?.name)}</b> ${haceRato(goons.t)}.</p>`;
+  if (D.aiPmc) h += `<p class="nota">En PvE hay hasta ${D.aiPmc} grupos de PMC de la IA recorriendo el mapa.</p>`;
+  h += jefes.length ? `<div class="lista">${jefes.map((b) => {
+    const max = Math.max(...b.w.map((w) => w.c)), g = b.w[0].g, t = b.w.length === 1 && b.w[0].t > 60 && b.w[0].t < D.duration * 60 ? b.w[0].t : 0;
+    const s = [b.zonas.length ? [...new Set(b.zonas.map((z) => z.n).filter(Boolean))].slice(0, 4).map(esc).join(", ") || `${b.zonas.length} ${b.zonas.length === 1 ? "zona" : "zonas"} en el mapa` : "Sin zona fija", b.w.length > 1 && `${b.w.length} oleadas`, g.length && "con " + g.map((x) => `${x[1] === x[2] ? x[1] : x[1] + "–" + x[2]} ${esc(x[0])}`).join(" y ")].filter(Boolean).join(" · ") + (t ? ` · desde el min ${Math.round(t / 60)}<span data-min="${t / 60}"></span>` : "");
+    return `<button class="fila" data-boss="${b.s}">${b.img ? `<img src="${esc(b.img)}" alt="" loading="lazy">` : `<span class="ic" style="--c:var(--coral)">${ico("craneo")}</span>`}<span class="n">${esc(b.n)}</span><span class="v">${pct(max)}</span><span class="s">${s}</span></button>`;
+  }).join("")}</div>` : `<p class="nota">Ningún jefe en esta versión.</p>`;
+  if (D.access.length) h += `<h2>Para entrar</h2><div class="lista">${D.access.map((i) => { const o = objeto(i); return `<div class="fila"><img class="obj" src="${o.img}" alt=""><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span></div>`; }).join("")}</div>`;
+  return h;
+}
+
+function zonasLoot() {
+  const acc = {};
+  for (const m of marcas) if (m.t === "loot" && m.media >= E.minimo) {
+    let mejor = null, d = 140;
+    for (const r of GEO.labels) { const q = Math.hypot(r.position[0] - m.x, r.position[1] - m.z); if (q < d) { d = q; mejor = r.text; } }
+    if (mejor) { const a = (acc[mejor] ??= { n: mejor, v: 0, ms: [] }); a.v += m.media; a.ms.push(m); }
+  }
+  return Object.values(acc).sort((a, b) => b.v - a.v).slice(0, 6);
+}
+function vistaLoot() {
+  const z = zonasLoot(), cont = capas.filter((l) => l.g === "Contenedores"), n = marcas.filter((m) => m.t === "loot" && m.media >= E.minimo).length;
+  const llaves = {}; for (const m of marcas) if (m.t === "lock") (llaves[m.llave] ??= []).push(m);
+  let h = "";
+  if (D.loose.length) h += `<h2>Loot suelto <small><span id="ui-nloot">${n}</span> puntos</small></h2><label class="nota" for="ui-min">Valor medio de lo que puede salir: <b style="color:var(--tinta)" id="ui-vmin">${E.minimo ? "desde " + rublos(E.minimo) : "cualquiera"}</b></label><input type="range" id="ui-min" min="0" max="250000" step="10000" value="${E.minimo}">
+    <p class="nota"><span style="color:#a9b8b2">◆</span> normal <span style="color:#6fb7ff">◆</span> +30k <span style="color:#c79bff">◆</span> +75k <span style="color:#f3cf57">◆</span> +150k. Son sitios donde <em>puede</em> aparecer, no siempre hay algo.</p>`;
+  if (z.length) h += `<h2>Zonas con más valor</h2><div class="lista" id="ui-zloot">${listaZonas(z)}</div>`;
+  if (cont.length) h += `<h2>Contenedores <small><button class="enlace" data-cont="1">Todos</button> <button class="enlace" data-cont="0">Ninguno</button></small></h2><div class="chips">${cont.map((l) => `<button class="chip" style="--c:${l.color}" data-capa="${l.id}" aria-pressed="${capaOn(l.id)}">${ico(l.icono)}${esc(l.n)} <b>${l.num}</b></button>`).join("")}</div>`;
+  const ll = Object.entries(llaves).map(([i, ms]) => ({ o: objeto(i), i, ms })).sort((a, b) => b.o.precio - a.o.precio);
+  if (ll.length) h += `<h2>Llaves de este mapa <small>${ll.length}</small></h2><div class="lista">${ll.map(({ o, i, ms }) => `<button class="fila" data-llave="${i}"><img class="obj" src="${o.img}" alt="" loading="lazy"><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span>${ms.length > 1 ? `<span class="s">Abre ${ms.length} cerraduras</span>` : ""}</button>`).join("")}</div>`;
+  return h || `<p class="nota" style="padding-top:16px">tarkov.dev todavía no publica loot de este mapa.</p>`;
+}
+const listaZonas = (z) => z.map((a, i) => `<button class="fila" data-zloot="${i}" style="--c:var(--oro)"><span class="ic">${ico("gema")}</span><span class="n">${esc(a.n)}</span><span class="v">${a.ms.length} puntos</span><span class="s">Media de ${rublos(a.v / a.ms.length)} por punto</span></button>`).join("");
+
+let filtroMis = "";
+function vistaMis() {
+  const s = siguiendo(), f = plano(filtroMis);
+  const lista = D.quests.filter((q) => !f || plano(q.n + " " + q.t).includes(f)).sort((a, b) => s.has(b.id) - s.has(a.id));
+  if (!D.quests.length) return `<p class="nota" style="padding-top:16px">No hay misiones con objetivos en este mapa.</p>`;
+  return `<h2>Misiones aquí <small>${s.size ? D.quests.filter((q) => s.has(q.id)).length + " seguidas de " : ""}${D.quests.length}</small></h2><p class="nota">Marca con la estrella las que llevas activas y solo verás esos objetivos. Se guardan por modo.${E.bando === "scav" ? " Casi todas se hacen con el PMC." : ""}</p>
+  <div class="chips" style="margin-bottom:8px"><button class="btn" data-act="todasmis" aria-pressed="${E.todasMis}">${ico("bandera")}Enseñar todas en el mapa</button></div>
+  <input class="campo" id="ui-fmis" type="search" placeholder="Filtrar por misión o comerciante" aria-label="Filtrar misiones" value="${esc(filtroMis)}">
+  <div style="margin-top:8px" id="ui-lmis">${listaMis(lista, s)}</div>`;
+}
+const listaMis = (l, s) => l.map((q) => `<details class="mis"><summary><button class="sigue" data-sigue="${q.id}" aria-pressed="${s.has(q.id)}" aria-label="Seguir ${esc(q.n)}">${ico(s.has(q.id) ? "estrella" : "estrella0")}</button><span><b style="font-weight:600">${esc(q.n)}</b><br><span class="nota">${esc(q.t)}${q.l ? ` · nivel ${q.l}` : ""}${q.kp ? " · Kappa" : ""}${q.fc ? " · " + esc(q.fc) : ""}</span></span>${ico("abajo")}</summary>
+  <div class="cont"><ul>${q.o.map((o) => `<li>${esc(o.d)}${o.c ? ` <b>×${o.c}</b>` : ""}${o.opt ? ' <span class="nota">(opcional)</span>' : ""}${o.k ? `<br><span class="nota">Llave: ${o.k.map((i) => esc(objeto(i).n)).join(", ")}</span>` : ""}</li>`).join("")}</ul>${q.o.some((o) => o.p || o.z) ? `<button class="btn" data-qver="${q.id}">${ico("chincheta")}Ver en el mapa</button> ` : ""}<a class="enlace" href="${esc(q.w)}" target="_blank" rel="noopener">Fotos y guía en la wiki ${ico("fuera")}</a></div></details>`).join("") || `<p class="nota">Ninguna misión coincide.</p>`;
+
+function vistaCapas() {
+  const gs = ["Salidas", "Enemigos", "Loot", "Mecanismos", "Peligros", "Misiones", "Mapa"];
+  return gs.map((g) => { const l = capas.filter((c) => c.g === g && c.num); return l.length ? `<h2>${g}</h2><div class="lista">${l.map((c) => `<label class="fila capa" style="--c:${c.color}">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="ic">${ico(c.icono)}</span>`}<span class="n">${esc(c.n)}</span><span class="v">${c.num}</span><input type="checkbox" data-capa="${c.id}" ${capaOn(c.id) ? "checked" : ""}><span class="sw"></span></label>`).join("")}</div>` : ""; }).join("") +
+    `<h2>Atajos de teclado</h2><p class="nota"><b>1–4</b> vistas rápidas · <b>/</b> buscar · <b>M</b> mapas · <b>P</b> mi posición · <b>V</b> satélite · <b>RePág/AvPág</b> plantas · <b>0</b> mapa entero. Clic derecho o pulsación larga: estoy aquí.</p>
+    <div id="ui-pie">Datos: <a href="https://tarkov.dev">tarkov.dev</a>, actualizados ${haceRato(new Date(IDX.built))}.${GEO.author ? ` Plano: <a href="${esc(GEO.authorLink)}">${esc(GEO.author)}</a>${GEO.svgPath ? ` (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>, colores modificados)` : ""}.` : " De este mapa aún no hay plano: solo coordenadas."} Proyecto de fans sin relación con Battlestate Games.</div>`;
+}
+function pintaCuerpo(arriba) {
+  if (!D) return;
+  const c = $("cuerpo"), y = c.scrollTop;
+  c.innerHTML = `<section>${{ raid: vistaRaid, loot: vistaLoot, mis: vistaMis, capas: vistaCapas }[E.tab]()}</section>`;
+  c.scrollTop = arriba ? 0 : y; tic();
+}
+
+/* Ficha del marcador */
+function selecciona(m, otros = []) {
+  T.sel = m; const f = $("ficha"); lienzo.pinta();
+  if (!m) { f.hidden = true; return; }
+  document.querySelector("#ui-panel").classList.remove("abierto");
+  if (!visibleAqui(m) && m.t !== "rotulo") cambiaPlanta(m.base ? -1 : m.pl[0]);
+  const l = capas.find((c) => c.id === m.l), datos = [], dato = (n, v) => datos.push(`<div>${v}<small>${n}</small></div>`);
+  let tipo = l.n, h = "";
+  if (T.yo) dato("de ti", Math.round(Math.hypot(m.x - T.yo.x, m.z - T.yo.z)) + " m");
+  if (GEO.floors.length && !m.libre) dato("altura", esc(m.base ? nombrePlanta(-1) : m.pl.map(nombrePlanta).join(" / ")));
+  if (m.t === "salida") { tipo = { pmc: "Salida de PMC", scav: "Salida de Scav", shared: "Salida de PMC y Scav" }[m.d.f]; const e = etiquetasSalida(m.d); if (e.length) h = e.map((x) => `<p>${esc(x)}.</p>`).join(""); if (plano(m.d.en) !== plano(m.n)) h += `<p class="nota">En inglés: ${esc(m.d.en)}</p>`; }
+  if (m.t === "transito") { tipo = "Tránsito"; if (m.d.to) h = `<button class="btn" data-ir="${m.d.to}">Abrir ese mapa</button>`; }
+  if (m.t === "boss" || m.t === "punto") {
+    tipo = "Jefe o grupo · " + MODOS[E.modo]; dato(`en ${esc(m.zona.n || "esta zona")}`, pct(m.zona.prob)); if (m.d.hp) dato("vida total", m.d.hp.toLocaleString("es"));
+    h = m.d.w.slice(0, 8).map((w) => { const de = w.g.map((g) => `${g[1] === g[2] ? g[1] : g[1] + "–" + g[2]} ${esc(g[0])}`).join(", "); const cuando = w.sw ? "al activar un interruptor" : w.t >= D.duration * 60 ? "por evento, sin hora fija" : w.t > 5 ? `desde el minuto ${Math.round(w.t / 60)}` : "al empezar la raid"; return `<p><b>${pct(w.c)}</b> ${cuando}${de ? `, con ${de}` : ""}.</p>`; }).join("");
+  }
+  if (m.t === "loot") {
+    tipo = "Loot suelto: puede salir"; dato("valor medio", rublos(m.media)); if (m.items.length > 1) dato("lo mejor", rublos(m.max));
+    h = `<div class="lista">${m.items.map((i) => [i, objeto(i)]).sort((a, b) => b[1].precio - a[1].precio).map(([i, o]) => `<button class="fila" data-obj="${i}"><img class="obj" src="${o.img}" alt="" loading="lazy"><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span>${o.celdas > 1 ? `<span class="s">${rublos(o.precio / o.celdas)} por casilla</span>` : ""}</button>`).join("")}</div>`;
+  }
+  if (m.t === "lock") { const o = objeto(m.llave); tipo = (CERRADURA[m.tipo] || "Cerradura") + (m.luz ? " · necesita corriente" : ""); dato("precio de la llave", rublos(o.precio)); h = `<img src="${o.img}" alt="" width="64" height="64"> `; }
+  if (m.t === "spawn") h = `<p class="nota">${m.l === "scav" ? "Aquí puede aparecer un Scav de la IA." : "Aquí puede empezar un jugador."}</p>`;
+  if (m.t === "quest") { tipo = `Misión de ${esc(m.q.t)}`; h = `<p>${esc(m.o.d)}</p>${m.o.q ? `<p class="nota">Objeto: ${esc(m.o.q)}</p>` : ""}${m.o.k ? `<p class="nota">Llave: ${m.o.k.map((i) => esc(objeto(i).n)).join(", ")}</p>` : ""}<a class="enlace" href="${esc(m.q.w)}" target="_blank" rel="noopener">Fotos y guía en la wiki ${ico("fuera")}</a>`; }
+  if (otros.length) h += `<div class="otros"><span class="nota">También aquí</span><div class="lista">${otros.map((o) => filaMarca(o)).join("")}</div></div>`;
+  f.innerHTML = `<button class="x" data-act="cierra" aria-label="Cerrar ficha">${ico("cerrar")}</button><p class="tipo" style="color:${m.color}">${tipo}</p><h3>${esc(m.n)}</h3>${datos.length ? `<div class="datos">${datos.join("")}</div>` : ""}${h}`;
+  f.hidden = false; f.scrollTop = 0;
+}
+
+function enfoca(n, test) {
+  T.foco = { n, test }; const ms = marcas.filter((m) => test(m) && m.t !== "punto");
+  $("foco").hidden = false; $("foco").firstChild.textContent = `${n} · ${ms.length} ${ms.length === 1 ? "sitio" : "sitios"}`;
+  selecciona(null); document.querySelector("#ui-panel").classList.remove("abierto");
+  if (ms.length === 1) { vuelaA(ms[0]); selecciona(ms[0]); } else vuelaATodos(ms);
+  lienzo.pinta();
+}
+function sinFoco() { T.foco = null; $("foco").hidden = true; lienzo?.pinta(); }
+
+/* Buscador */
+let hallazgos = [];
+function busca(q) {
+  const r = $("res"); q = plano(q.trim()); if (q.length < 2) { r.hidden = true; return; }
+  const ok = (...s) => s.some((x) => plano(x).includes(q)), out = [];
+  const objs = {}; for (const m of marcas) if (m.t === "loot") for (const i of m.items) (objs[i] ??= []).push(m);
+  for (const [i, ms] of Object.entries(objs)) { const o = objeto(i); if (ok(o.n, o.en, o.corto)) out.push({ n: o.n, s: `Loot suelto · ${ms.length} ${ms.length === 1 ? "sitio" : "sitios"} · ${rublos(o.precio)}`, img: o.img, test: (m) => m.items?.includes(+i), p: 2 + (plano(o.corto) === q ? 3 : 0) }); }
+  const ll = {}; for (const m of marcas) if (m.t === "lock") (ll[m.llave] ??= []).push(m);
+  for (const [i, ms] of Object.entries(ll)) { const o = objeto(i); if (ok(o.n, o.en, o.corto)) out.push({ n: o.n, s: `Llave · ${ms.length} ${ms.length === 1 ? "cerradura" : "cerraduras"} · ${rublos(o.precio)}`, img: o.img, test: (m) => m.llave === +i, p: 2 }); }
+  for (const l of capas) if ((l.g === "Contenedores" || l.id.startsWith("boss:")) && l.num && ok(l.n, l.id.slice(l.id.indexOf(":") + 1).replace(/-/g, " "))) out.push({ n: l.n, s: l.g === "Contenedores" ? `Contenedor · ${l.num}` : "Jefe o grupo", icono: l.icono, c: l.color, test: (m) => m.l === l.id, p: 3 });
+  for (const m of marcas) if (["salida", "transito", "rotulo"].includes(m.t) && ok(m.n, m.d?.en || "")) out.push({ n: m.n, s: { salida: "Salida", transito: "Tránsito", rotulo: "Zona del mapa" }[m.t], icono: m.icono, c: m.color, m, p: 3 });
+  for (const x of D.quests) if (ok(x.n) && x.o.some((o) => o.p || o.z)) out.push({ n: x.n, s: `Misión de ${x.t}`, icono: "bandera", c: COLOR.mision, test: (m) => m.q === x, p: 1 });
+  hallazgos = out.sort((a, b) => b.p - a.p || a.n.localeCompare(b.n, "es")).slice(0, 30);
+  r.innerHTML = hallazgos.length ? `<div class="lista">${hallazgos.map((x, i) => `<button class="fila" data-hit="${i}" style="--c:${x.c || ""}">${x.img ? `<img class="obj" src="${x.img}" alt="">` : `<span class="ic">${ico(x.icono)}</span>`}<span class="n">${esc(x.n)}</span><span class="s">${esc(x.s)}</span></button>`).join("")}</div>` : `<p class="nota">Nada con ese nombre en ${esc(MAPA.name)}. Prueba en inglés o con la abreviatura del juego.</p>`;
+  r.hidden = false;
+}
+function elige(i) {
+  const x = hallazgos[i]; if (!x) return;
+  $("res").hidden = true; $("q").value = ""; $("q").blur();
+  if (x.m) { sinFoco(); if (x.m.t !== "rotulo") selecciona(x.m); vuelaA(x.m, 0.45); } else enfoca(x.n, x.test);
+}
+
+/* Selector */
+function pintaSelector() {
+  const g = IDX.goons[E.modo]?.[0];
+  $("rejilla").innerHTML = IDX.maps.map((m) => `<button class="mapa" data-abre="${m.slug}" style="background-image:url(assets/mapas/${m.slug}.webp)">${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}<div class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min · ${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores${m.scav ? "" : " · solo PMC"}</span>${m.bosses[E.modo]?.length ? `<span class="jefes">${m.bosses[E.modo].map((b) => `${esc(b[0])} ${pct(b[1])}`).join(", ")}</span>` : ""}</div></button>`).join("");
+}
+const abreSelector = () => { pintaSelector(); pintaSeg(); if (!$("selector").open) $("selector").showModal(); };
+
+/* ── Carga ───────────────────────────────────────────────── */
+async function abre(id) {
+  const m = IDX.maps.find((x) => x.slug === id || x.variants.some((v) => v.id === id)) || IDX.maps[0], v = m.variants.find((x) => x.id === id) || m.variants[0];
+  const yo = ++turno, mismo = DEF?.id === v.id, mismoPlano = MAPA === m && map;
+  let datos;
+  try { datos = await json(`data/${E.modo}/${v.id}.json`); } catch { if (yo === turno) avisa("No he podido cargar los datos del mapa. Comprueba la conexión e inténtalo otra vez."); return; }
+  if (yo !== turno) return;
+  if (MAPA && !mismo) { T.yo = null; E.fin = 0; }
+  D = datos; MAPA = m; DEF = v; GEO = m.geo; PRECIO = OBJ.precios[E.modo]; E.mapa = v.id; T.sel = null; T.foco = null; T.sigo = siguiendo();
+  $("ficha").hidden = true; $("foco").hidden = true;
+  if ($("selector").open) $("selector").close();
+  construye(); guarda(); history.replaceState(null, "", `#${v.id}/${E.modo}/${E.bando}`);
+  pintaSeg(); pintaPre(); pintaCuerpo(!mismo);
+  if (mismoPlano) { pintaPlantas(); lienzo.pinta(); } else creaMapa();
+  pintaCtl();
+}
+function leeHash() { const [m, modo, bando] = location.hash.slice(1).split("/"); if (MODOS[modo]) E.modo = modo; if (BANDOS[bando]) E.bando = bando; return m; }
+
+/* ── Eventos ─────────────────────────────────────────────── */
+const refresca = () => { guarda(); lienzo.pinta(); pintaPre(); };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button,label"); if (!e.target.closest("#ui-busca")) $("res").hidden = true; if (!b) return; const d = b.dataset;
+  if (d.modo || d.bando) { if (d.modo) E.modo = d.modo; else E.bando = d.bando; guarda(); if ($("selector").open) { pintaSeg(); pintaSelector(); if (!MAPA) return; } const abierto = $("selector").open; abre(E.mapa).then(() => { if (abierto) abreSelector(); }); }
+  else if (d.var) abre(d.var);
+  else if (d.abre) { if (MAPA?.slug === d.abre) $("selector").close(); else abre(d.abre); }
+  else if (d.ir) abre(d.ir);
+  else if (d.tab) { const p = $("panel"), movil = innerWidth <= 860; if (movil && p.classList.contains("abierto") && E.tab === d.tab) p.classList.remove("abierto"); else { E.tab = d.tab; p.classList.add("abierto"); selecciona(null); } guarda(); pintaSeg(); pintaCuerpo(true); }
+  else if (d.pre) { E.preset = d.pre; E.capas = {}; sinFoco(); refresca(); pintaCuerpo(); }
+  else if (d.planta) cambiaPlanta(+d.planta);
+  else if (d.m) { const m = marcas[+d.m]; sinFoco(); selecciona(m); vuelaA(m, 0.6); }
+  else if (d.boss) { const x = D.bosses.find((q) => q.s === d.boss); if (x.zonas.length) enfoca(x.n, (m) => m.d === x); else avisa(`${x.n} no tiene zona fija: puede aparecer en cualquier parte.`); }
+  else if (d.zloot) { const z = zonasLoot()[+d.zloot]; const s = new Set(z.ms); enfoca(z.n, (m) => s.has(m)); }
+  else if (d.llave) enfoca(objeto(d.llave).n, (m) => m.llave === +d.llave);
+  else if (d.obj) enfoca(objeto(d.obj).n, (m) => m.items?.includes(+d.obj));
+  else if (d.qver) { const q = D.quests.find((x) => x.id === d.qver); enfoca(q.n, (m) => m.q === q); }
+  else if (d.hit) elige(+d.hit);
+  else if (d.sigue) { e.preventDefault(); const s = siguiendo(); s.has(d.sigue) ? s.delete(d.sigue) : s.add(d.sigue); E.sigo[E.modo] = [...s]; T.sigo = s; if (s.has(d.sigue) && !capaOn("quest")) E.capas.quest = true; const on = s.has(d.sigue); b.setAttribute("aria-pressed", on); b.innerHTML = ico(on ? "estrella" : "estrella0"); refresca(); }
+  else if (d.capa && b.nodeName === "BUTTON") { E.capas[d.capa] = !capaOn(d.capa); b.setAttribute("aria-pressed", E.capas[d.capa]); refresca(); }
+  else if (d.cont) { for (const l of capas) if (l.g === "Contenedores") E.capas[l.id] = d.cont === "1"; refresca(); pintaCuerpo(); }
+  else if (d.rel) reloj(d.rel === "ini" ? "ini" : +d.rel);
+  else if (d.act) accion(d.act);
+  else if (b.id === "ui-mapa" || b.matches("#ui-movil .m")) abreSelector();
+  else if (b.matches("#ui-movil .r")) { E.tab = "raid"; $("panel").classList.add("abierto"); pintaSeg(); pintaCuerpo(true); }
+  else if (b.id === "ui-asa") $("panel").classList.remove("abierto");
+  else if (b.closest("#ui-foco")) sinFoco();
+});
+function accion(a) {
+  if (a === "yo") { T.colocar = !T.colocar; $("lienzo").classList.toggle("colocar", T.colocar); $("panel").classList.remove("abierto"); pintaCtl(); if (T.colocar) avisa("Toca el mapa donde estás."); }
+  else if (a === "borrayo") { T.yo = null; pintaCuerpo(); lienzo.pinta(); }
+  else if (a === "vigia") vigila();
+  else if (a === "estilo") { E.estilo = E.estilo === "schema" ? "sat" : "schema"; guarda(); pintaCtl(); ponPlano(); }
+  else if (a === "todo") encuadra(); else if (a === "mas") map.zoomIn(); else if (a === "menos") map.zoomOut();
+  else if (a === "cierra") selecciona(null);
+  else if (a === "todasmis") { E.todasMis = !E.todasMis; if (E.todasMis) E.capas.quest = true; refresca(); pintaCuerpo(); }
+}
+document.addEventListener("change", (e) => { const c = e.target.dataset?.capa; if (c) { E.capas[c] = e.target.checked; refresca(); } });
+document.addEventListener("input", (e) => {
+  if (e.target.id === "ui-q") busca(e.target.value);
+  if (e.target.id === "ui-min") { E.minimo = +e.target.value; $("vmin").textContent = E.minimo ? "desde " + rublos(E.minimo) : "cualquiera"; $("nloot").textContent = marcas.filter((m) => m.t === "loot" && m.media >= E.minimo).length; const z = $("zloot"); if (z) z.innerHTML = listaZonas(zonasLoot()); if (!capaOn("loose")) E.capas.loose = true; refresca(); }
+  if (e.target.id === "ui-fmis") { filtroMis = e.target.value; const f = plano(filtroMis), s = siguiendo(); $("lmis").innerHTML = listaMis(D.quests.filter((q) => plano(q.n + " " + q.t).includes(f)).sort((a, b) => s.has(b.id) - s.has(a.id)), s); }
+});
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") elige(0); if (e.key === "Escape") { $("res").hidden = true; e.target.blur(); } });
+$("q").addEventListener("focus", (e) => busca(e.target.value));
+document.addEventListener("keydown", (e) => {
+  if (!map || $("selector").open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.nodeName) && e.target.type !== "checkbox") return;
+  const k = e.key.toLowerCase(), pre = Object.keys(PRESETS)[+k - 1];
+  if (pre) { E.preset = pre; E.capas = {}; sinFoco(); refresca(); pintaCuerpo(); }
+  else if (k === "/") { e.preventDefault(); $("q").focus(); } else if (k === "m") abreSelector(); else if (k === "p") accion("yo"); else if (k === "v" && GEO.svgPath && GEO.tilePath) accion("estilo"); else if (k === "0") encuadra();
+  else if (k === "escape") { if (T.colocar) accion("yo"); else if (T.sel) selecciona(null); else sinFoco(); }
+  else if (k === "pageup" || k === "pagedown") { e.preventDefault(); const l = [...document.querySelectorAll("[data-planta]")].map((b) => +b.dataset.planta), i = l.indexOf(T.planta) + (k === "pageup" ? -1 : 1); if (l[i] !== undefined) cambiaPlanta(l[i]); }
+});
+$("selector").addEventListener("cancel", (e) => { if (!MAPA) e.preventDefault(); });
+addEventListener("hashchange", () => { const m = leeHash(); if (m) abre(m); });
+new ResizeObserver(() => map?.invalidateSize({ animate: false })).observe($("lienzo"));
+
+(async () => {
+  document.querySelector("#ui-foco button").innerHTML = ico("cerrar"); $("busca").insertAdjacentHTML("afterbegin", ico("lupa"));
+  try { const [i, o] = await Promise.all([json("data/index.json"), json("data/items.json")]); IDX = i; OBJ = o.items; OBJ.precios = o.prices; }
+  catch { document.body.innerHTML = '<p style="padding:24px">No se han podido cargar los datos. Recarga la página; si la has abierto como archivo, súbela a un servidor o usa GitHub Pages.</p>'; return; }
+  const h = leeHash(); await document.fonts?.load("700 15px 'Sofia Sans Condensed'").catch(() => {});
+  if (h || E.mapa) await abre(h || E.mapa); else abreSelector();
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+})();
+</script>
+</body>
+</html>

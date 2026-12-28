@@ -5,6 +5,7 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 ## Mapas
 
 - **14 mapas**, con Factory de noche, Ground Zero 21+ y The Lab a oscuras como variantes.
+- **Maqueta 3D** de 13 mapas: relieve, edificios, plantas interiores, bosque y agua, con los mismos marcadores a su altura, de tarde o de noche. El motor solo se descarga al pulsar «3D».
 - **Salidas de tu bando**, con lo que piden (dinero, bengala, cooperativa, objeto) y la distancia si marcas dónde estás.
 - **Jefes** con su probabilidad en cada zona, escoltas y oleadas, según el modo.
 - **Loot suelto** coloreado por valor medio, con filtro de precio y las zonas que más valen.
@@ -26,7 +27,7 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 
 El progreso se guarda por modo en tu navegador; no hay cuentas ni servidor.
 
-Atajos del mapa: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `P` mi posición, `V` satélite, `RePág`/`AvPág` plantas, `0` mapa entero.
+Atajos del mapa: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `P` mi posición, `T` maqueta 3D, `V` satélite, `RePág`/`AvPág` plantas, `0` mapa entero.
 
 ## Publicarlo en GitHub Pages
 
@@ -52,6 +53,16 @@ node scripts/build-data.mjs
 
 Para rehacer los planos de `assets/planos/` cuando cambien los mapas, mira la cabecera de `scripts/planos.cjs`.
 
+Para rehacer las maquetas 3D (`assets/3d/`), con la web servida en el puerto 8123:
+
+```bash
+node scripts/tres-extrae.cjs /tmp/tres
+python3 scripts/tres-monta.py /tmp/tres
+node scripts/tres-portadas.cjs
+```
+
+La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.188 empaquetado con esbuild, con lo justo para la maqueta.
+
 ## Cómo está hecho
 
 | Archivo | Qué es |
@@ -59,6 +70,7 @@ Para rehacer los planos de `assets/planos/` cuando cambien los mapas, mira la ca
 | `index.html` | Toda la aplicación: estilos, lógica y dibujo de marcadores en un canvas |
 | `scripts/build-data.mjs` | Descarga la API de tarkov.dev y la resume en un JSON por idioma, modo y mapa |
 | `scripts/guia.mjs` | La parte de la guía: objetos, precios, misiones, comercio, jefes |
+| `scripts/tres-*` | Generan las maquetas 3D a partir de los planos SVG y las alturas de los puntos |
 | `idiomas/` | Traducción de la interfaz: la frase en español y su equivalente (`#` vale por un número y `*` por cualquier texto) |
 | `data/` | Datos generados, una carpeta por idioma; no se editan a mano |
 | `sw.js` | Copia para usarlo sin conexión |
@@ -67,6 +79,7 @@ Para rehacer los planos de `assets/planos/` cuando cambien los mapas, mira la ca
 ## Límites conocidos
 
 - El loot suelto indica dónde **puede** salir algo, no la probabilidad: tarkov.dev no la publica.
+- La maqueta 3D es aproximada: el relieve se calcula con la altura de los puntos de tarkov.dev, la altura de los edificios sin puntos dentro está estimada, y árboles y ventanas son decorativos.
 - End of the Line no tiene plano publicado; se muestra sobre una rejilla con sus coordenadas.
 - La traducción de misiones y objetos es la de tarkov.dev; lo que no está traducido sale en inglés.
 - La wiki en español es corta y está poco al día; por eso las guías salen en inglés, o en ruso si usas la web en ruso.
@@ -77,6 +90,7 @@ Para rehacer los planos de `assets/planos/` cuando cambien los mapas, mira la ca
 - Datos, geometría y teselas: [tarkov.dev](https://tarkov.dev) ([código MIT](https://github.com/the-hideout/tarkov-dev)).
 - Planos SVG: [Shebuka / tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), con los colores cambiados. Las imágenes de `assets/mapas/` y `assets/planos/` derivan de ellos y llevan la misma licencia. **No permite uso comercial ni usarlos en trampas.**
 - Texto de la wiki: [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com), de sus autores, [CC BY-SA](https://www.fandom.com/licensing). Se lee al momento por su API y no se copia aquí.
-- [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Bender de Jovanny Lemonad (OFL).
+- Las maquetas de `assets/3d/` y las portadas de `assets/mapas/` derivan de esos planos y comparten su licencia CC BY-NC-SA 4.0.
+- [three.js](https://threejs.org) (MIT), [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Bender de Jovanny Lemonad (OFL).
 
 Proyecto de fans sin relación con Battlestate Games. Escape from Tarkov es una marca de Battlestate Games.

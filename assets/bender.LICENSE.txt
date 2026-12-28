@@ -1,6 +1,6 @@
 Bender
 Copyright (c) 2009 by Oleg Zhuravlev, Gladkikh Ivan (Jovanny Lemonad). http://jovanny.ru/
-Modificada para RAIDMAP: subconjunto latino y glifos añadidos (ª º ¿ ¡ ₽).
+Modificada para RAIDMAP: subconjunto latino y cirílico y glifos añadidos (ª º ¿ ¡ ₽).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

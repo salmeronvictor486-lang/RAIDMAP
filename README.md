@@ -1,8 +1,8 @@
 # RAIDMAP
 
-Mapas interactivos de Escape from Tarkov pensados para tenerlos abiertos durante la raid, en el segundo monitor o en el móvil. Eliges **modo** (PvP, PvE o Season), **bando** (PMC o Scav) y **mapa**, y cambian los jefes, las salidas, los precios y las misiones.
+Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglés y ruso**, pensados para tenerlos abiertos durante la raid, en el segundo monitor o en el móvil. Eliges **modo** (PvP, PvE o Season), **bando** (PMC o Scav) y **mapa**, y cambian los jefes, las salidas, los precios y las misiones.
 
-## Qué tiene
+## Mapas
 
 - **14 mapas**, con Factory de noche, Ground Zero 21+ y The Lab a oscuras como variantes.
 - **Salidas de tu bando**, con lo que piden (dinero, bengala, cooperativa, objeto) y la distancia si marcas dónde estás.
@@ -14,7 +14,19 @@ Mapas interactivos de Escape from Tarkov pensados para tenerlos abiertos durante
 - **Tu posición por capturas**: en Chrome o Edge de PC, eliges la carpeta `Documentos\Escape from Tarkov\Screenshots` y cada captura que haces en el juego te sitúa en el mapa. Solo se leen los nombres de los archivos y no sale nada del navegador. También puedes arrastrar una captura al mapa.
 - Funciona sin conexión con los mapas que ya hayas abierto (vista de esquema).
 
-Atajos: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `P` mi posición, `V` satélite, `RePág`/`AvPág` plantas, `0` mapa entero.
+## Guía
+
+- **Objetos**: buscador, precio e histórico del mercadillo, dónde venderlo, para qué sirve antes de venderlo y un plano con los sitios donde aparece.
+- **Munición** con gráfico de daño y penetración, **llaves** y **qué lootear** por valor y casilla.
+- **Misiones** con objetivos, requisitos, premios y un plano con cada objetivo numerado. Marcas las hechas y sabes cuáles tienes disponibles.
+- **Lo que necesito**: suma lo que piden tus misiones y el refugio, y descuentas lo que ya tienes.
+- **Refugio, comerciantes, trueques, fabricación y calculadoras** (comisión, beneficio, bitcoin).
+- **Jefes** (vida, zonas, equipo), **logros, prestigio, temporada y habilidades**.
+- **Wiki**: lector y buscador de la wiki de Fandom sin salir de la web. Las fotos se abren en Fandom, que no permite enseñarlas en otras webs.
+
+El progreso se guarda por modo en tu navegador; no hay cuentas ni servidor.
+
+Atajos del mapa: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `P` mi posición, `V` satélite, `RePág`/`AvPág` plantas, `0` mapa entero.
 
 ## Publicarlo en GitHub Pages
 
@@ -38,13 +50,17 @@ Para regenerar los datos (Node 22, sin dependencias):
 node scripts/build-data.mjs
 ```
 
+Para rehacer los planos de `assets/planos/` cuando cambien los mapas, mira la cabecera de `scripts/planos.cjs`.
+
 ## Cómo está hecho
 
 | Archivo | Qué es |
 | --- | --- |
 | `index.html` | Toda la aplicación: estilos, lógica y dibujo de marcadores en un canvas |
-| `scripts/build-data.mjs` | Descarga la API de tarkov.dev y la resume en un JSON por modo y mapa |
-| `data/` | Datos generados; no se editan a mano |
+| `scripts/build-data.mjs` | Descarga la API de tarkov.dev y la resume en un JSON por idioma, modo y mapa |
+| `scripts/guia.mjs` | La parte de la guía: objetos, precios, misiones, comercio, jefes |
+| `idiomas/` | Traducción de la interfaz: la frase en español y su equivalente (`#` vale por un número y `*` por cualquier texto) |
+| `data/` | Datos generados, una carpeta por idioma; no se editan a mano |
 | `sw.js` | Copia para usarlo sin conexión |
 | `.github/workflows/pages.yml` | Actualización y despliegue |
 
@@ -52,12 +68,15 @@ node scripts/build-data.mjs
 
 - El loot suelto indica dónde **puede** salir algo, no la probabilidad: tarkov.dev no la publica.
 - End of the Line no tiene plano publicado; se muestra sobre una rejilla con sus coordenadas.
+- La traducción de misiones y objetos es la de tarkov.dev; lo que no está traducido sale en inglés.
+- La wiki en español es corta y está poco al día; por eso las guías salen en inglés, o en ruso si usas la web en ruso.
 - The Lab a oscuras y Terminal no tienen salidas en los datos de origen.
 
 ## Créditos y licencias
 
 - Datos, geometría y teselas: [tarkov.dev](https://tarkov.dev) ([código MIT](https://github.com/the-hideout/tarkov-dev)).
-- Planos SVG: [Shebuka / tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), con los colores cambiados. Las miniaturas de `assets/mapas/` derivan de ellos y llevan la misma licencia. **No permite uso comercial ni usarlos en trampas.**
+- Planos SVG: [Shebuka / tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), con los colores cambiados. Las imágenes de `assets/mapas/` y `assets/planos/` derivan de ellos y llevan la misma licencia. **No permite uso comercial ni usarlos en trampas.**
+- Texto de la wiki: [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com), de sus autores, [CC BY-SA](https://www.fandom.com/licensing). Se lee al momento por su API y no se copia aquí.
 - [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Bender de Jovanny Lemonad (OFL).
 
 Proyecto de fans sin relación con Battlestate Games. Escape from Tarkov es una marca de Battlestate Games.

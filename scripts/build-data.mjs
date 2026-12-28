@@ -4,7 +4,7 @@
  *
  * La API devuelve unos 28 MB por modo de juego. Aquí nos quedamos solo con lo que
  * pinta el mapa y lo partimos en un JSON por modo y mapa, para que en plena raid
- * la página cargue en un momento.
+ * la página cargue en un momento. Cada idioma va en su carpeta (data/es, data/en, data/ru).
  *
  * Uso:  node scripts/build-data.mjs            descarga y genera
  *       CACHE_DIR=/ruta node scripts/...       reutiliza descargas (desarrollo)
@@ -13,6 +13,7 @@ import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { Guia } from "./guia.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "data");
@@ -20,6 +21,7 @@ const API = "https://json.tarkov.dev/";
 const RAW = "https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/";
 const CACHE = process.env.CACHE_DIR;
 
+const LANGS = ["es", "en", "ru"];
 const MODES = [
   { id: "pvp", api: "regular" },
   { id: "pve", api: "pve" },
@@ -99,17 +101,23 @@ async function getText(url, cacheName) {
   throw lastError;
 }
 
-const api = async (p) => JSON.parse(await getText(API + p, p.replace("/", "-") + ".json"));
+// Se comparte entre idiomas: cada endpoint se baja una vez.
+const bajados = new Map();
+const api = (p) => bajados.get(p) ?? bajados.set(p, getText(API + p, p.replace("/", "-") + ".json").then(JSON.parse)).get(p);
 
-// Descarga un endpoint con sus textos en español (inglés como reserva).
-async function load(mode, name) {
+/** Los textos escritos a mano aquí van en español; idiomas/*.json los traduce, igual que en la web. */
+const a_mano = Object.fromEntries(await Promise.all(["en", "ru"].map(async (l) => [l, JSON.parse(await readFile(path.join(ROOT, "idiomas", l + ".json"), "utf8"))])));
+const propio = (lang) => (s) => a_mano[lang]?.[s] ?? s;
+
+// Descarga un endpoint con sus textos en el idioma pedido (inglés como reserva).
+async function load(mode, name, lang) {
   const [main, es, en] = await Promise.all([
-    api(`${mode}/${name}`), api(`${mode}/${name}_es`), api(`${mode}/${name}_en`),
+    api(`${mode}/${name}`), api(`${mode}/${name}_${lang}`), api(`${mode}/${name}_en`),
   ]);
   const clean = (s) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim() : s);
   return {
     data: main.data,
-    es: (k) => clean(es.data[k] ?? en.data[k] ?? k),
+    t: (k) => clean(es.data[k] ?? en.data[k] ?? k),
     en: (k) => clean(en.data[k] ?? k),
   };
 }
@@ -162,7 +170,7 @@ function buildBosses(map, src, labels, geo) {
     const slug = mob.normalizedName;
     if (!bosses.has(slug)) {
       bosses.set(slug, {
-        s: slug, n: src.es(mob.name), img: mob.imagePortraitLink ?? null,
+        s: slug, n: src.t(mob.name), img: mob.imagePortraitLink ?? null,
         hp: (mob.health ?? []).reduce((s, h) => s + (h.max ?? 0), 0), w: [],
       });
     }
@@ -172,7 +180,7 @@ function buildBosses(map, src, labels, geo) {
       sw: spawn.spawnTrigger ? 1 : 0,
       g: juntaEscoltas(spawn.escorts.map((e) => {
         const counts = (e.amount ?? []).map((a) => a.count);
-        return [src.es(mobs[e.mob]?.name ?? e.mob), Math.min(...counts), Math.max(...counts)];
+        return [src.t(mobs[e.mob]?.name ?? e.mob), Math.min(...counts), Math.max(...counts)];
       }).filter((g) => Number.isFinite(g[1]) && g[2] > 0)),
       z: spawn.spawnLocations.map((l) => {
         const pts = uniqBy(l.positions.map(p3), String).filter((p) => insideBounds(geo, p[0], p[2]));
@@ -214,7 +222,7 @@ function buildExtracts(map, src, base, geo, item) {
       if (twin && twin.d < 5) faction = twin.f;
     }
     const en = src.en(e.name);
-    const x = { n: src.es(e.name), en, f: faction ?? "shared", z: zone(e) };
+    const x = { n: src.t(e.name), en, f: faction ?? "shared", z: zone(e) };
     if (/co-?op/i.test(en)) x.coop = 1;
     if (/flare/i.test(en)) x.flare = 1;
     if (/v-?ex/i.test(en)) x.car = 1;
@@ -233,35 +241,34 @@ function buildQuests(map, tasks, traders, item) {
       const pts = (o.possibleLocations ?? []).filter((l) => l.map === map.id).flatMap((l) => l.positions.map(p3));
       const zones = (o.zones ?? []).filter((z) => z.map === map.id).map(zone);
       if (!pts.length && !zones.length && !(o.maps ?? []).includes(map.id)) continue;
-      const obj = { d: tasks.es(o.description) };
+      const obj = { d: tasks.t(o.description) };
       if (o.count > 1) obj.c = o.count;
       if (o.optional) obj.opt = 1;
       if (pts.length) obj.p = uniqBy(pts, String);
       if (zones.length) obj.z = uniqBy(zones, String);
-      if (o.questItem && itemsById[o.questItem]) obj.q = tasks.es(itemsById[o.questItem].name);
+      if (o.questItem && itemsById[o.questItem]) obj.q = tasks.t(itemsById[o.questItem].name);
       const keys = [...new Set((o.requiredKeys ?? []).flat())].map(item).filter((i) => i >= 0);
       if (keys.length) obj.k = keys;
       objectives.push(obj);
     }
     if (!objectives.length) continue;
-    const q = { id: t.id, n: tasks.es(t.name), t: traders.es(traders.data.traders?.[t.trader]?.name ?? traders.data[t.trader]?.name ?? ""), l: t.minPlayerLevel ?? 0, w: t.wikiLink, o: objectives };
+    const q = { id: t.id, n: tasks.t(t.name), t: traders.t(traders.data.traders?.[t.trader]?.name ?? traders.data[t.trader]?.name ?? ""), l: t.minPlayerLevel ?? 0, w: t.wikiLink, o: objectives };
     if (t.kappaRequired) q.kp = 1;
     if (t.factionName && t.factionName !== "Any") q.fc = t.factionName;
     quests.push(q);
   }
-  return quests.sort((a, b) => a.l - b.l || a.n.localeCompare(b.n, "es"));
+  return quests.sort((a, b) => a.l - b.l || a.n.localeCompare(b.n));
 }
 
+/** Planos de tarkov.dev, con los rótulos en inglés y sus traducciones aparte. */
 async function loadGeometry() {
   const snapshot = path.join(ROOT, "scripts", "geometry.json");
   try {
-    const [maps, es] = await Promise.all([
+    const [maps, ...tr] = await Promise.all([
       getText(RAW + "data/maps.json", "geometry-maps.json"),
-      getText(RAW + "translations/es/maps.json", "geometry-es.json"),
+      ...["es", "ru"].map((l) => getText(RAW + `translations/${l}/maps.json`, `geometry-${l}.json`)),
     ]);
-    const tr = JSON.parse(es);
-    const t = (s) => (tr[s] || s).replace(/^(\d)a planta$/, "$1ª planta").replace("Tuneles", "Túneles");
-    const geo = {};
+    const geo = {}, usados = new Set(), t = (s) => (usados.add(s), s);
     for (const group of JSON.parse(maps)) {
       const m = group.maps.find((x) => x.projection === "interactive");
       if (!m) continue;
@@ -275,12 +282,19 @@ async function loadGeometry() {
         author: m.author, authorLink: m.authorLink,
       };
     }
-    await writeFile(snapshot, JSON.stringify(geo));
-    return geo;
+    const [es, ru] = tr.map((x) => { const d = JSON.parse(x); return Object.fromEntries([...usados].filter((s) => d[s]).map((s) => [s, d[s].replace(/^(\d)a planta$/, "$1ª planta").replace("Tuneles", "Túneles")])); });
+    const todo = { geo, tr: { es, ru } };
+    await writeFile(snapshot, JSON.stringify(todo));
+    return todo;
   } catch (error) {
     console.warn("Plano: uso la copia guardada en scripts/geometry.json →", error.message);
     return JSON.parse(await readFile(snapshot, "utf8"));
   }
+}
+function traduceGeo({ geo, tr }, lang) {
+  const t = (s) => (s && tr[lang]?.[s]) || s, out = structuredClone(geo);
+  for (const g of Object.values(out)) { g.baseName = t(g.baseName); for (const f of g.floors) f.n = t(f.n); for (const l of g.labels) l.text = t(l.text); }
+  return out;
 }
 
 // Mapas sin plano publicado: una rejilla con los límites que marcan sus propios puntos.
@@ -291,20 +305,24 @@ function gridGeometry(map) {
   return { transform: [0.5, 0, 0.5, 0], rotation: 180, bounds: b, minZoom: 1, maxZoom: 6, floors: [], labels: [], grid: 1 };
 }
 
-async function main() {
-  const geometry = await loadGeometry();
+async function genera(LANG, planos, OUT) {
+  const geometry = traduceGeo(planos, LANG), mio = propio(LANG);
   const itemIndex = new Map();
   const itemMeta = [];
   const prices = {};
   const index = { built: new Date().toISOString(), maps: [], goons: {}, containers: {} };
   const files = [];
   const summary = {};
+  const guia = new Guia(LANG, mio);
 
   for (const mode of MODES) {
-    console.log("Descargando", mode.api);
-    const [maps, items, tasks, traders] = await Promise.all(
-      ["maps", "items", "tasks", "traders"].map((n) => load(mode.api, n)),
-    );
+    console.log(LANG, mode.api);
+    const [maps, items, tasks, traders, hideout, barters, crafts] = await Promise.all([
+      ...["maps", "items", "tasks", "traders", "hideout"].map((n) => load(mode.api, n, LANG)),
+      ...["barters", "crafts"].map((n) => api(`${mode.api}/${n}`)),
+    ]);
+    guia.modo(mode.id, { maps, items, tasks, traders, hideout, barters, crafts }, MAPS);
+    if (mode.id === "season") guia.temporada(await load(mode.api, "season", LANG).catch(() => null)); // entre temporadas puede no existir
     const all = items.data.items;
     const cats = items.data.handbookCategories;
     prices[mode.id] ??= {};
@@ -314,9 +332,9 @@ async function main() {
       if (!it) return -1;
       if (!itemIndex.has(id)) {
         itemIndex.set(id, itemMeta.length);
-        const es = items.es(it.name), en = items.en(it.name);
+        const es = items.t(it.name), en = items.en(it.name);
         const cat = cats[it.handbookCategories?.[0]];
-        itemMeta.push([id, items.es(it.shortName), es, en === es ? 0 : en, it.width * it.height, cat ? items.es(cat.name) : ""]);
+        itemMeta.push([id, items.t(it.shortName), es, en === es ? 0 : en, it.width * it.height, cat ? items.t(cat.name) : ""]);
       }
       const i = itemIndex.get(id);
       const trader = Math.max(0, ...(it.sellToTrader ?? []).map((s) => s.priceRUB));
@@ -329,7 +347,7 @@ async function main() {
     const slugById = {};
     for (const def of MAPS) for (const v of def.variants) if (byName[v]) slugById[byName[v].id] = def.slug;
 
-    for (const [, c] of Object.entries(maps.data.lootContainers)) index.containers[c.normalizedName] ??= maps.es(c.name);
+    for (const [, c] of Object.entries(maps.data.lootContainers)) index.containers[c.normalizedName] ??= maps.t(c.name);
     index.goons[mode.id] = (maps.data.goonReports ?? [])
       .map((g) => ({ m: slugById[g.map], t: Number(g.timestamp) })).filter((g) => g.m)
       .sort((a, b) => b.t - a.t).slice(0, 5);
@@ -354,15 +372,15 @@ async function main() {
           access: (map.accessKeys ?? []).map(item).filter((i) => i >= 0),
           spawns: buildSpawns(map, geo, aiPmc > 0), bosses, aiPmc,
           extracts: buildExtracts(map, maps, vi > 0 ? byName[def.variants[0]] : null, geo, item),
-          transits: map.transits.map((t) => ({ n: maps.es(t.description), to: slugById[t.map] ?? null, z: zone(t) })),
+          transits: map.transits.map((t) => ({ n: maps.t(t.description), to: slugById[t.map] ?? null, z: zone(t) })),
           locks: map.locks.filter(inB).map((l) => [...p3(l.position), item(l.key), l.lockType, l.needsPower ? 1 : 0]).filter((l) => l[3] >= 0),
           containers,
           loose: map.lootLoose.filter(inB).map((l) => [...p3(l.position), [...new Set(l.items.map(item))].filter((i) => i >= 0)]).filter((l) => l[3].length),
-          switches: map.switches.filter(inB).map((s) => { const en = maps.en(s.name); return [...p3(s.position), SWITCHES[en] ?? en]; }),
-          guns: map.stationaryWeapons.filter(inB).map((g) => [...p3(g.position), maps.es(maps.data.stationaryWeapons[g.stationaryWeapon].name)]),
+          switches: map.switches.filter(inB).map((s) => { const en = maps.en(s.name); return [...p3(s.position), LANG === "en" ? en : mio(SWITCHES[en] ?? en)]; }),
+          guns: map.stationaryWeapons.filter(inB).map((g) => [...p3(g.position), maps.t(maps.data.stationaryWeapons[g.stationaryWeapon].name)]),
           hazards: map.hazards.filter(inB).map((h) => [h.hazardType, ...zone(h)]),
           mortar: (map.artillery?.zones ?? []).filter(inB).map(zone),
-          btr: (map.btrStops ?? []).map((b) => [r1(b.x), r1(b.y), r1(b.z), maps.es(b.name)]),
+          btr: (map.btrStops ?? []).map((b) => [r1(b.x), r1(b.y), r1(b.z), maps.t(b.name)]),
           quests: buildQuests(map, tasks, traders, item),
         };
         files.push([`${mode.id}/${v}.json`, out]);
@@ -373,9 +391,9 @@ async function main() {
       }
       if (!index.maps.some((m) => m.slug === def.slug)) {
         index.maps.push({
-          slug: def.slug, name: maps.es(byName[def.slug].name),
-          variants: def.variants.filter((v) => byName[v]).map((v, i) => ({ id: v, label: def.labels?.[i] ?? "" })),
-          duration: byName[def.slug].raidDuration, players: byName[def.slug].players,
+          slug: def.slug, name: maps.t(byName[def.slug].name),
+          variants: def.variants.filter((v) => byName[v]).map((v, i) => ({ id: v, label: mio(def.labels?.[i] ?? "") })),
+          wiki: byName[def.slug].wiki?.split("/wiki/")[1], duration: byName[def.slug].raidDuration, players: byName[def.slug].players,
           bosses: summary[def.slug], scav: 0, geo,
         });
       }
@@ -391,15 +409,21 @@ async function main() {
   for (const [name, d] of files) {
     if (name.endsWith("/customs.json") && (d.extracts.length < 10 || !d.bosses.length || d.loose.length < 50)) problems.push(`${name} incompleto`);
   }
+  problems.push(...guia.comprueba());
   if (problems.length) throw new Error("Datos sospechosos: " + problems.join(", "));
 
   for (const m of MODES) await rm(path.join(OUT, m.id), { recursive: true, force: true }), await mkdir(path.join(OUT, m.id), { recursive: true });
+  await rm(path.join(OUT, "guia"), { recursive: true, force: true });
+  for (const m of MODES) await mkdir(path.join(OUT, "guia", m.id), { recursive: true });
   let bytes = 0;
   const save = async (name, value) => { const s = JSON.stringify(value); bytes += s.length; await writeFile(path.join(OUT, name), s); };
   for (const [name, d] of files) await save(name, d);
+  for (const [name, d] of guia.files) await save(name, d);
   await save("items.json", { items: itemMeta, prices });
   await save("index.json", index);
-  console.log(`Listo: ${files.length} mapas, ${itemMeta.length} objetos, ${(bytes / 1e6).toFixed(1)} MB`);
+  console.log(`Listo ${LANG}: ${files.length} mapas, ${itemMeta.length} objetos, ${(bytes / 1e6).toFixed(1)} MB`);
 }
 
-await main();
+const planos = await loadGeometry();
+await rm(OUT, { recursive: true, force: true });
+for (const lang of LANGS) { await mkdir(path.join(OUT, lang), { recursive: true }); await genera(lang, planos, path.join(OUT, lang)); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RAIDMAP</title>
-<meta name="description" content="Mapas interactivos de Escape from Tarkov para usar en plena raid: salidas, jefes, loot, llaves y misiones según modo de juego y bando.">
+<meta name="description" content="Mapas interactivos y guía de Escape from Tarkov: salidas, jefes, loot, precios, munición, misiones y refugio. En español, inglés y ruso.">
 <meta name="theme-color" content="#10110f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -151,7 +151,7 @@ input[type=range]{width:100%;accent-color:var(--placa);height:30px}
 .pila button:first-child{border-top:0}
 .pila button:hover{color:var(--tinta);background:var(--panel2)}.pila button[aria-pressed=true]{background:var(--placa);color:#0b0b0a}
 #ui-ctl{margin-top:auto;flex:none}
-#ui-aviso{position:absolute;left:50%;top:72px;transform:translateX(-50%);background:#0b0c0bf5;border:1px solid var(--placa);padding:11px 18px;z-index:9;max-width:min(92%,460px);text-align:center}
+#ui-aviso{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:#0b0c0bf5;border:1px solid var(--placa);padding:11px 18px;z-index:40;max-width:min(92%,460px);text-align:center}
 #ui-globo{position:absolute;z-index:6;pointer-events:none;background:#0b0c0bf5;border:1px solid var(--filo);padding:4px 9px;font-size:14px;max-width:260px}
 /* Ficha: ventana de «Inspeccionar» */
 #ui-ficha{position:absolute;left:12px;bottom:12px;width:min(384px,calc(100% - 90px));max-height:min(60%,520px);overflow:auto;background:var(--panel) url(assets/textura.webp);border:1px solid var(--filo);z-index:7;padding:0 14px 14px;box-shadow:0 0 0 1px #000,0 10px 30px #000c;scrollbar-width:thin;scrollbar-color:var(--filo) #0a0b0a}
@@ -181,19 +181,6 @@ input[type=range]{width:100%;accent-color:var(--placa);height:30px}
 .plano .fuera{display:none}.plano .apagado{opacity:.48}
 .leaflet-tile-pane .apagado{opacity:.45!important}
 
-/* ── Menú principal ────────────────────── */
-#ui-selector{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:radial-gradient(120% 90% at 65% 35%,transparent 30%,#000c),#10110f url(assets/textura.webp);color:var(--tinta);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--filo) #0a0b0a}
-#ui-selector .marco{display:grid;grid-template-columns:300px 1fr;gap:0 40px;max-width:1500px;min-height:100%;margin:auto;padding:36px 36px 24px}
-#ui-selector header{position:sticky;top:36px;align-self:start;display:grid;gap:26px}
-#ui-selector .marco:focus{outline:0}
-#ui-selector .lados{display:grid;gap:22px}
-#ui-selector h1{font:700 52px/1 var(--cond);margin:0;letter-spacing:.02em}
-#ui-selector header p{margin:8px 0 0;color:var(--tenue);max-width:34ch}
-#ui-selector h2{background:none;border:0;box-shadow:none;margin:0 0 6px;padding:0;min-height:0;font-weight:400;color:var(--tenue);text-transform:none;letter-spacing:0;font-size:16px}
-#ui-selector .seg{flex-direction:column;border:0;background:none}
-#ui-selector .seg button{flex:none;text-align:left;border:0;font-size:27px;min-height:44px;padding:0 14px;text-transform:uppercase;color:var(--tenue)}
-#ui-selector .seg button:hover{color:var(--tinta);background:#ffffff0d}
-#ui-selector .seg button[aria-pressed=true]{color:#0b0b0a;background:linear-gradient(90deg,var(--placa) 55%,#c9c6b400)}
 #ui-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;align-content:start}
 .mapa{position:relative;display:flex;flex-direction:column;background:#0b0c0b;border:1px solid var(--linea)}
 .mapa .foto{aspect-ratio:16/9;background:#0b0c0b center/cover;filter:saturate(.75);opacity:.8;border-bottom:1px solid #000}
@@ -206,13 +193,126 @@ input[type=range]{width:100%;accent-color:var(--placa);height:30px}
 .mapa .jefes{color:var(--tinta);padding:3px 10px 10px}
 .mapa em{position:absolute;top:0;left:0;font:700 14px/24px var(--cond);background:#8a2419;color:#fff;padding:0 8px}
 
+
+/* ── Guía ──────────────────────────────── */
+#ui-guia{grid-area:1/1/2/3;z-index:22;display:none;grid-template-columns:236px minmax(0,1fr);min-height:0;background:radial-gradient(120% 90% at 65% 35%,transparent 30%,#000a),#10110f url(assets/textura.webp)}
+body.guia #ui-guia{display:grid}
+body.guia #ui-tabs,body.guia #ui-aviso-mapa{display:none}
+#ui-gizq{overflow-y:auto;padding:22px 0 16px;border-right:1px solid #000;box-shadow:1px 0 var(--linea);background:#0006;scrollbar-width:thin;scrollbar-color:var(--filo) #0a0b0a}
+#ui-gizq>a.marca1{display:block;font:700 34px/1 var(--cond);letter-spacing:.02em;text-decoration:none;padding:0 18px 14px}
+.menu{list-style:none;margin:0;padding:0}
+.menu a{display:block;font:700 18px/34px var(--cond);text-transform:uppercase;text-decoration:none;color:var(--tenue);padding:0 18px}
+.menu a:hover{color:var(--tinta);background:#ffffff0d}
+.menu a[aria-current]{color:#0b0b0a;background:linear-gradient(90deg,var(--placa) 55%,#c9c6b400)}
+.menu .sep{height:1px;background:var(--linea);margin:8px 18px}
+.gdcha{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--filo) #0a0b0a;position:relative}
+#ui-gcab{position:sticky;top:0;z-index:8;display:flex;gap:10px;align-items:center;padding:10px 28px;background:#10110ff5;border-bottom:1px solid #000;box-shadow:0 1px var(--linea)}
+#ui-gbusca{position:relative;flex:1 1 200px;max-width:560px}
+#ui-gbusca input{width:100%;height:42px;border:1px solid var(--filo);background:#0b0c0b;padding:0 12px 0 40px}
+#ui-gbusca>svg{position:absolute;left:12px;top:12px;color:var(--tenue)}
+#ui-gres{position:absolute;top:42px;left:0;right:0;background:#0f100e;border:1px solid var(--filo);border-top:0;padding:0 14px;max-height:min(70dvh,560px);overflow:auto;box-shadow:0 14px 30px #000c}
+#ui-gres .fila{text-decoration:none}#ui-gres .fila:hover{background:#ffffff17}#ui-gres .fila .ic{width:42px;height:42px;background:var(--panel2);color:var(--tinta)}#ui-gres .fila{grid-template-columns:42px 1fr auto}
+#ui-gres .n,#ui-gres .s{grid-column:2/-1}#ui-gres img,#ui-gres .ic{grid-row:1/3}
+#ui-gcab .seg{flex:none}#ui-gcab .seg button{min-height:40px;padding:0 14px;flex:0 0 auto}
+.idioma{height:42px;background:#0a0b0a;border:1px solid var(--linea);padding:0 8px;font:700 16px var(--cond);flex:none;margin-left:auto}
+#ui-gcuerpo{padding:22px 28px 60px;max-width:1480px}
+.cab{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.cab h1{font:700 34px/1.05 var(--cond);text-transform:uppercase;margin:0;margin-right:auto}
+.cab .seg button{padding:0 18px}
+.intro{color:var(--tenue);max-width:74ch;margin:-4px 0 14px}.tenue{color:var(--tenue)}.bien{color:var(--pmc)}.mal{color:#ec7966}
+.vacio{color:var(--tenue);padding:14px 0}
+.en{text-decoration:underline;text-decoration-color:var(--filo);text-underline-offset:3px}.en:hover{text-decoration-color:currentColor}
+.marca{background:#5a4a16;color:#f3e2a6;font-size:13px;line-height:20px;padding:0 6px;display:inline-block}
+#ui-estado{display:flex;flex-wrap:wrap;gap:6px 26px;min-height:24px;margin-bottom:14px;color:var(--tenue)}#ui-estado b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.luz{display:inline-block;width:10px;height:10px;background:var(--pmc);margin-right:8px}.luz.roja{background:var(--coral)}
+.mapa button,.mapa>a{display:flex;flex-direction:column;flex:1;text-decoration:none}
+.mapa>a.masfotos{flex:none;display:block;font:700 15px/1.2 var(--cond);padding:9px 10px;border-top:1px solid var(--linea);color:var(--tenue)}.mapa>a.masfotos:hover{background:var(--panel2);color:var(--tinta)}
+/* Ventanas */
+.vent{background:#0b0c0bcc;border:1px solid var(--linea);margin-bottom:14px}
+.vent>h2{margin:0;padding:7px 12px;line-height:1.15;border-top:0}
+.vent>h2 img{width:26px;height:26px;object-fit:contain}
+.vent>.dentro{padding:10px 12px 12px}
+.vent h3{font:700 15px/1.2 var(--cond);color:var(--tenue);margin:14px 0 6px}.vent h3:first-child{margin-top:0}
+.ficha{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:16px;align-items:start}
+.insp .gran{background:var(--f) var(--rejilla);display:grid;place-items:center;height:240px;border-bottom:1px solid #000}
+.insp .gran img{max-width:92%;max-height:220px;object-fit:contain}
+.ancha{display:block;width:100%;border-bottom:1px solid #000}.ancha.tope{max-height:360px;object-fit:cover;margin-bottom:14px;border:1px solid var(--linea)}
+.migas{color:var(--tenue);font-size:14px}
+.datos2{margin:10px 0}.datos2 div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-top:1px solid #ffffff14}.datos2 div:first-child{border-top:0}
+.datos2 dt{color:var(--tenue)}.datos2 dd{margin:0;text-align:right}
+.rejillas{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px}.rejillas i{display:block;border:1px solid var(--filo);background:repeating-linear-gradient(90deg,#1b1c19 0 16px,var(--linea) 16px 17px),#1b1c19}
+.precios{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea);margin-bottom:14px}
+.precios>div{background:var(--panel);padding:10px 12px;display:grid;gap:3px;align-content:start}.precios small,.precios span{color:var(--tenue);font-size:14px}.precios span span.bien{color:var(--pmc)}.precios span span.mal{color:#ec7966}.precios b{font:700 25px/1.1 var(--cond)}
+.dos2{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.lin{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:5px 0;min-height:40px;border-top:1px solid #ffffff12}.lin:first-of-type{border-top:0}
+.lin>b{white-space:nowrap;margin-left:auto}.lin>:last-child:not(:first-child){text-align:right}
+.cara{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.cara img{width:30px;height:30px;object-fit:cover;outline:1px solid var(--filo);background:#000}.cara:hover{color:#fff}
+.aviso2{border:1px solid #6a5a24;background:#2a240f;padding:9px 12px;margin:0 0 14px}
+.obj1{display:inline-flex;align-items:center;gap:10px;text-decoration:none;text-align:left}.obj1 img{width:46px;height:46px;object-fit:contain;background:var(--f) var(--rejilla);outline:1px solid var(--linea);flex:none}
+.obj1 b{font-weight:400;display:block;line-height:1.2}.obj1 small,.tabla td>small,.qn small{display:block;color:var(--tenue);font-size:14px}.obj1:hover b,.qn a:hover b{text-decoration:underline;text-underline-offset:3px}
+.celdas.fijas{display:flex;flex-wrap:wrap;background:none;border:0;gap:3px;margin-top:0}.celdas.fijas .celda{width:64px;outline:1px solid var(--linea);text-decoration:none}
+.celdas.fijas .celda i,.celdas.fijas .celda b{font-size:12px;right:3px}.celdas.fijas .celda i{top:3px}.celdas.fijas .celda b{bottom:3px}
+.cambio{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-top:1px solid #ffffff14}.cambio:first-of-type{border-top:0}.cambio>p{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0;flex:1 1 220px}.fl{font-size:22px;color:var(--tenue)}
+/* Filtros y tablas */
+.filtros{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin:0 0 12px}.filtros>.campo{flex:1 1 220px;max-width:420px}
+.fsel{display:grid;gap:3px;font-size:14px;color:var(--tenue)}.fsel select,.fsel .campo{min-height:42px;background:#000;border:1px solid var(--linea);color:var(--tinta);font-size:16px;padding:0 8px;max-width:240px}.fsel b{color:var(--tinta)}
+.fchk{display:inline-flex;align-items:center;gap:8px;min-height:42px;cursor:pointer}.fchk input{position:absolute;opacity:0}
+.fchk .sw,.tic{width:24px;height:24px;border:1px solid var(--filo);background:#000;display:grid;place-items:center;flex:none}
+.fchk :checked+.sw::after,.tic[aria-pressed=true]::after{content:"";width:6px;height:12px;border:solid var(--pmc);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}.fchk :focus-visible+.sw{outline:2px solid var(--tinta)}
+.tic{position:relative}.tic::before{content:"";position:absolute;inset:-9px}
+.pest{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--linea);margin:0 0 14px}
+.pest>*{font:700 16px/40px var(--cond);padding:0 14px;color:var(--tenue);text-decoration:none}.pest>:hover{color:var(--tinta)}.pest>[aria-pressed=true],.pest>[aria-current=true]{background:var(--placa);color:#0b0b0a}
+.cuenta{color:var(--tenue)}
+.tabla table{width:100%;border-collapse:collapse}
+.tabla th{font:700 14px/1.1 var(--cond);text-align:left;color:var(--tenue);background:linear-gradient(#2b2c28,#1d1e1b);padding:0 10px;height:36px;white-space:nowrap}.tabla th button{font:inherit;min-height:36px}.tabla th button:hover{color:var(--tinta)}
+.tabla [aria-sort]{color:var(--tinta)}.tabla [aria-sort] button::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:currentColor;transform:translateY(2px)}.tabla [aria-sort=ascending] button::after{transform:translateY(-3px) rotate(180deg)}
+.tabla td{padding:6px 10px;border-bottom:1px solid #ffffff10;vertical-align:middle}.tabla tr:hover td{background:#ffffff0a}
+.tabla .num{text-align:right;font-variant-numeric:tabular-nums}.tabla td.num{white-space:nowrap}
+.tabla .obj1{min-width:190px}.tabla .celdas.fijas{min-width:140px;max-width:420px}
+.btn.mas{margin:12px 0}.btn.ancho{width:100%;margin-top:8px}a.btn{text-decoration:none}
+.clase{display:inline-block;min-width:34px;padding:2px 5px;text-align:center;background:color-mix(in srgb,#7a9a34 var(--p),#232420);color:#fff}
+.qn{display:flex;align-items:center;gap:14px}.qn a{text-decoration:none;display:block}.qn a.obj1{display:flex}.qn .sigue{color:var(--filo);width:30px;height:36px;display:grid;place-items:center;margin-left:-6px}.qn .sigue:hover{color:var(--tinta)}.qn .sigue[aria-pressed=true]{color:var(--mision)}
+.qn .obj1 .mini2{width:104px;height:52px;object-fit:cover;outline:1px solid var(--linea);flex:none;background:#000}.logro{width:46px;height:46px;object-fit:contain}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 24px;margin:0 0 16px}.bar{display:grid;grid-template-columns:1fr auto;gap:5px}.bar span{color:var(--tenue)}.bar i{grid-column:1/-1;height:4px;background:linear-gradient(90deg,var(--placa) var(--p),#2a2b27 0)}
+.obj{margin:0;padding-left:22px}.obj li{margin:0 0 12px}.obj li::marker{color:var(--tenue)}.obj .celdas{margin-top:6px}.mini{width:34px;height:34px;object-fit:contain;vertical-align:middle}
+.pl{border-top:1px solid #ffffff14}.pl summary{min-height:40px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}.pl summary::before{content:"";border:5px solid transparent;border-left-color:var(--tenue);margin-right:-2px}.pl[open]>summary::before{transform:translateY(3px) rotate(90deg)}.pl summary small{color:var(--tenue);font-size:14px}.pl summary:hover{color:#fff}.pl[open]{padding-bottom:10px}
+.cuantos{display:inline-flex;align-items:center;border:1px solid var(--linea)}.cuantos button{width:38px;height:38px;text-align:center;font-size:20px}.cuantos button:hover{background:var(--placa);color:#0b0b0a}.cuantos b{min-width:58px;text-align:center}
+.modulos{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}.modulos .vent{margin:0}.niveles{margin-bottom:8px}.niveles button{min-width:38px}
+.reqs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--tenue)}
+.leal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px}.leal .seg{margin:0}
+.caras{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}.carta{background:#0b0c0b;border:1px solid var(--linea);text-decoration:none;display:flex;flex-direction:column;padding-bottom:10px}.carta:hover{border-color:var(--placa)}.carta>img,.carta .sinf{width:100%;aspect-ratio:1;object-fit:cover;background:#000;display:grid;place-items:center;font-size:60px;color:var(--filo)}
+.carta strong{font:700 18px/1.1 var(--cond);text-transform:uppercase;padding:9px 10px;background:linear-gradient(#2b2c28,#1d1e1b);margin-bottom:6px}.carta:hover strong{background:var(--placa);color:#0b0b0a}.carta span{font-size:14px;color:var(--tenue);padding:1px 10px}.carta b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.comer{align-items:flex-start;flex-wrap:nowrap}.comer img{flex:none;width:120px;height:120px;object-fit:cover;outline:1px solid var(--filo)}.comer h1{margin-bottom:8px}.comer p{max-width:80ch;margin:4px 0}.comer+.tabla{margin-bottom:18px;max-width:760px}
+.pres{display:grid;grid-template-columns:220px 1fr;gap:18px}.pres>img{width:100%}
+.perks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}.perk{display:flex;gap:12px;align-items:flex-start;text-decoration:none;background:#ffffff08;padding:10px}.perk img{width:52px;height:52px;object-fit:contain;flex:none}a.perk{align-items:center}a.perk:hover{background:#ffffff17}
+.r-rare{color:#8db8e8}.r-legendary{color:var(--oro)}
+/* Gráficos */
+.graf{position:relative;margin:0 0 14px}.graf svg{width:100%;height:auto;display:block;touch-action:pan-y}.graf text{fill:var(--tenue);font:12px var(--texto)}.graf .reja{stroke:#ffffff1c;stroke-width:1}.graf .linea{fill:none;stroke:var(--placa);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.graf circle{fill:var(--placa);stroke:var(--panel);stroke-width:2}.graf .toca{fill:transparent;stroke:none}
+.graf .fondo circle:not(.toca){fill:#4b4c45;stroke:none}.graf a:hover circle:not(.toca),.graf a:focus-visible circle:not(.toca){fill:var(--coral)}.graf a text{fill:var(--tinta)}
+.graf output{position:absolute;top:0;transform:translateX(-50%);background:#0b0c0b;border:1px solid var(--filo);padding:4px 9px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:2}
+#ui-graf .pest{margin-bottom:8px}#ui-graf .pest button{line-height:34px;font-size:15px}
+/* Wiki */
+.textow{line-height:1.5;overflow-wrap:break-word}.textow>p,.textow>ul,.textow>ol,.textow>dl{max-width:80ch}
+.textow h2{font-size:18px;margin:24px 0 10px;padding:8px 12px;clear:both}.textow h3{font:700 18px/1.2 var(--cond);color:var(--tinta);margin:18px 0 8px}.textow a{text-underline-offset:3px;text-decoration-color:var(--filo)}
+.textow img{max-width:100%;height:auto;vertical-align:middle}.fotow{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 10px;border:1px solid var(--linea);background:#0b0c0b;font-size:15px;line-height:1.2;margin:2px 0}.fotow:hover{border-color:var(--placa)}.fotow .i{flex:none;width:18px;height:18px;color:var(--tenue)}
+.textow figure{margin:10px 0}.textow figcaption{font-size:14px;color:var(--tenue)}
+.tabw{overflow-x:auto;margin:10px 0}.textow table{border-collapse:collapse}.textow th,.textow td{border:1px solid var(--linea);padding:6px 9px;text-align:left}.textow th{background:var(--panel2)}
+.infow dt{flex:none}.infow{float:right;width:min(310px,100%);margin:0 0 16px 20px;border:1px solid var(--linea);background:#0b0c0b;padding:10px;font-size:15px}.infow h2{font-size:16px;margin:0 -10px 8px;padding:7px 10px}.infow h3{font-size:14px;color:var(--tenue);margin:8px 0 2px}
+.galw{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.galw .fotow{margin:0}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}.plano{margin:0}.plano figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.planito{display:block;width:100%;height:auto;background:#0b0c0b;outline:1px solid var(--linea)}.planito circle{fill:#ff6a3d;stroke:#0b0c0b;stroke-width:2.5}.planito rect{fill:var(--placa);stroke:#0b0c0b;stroke-width:3}.planito text{font:700 19px var(--cond);text-anchor:middle;fill:#0b0c0b}.ley{margin:8px 0 0;padding-left:22px;columns:2;color:var(--tenue);font-size:15px}.tabla{overflow-x:auto;container-type:inline-size}@container (max-width:820px){.op{display:none}}
+/* Barra inferior en la guía */
+#ui-gtabs{display:none}body.guia #ui-gtabs{display:flex}
+#ui-gtabs>*{display:flex;align-items:center;gap:8px;padding:0 18px;font:700 16px var(--cond);text-transform:uppercase;text-decoration:none;color:var(--tenue);border-right:1px solid #000;box-shadow:1px 0 #ffffff14;white-space:nowrap}
+#ui-gtabs>:hover{color:var(--tinta);background:#ffffff0d}#ui-barramenu #ui-gtabs [aria-current=true]{background:var(--placa);color:#0b0b0a}
+.credito{margin-top:18px;padding:0 18px}
+
 /* ── Móvil ─────────────────────────────── */
 @media(max-width:860px){
   :root{--pie:calc(58px + env(safe-area-inset-bottom))}
   body{display:block}
   #ui-zona{position:fixed;inset:0 0 var(--pie)}
   #ui-barramenu{position:fixed;inset:auto 0 0;height:var(--pie);padding-bottom:env(safe-area-inset-bottom)}
-  #ui-barramenu [data-act=menu],#ui-version{display:none}
+  #ui-version{display:none}
   #ui-tabs{flex:1}#ui-barramenu #ui-tabs button{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:0;font-size:13px}
   #ui-panel:not(.abierto)+#ui-barramenu [aria-selected=true]{background:none;color:var(--tenue)}
   #ui-panel{position:fixed;inset:auto 0 var(--pie);max-height:min(72dvh,calc(100dvh - 130px));border:0;border-top:1px solid var(--placa);box-shadow:0 -1px #000,0 -14px 30px #000a;display:none}
@@ -232,14 +332,22 @@ input[type=range]{width:100%;accent-color:var(--placa);height:30px}
   #ui-der{top:154px;left:8px;right:8px;bottom:8px}
   #ui-plantas{position:absolute;left:0;bottom:0;max-height:min(210px,55%)}
   #ui-ficha{left:0;right:0;bottom:0;width:100%;max-height:52%;border-width:1px 0 0;border-color:var(--placa)}
-  #ui-selector .marco{display:block;padding:18px 12px 24px}
-  #ui-selector header{position:static;gap:14px;margin-bottom:16px}
-  #ui-selector h1{font-size:40px}#ui-selector header p{max-width:none;margin-top:4px}
-  #ui-selector h2{display:none}
-  #ui-selector .seg{flex-direction:row;border:1px solid var(--linea);background:#0a0b0a}
-  #ui-selector .seg button{flex:1;text-align:center;font-size:18px;padding:0 4px;border-left:1px solid var(--linea)}#ui-selector .seg button:first-child{border-left:0}
-  #ui-selector .seg button[aria-pressed=true]{background:var(--placa)}
-  #ui-selector .lados{gap:8px}
+  #ui-guia{position:fixed;inset:0 0 var(--pie)}body.guia #ui-guia{display:block}
+  #ui-gizq{display:none}.gdcha{height:100%}
+  #ui-gcab{padding:8px 10px;gap:6px}#ui-gcab .seg button{padding:0 7px;font-size:14px}#ui-gcab .idioma{display:none}
+  #ui-gbusca input{padding:0 6px 0 34px}#ui-gbusca>svg{left:9px}#ui-gres{position:fixed;top:58px;left:0;right:0;max-height:calc(100dvh - 58px - var(--pie))}
+  #ui-gcuerpo{padding:16px 12px 40px}.cab h1{font-size:27px}
+  .op{display:none}.ficha,.dos2,.pres{grid-template-columns:minmax(0,1fr)}.pres>img{max-width:200px}
+  .tabla{margin:0 -12px;overflow-x:auto}.tabla td,.tabla th{padding-inline:7px}.tabla td{font-size:15px}.tabla .obj1{min-width:150px;gap:8px}.tabla .obj1 img{width:38px;height:38px}.tabla th{white-space:normal}
+  .qn{gap:10px}.qn .obj1 .mini2{display:none}.tabla .cara span{display:none}.tabla .cara{position:relative}.caras{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.comer img{width:72px;height:72px}
+  .pest{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding-inline:12px;scrollbar-width:none}.pest>*{flex:none}
+  .fsel{flex:1 1 130px}.fsel select,.fsel .campo{max-width:none;width:100%}.filtros>.campo{flex-basis:100%;max-width:none}
+  .menu a{font-size:20px;line-height:46px;padding:0 12px}.menu .sep{margin:6px 12px}.credito{padding:0}
+  .graf text{font-size:17px}.graf.mun{overflow-x:auto;overflow-y:hidden}.graf.mun svg{width:640px}.graf.mun text{font-size:13px}
+  .infow{float:none;margin:0 0 16px;width:100%}.ley{columns:1}
+  body.guia #ui-gtabs{flex:5 1 0}#ui-gtabs>*{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:0;font-size:12px;text-transform:none}#ui-gtabs span{max-width:19vw;overflow:hidden;text-overflow:ellipsis}
+  #ui-barramenu [data-act=menu]{order:9;flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;padding:0;font-size:13px}body.guia #ui-barramenu [data-act=menu]{font-size:12px;text-transform:none}
+  #ui-barramenu #ui-tabs{flex:4 1 0}
   #ui-rejilla{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
   .mapa strong{font-size:16px;padding:8px}.mapa span{font-size:13px;padding:6px 8px 0}.mapa .jefes{padding:2px 8px 8px}
 }
@@ -262,7 +370,8 @@ input[type=range]{width:100%;accent-color:var(--placa);height:30px}
 </aside>
 
 <nav id="ui-barramenu" aria-label="Menú">
-  <button data-act="menu" title="Elegir mapa (M)">Menú principal</button>
+  <button data-act="menu" title="Menú principal (M)"><span class="mv"></span>Menú</button>
+  <div id="ui-gtabs"></div>
   <div id="ui-tabs" role="tablist"></div>
   <div id="ui-version"></div>
 </nav>
@@ -284,14 +393,13 @@ input[type=range]{width:100%;accent-color:var(--placa);height:30px}
   <div id="ui-ficha" hidden></div>
 </main>
 
-<dialog id="ui-selector" aria-label="Elegir mapa"><div class="marco" tabindex="-1" autofocus>
-  <header>
-    <div><h1>RAIDMAP</h1><p>Elige modo, bando y localización.</p></div>
-    <div class="lados"><div><h2>Modo de juego</h2><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div></div><div><h2>Bando</h2><div class="seg" data-seg="bando" role="group" aria-label="Bando"></div></div></div>
-  </header>
-  <div><div id="ui-rejilla"></div>
-  <p class="nota" style="margin-top:16px">Datos de <a href="https://tarkov.dev">tarkov.dev</a>. Proyecto de fans sin relación con Battlestate Games.</p></div>
-</div></dialog>
+<section id="ui-guia" aria-label="Guía">
+  <nav id="ui-gizq" aria-label="Secciones"><a class="marca1" href="#/">RAIDMAP</a><div id="ui-gmenu"></div></nav>
+  <div class="gdcha">
+    <div id="ui-gcab"><div id="ui-gbusca"><input id="ui-gq" type="search" autocomplete="off" placeholder="Objeto, misión, jefe…" aria-label="Buscar en toda la guía"><div id="ui-gres" hidden></div></div><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div><select class="idioma" data-idioma aria-label="Idioma / Language / Язык"><option value="es">ES</option><option value="en">EN</option><option value="ru">RU</option></select></div>
+    <main id="ui-gcuerpo"></main>
+  </div>
+</section>
 
 <script src="assets/leaflet.js"></script>
 <script>
@@ -327,6 +435,7 @@ const ICONOS = {
   mina: "M23,13V11H19.93C19.75,9.58 19.19,8.23 18.31,7.1L20.5,4.93L19.07,3.5L16.9,5.69C15.77,4.81 14.42,4.25 13,4.07V1H11V4.07C9.58,4.25 8.23,4.81 7.1,5.69L4.93,3.5L3.5,4.93L5.69,7.1C4.81,8.23 4.25,9.58 4.07,11H1V13H4.07C4.25,14.42 4.81,15.77 5.69,16.9L3.5,19.07L4.93,20.5L7.1,18.31C8.23,19.19 9.58,19.75 11,19.93V23H13V19.93C14.42,19.75 15.77,19.19 16.9,18.31L19.07,20.5L20.5,19.07L18.31,16.9C19.19,15.77 19.75,14.42 19.93,13H23M12,8A4,4 0 0,0 8,12H6A6,6 0 0,1 12,6V8Z",
   alerta: "M13 14H11V9H13M13 18H11V16H13M1 21H23L12 2L1 21Z",
   bandera: "M14.4,6L14,4H5V21H7V14H12.6L13,16H20V6H14.4Z",
+  foto: "M4 5h4l2-2h4l2 2h4v15H4zM12 8a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 10a2.5 2.5 0 110 5 2.5 2.5 0 010-5z",
   lupa: "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",
   bus: "M18,11H6V6H18M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M4,16C4,16.88 4.39,17.67 5,18.22V20A1,1 0 0,0 6,21H7A1,1 0 0,0 8,20V19H16V20A1,1 0 0,0 17,21H18A1,1 0 0,0 19,20V18.22C19.61,17.67 20,16.88 20,16V6C20,2.5 16.42,2 12,2C7.58,2 4,2.5 4,6V16Z",
   chincheta: "M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z",
@@ -351,7 +460,7 @@ const $ = (id) => document.getElementById("ui-" + id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const ico = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[n] || ICONOS.punto}"/></svg>`;
 const plano = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const rublos = (n) => (n >= 1e6 ? (n / 1e6).toLocaleString("es", { maximumFractionDigits: 1 }) + " M" : n >= 1e4 ? Math.round(n / 1e3) + "k" : Math.round(n).toLocaleString("es")) + " ₽";
+const rublos = (n) => (n >= 1e6 ? (n / 1e6).toLocaleString(E.idioma, { maximumFractionDigits: 1 }) + " M" : n >= 1e4 ? Math.round(n / 1e3) + "k" : Math.round(n).toLocaleString(E.idioma)) + " ₽";
 const pct = (n) => Math.round(n * 100) + "%";
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const COLOR = Object.fromEntries(["coral", "pmc", "scav", "ambos", "transito", "oro", "mision", "tinta", "tenue", "suelo", "panel", "linea"].map((c) => [c, css("--" + c)]));
@@ -383,16 +492,20 @@ const fondo = (v) => ["#1b1c1b", "#1a3543", "#3b2344", "#4d4822"][nivelValor(v)[
 const nivelValor = (v) => (v >= 150000 ? ["#dcb950", 3] : v >= 75000 ? ["#b58ad0", 2] : v >= 30000 ? ["#6fa3c4", 1] : ["#a3a294", 0]);
 
 /* ── Estado ──────────────────────────────────────────────── */
+const IDIOMAS = ["es", "en", "ru"];
 const guardado = (() => { try { return JSON.parse(localStorage.getItem("raidmap") || "{}"); } catch { return {}; } })();
-const E = Object.assign({ mapa: null, modo: "pvp", bando: "pmc", capas: {}, preset: "esencial", estilo: "schema", minimo: 0, sigo: {}, todasMis: false, tab: "raid", fin: 0, dur: 0 }, guardado);
+const E = Object.assign({ idioma: "", mapa: null, modo: "pvp", bando: "pmc", capas: {}, preset: "esencial", estilo: "schema", minimo: 0, sigo: {}, todasMis: false, tab: "raid", fin: 0, dur: 0 }, guardado);
 const T = { planta: -1, foco: null, sel: null, yo: null, colocar: false, vigia: null }; // no se guarda
 const guarda = () => { try { localStorage.setItem("raidmap", JSON.stringify(E)); } catch { /* navegación privada */ } };
+if (!IDIOMAS.includes(E.idioma)) E.idioma = { en: "en", ru: "ru", uk: "ru", be: "ru", kk: "ru", es: "es", ca: "es", gl: "es", eu: "es" }[navigator.language.slice(0, 2)] || "en";
+document.documentElement.lang = E.idioma;
 let IDX, OBJ, PRECIO, D, GEO, MAPA, DEF, marcas = [], capas = [], map, lienzo, base = null, extra = null, svgRaiz = null, turno = 0;
 
 const objeto = (i) => { const o = OBJ[i]; return { id: o[0], corto: o[1], n: o[2], en: o[3] || o[2], celdas: o[4] || 1, cat: o[5], precio: PRECIO[i] || 0, img: `https://assets.tarkov.dev/${o[0]}-icon.webp` }; };
 const siguiendo = () => new Set(E.sigo[E.modo] || []);
 
 async function json(url) {
+  url = url.replace(/^data\//, `data/${E.idioma}/`);
   const r = await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.json();
@@ -871,7 +984,7 @@ function pintaCtl() {
     `<button data-act="todo" title="Ver el mapa entero (0)" aria-label="Ver el mapa entero">${ico("encuadre")}</button><button data-act="mas" aria-label="Acercar">${ico("mas")}</button><button data-act="menos" aria-label="Alejar">${ico("menos")}</button>`;
 }
 
-const etiquetasSalida = (d) => [d.coop && "Coop.: un PMC y un Scav juntos", d.flare && "Pide bengala verde", d.car && "Vehículo, un solo viaje", d.item && (objeto(d.item[0]).id === "5449016a4bdc2d6f028b456f" ? `Cuesta ${d.item[1].toLocaleString("es")} ₽` : `Necesitas ${objeto(d.item[0]).n}${d.item[1] > 1 ? " ×" + d.item[1].toLocaleString("es") : ""}`), d.out && "Fuera del plano según los datos"].filter(Boolean);
+const etiquetasSalida = (d) => [d.coop && "Coop.: un PMC y un Scav juntos", d.flare && "Pide bengala verde", d.car && "Vehículo, un solo viaje", d.item && (objeto(d.item[0]).id === "5449016a4bdc2d6f028b456f" ? `Cuesta ${d.item[1].toLocaleString(E.idioma)} ₽` : `Necesitas ${objeto(d.item[0]).n}${d.item[1] > 1 ? " ×" + d.item[1].toLocaleString(E.idioma) : ""}`), d.out && "Fuera del plano según los datos"].filter(Boolean);
 const filaMarca = (m, s, v, icono) => `<button class="fila${icono ? " exfil" : ""}" data-m="${marcas.indexOf(m)}" style="--c:${m.color}">${icono || `<span class="ic">${ico(m.icono)}</span>`}<span class="n">${esc(m.n)}</span><span class="v">${v || ""}</span>${s ? `<span class="s">${s}</span>` : ""}</button>`;
 
 function vistaRaid() {
@@ -959,7 +1072,7 @@ function selecciona(m, otros = []) {
   if (m.t === "salida") { tipo = { pmc: "Salida de PMC", scav: "Salida de Scav", shared: "Salida de PMC y Scav" }[m.d.f]; const e = etiquetasSalida(m.d); if (e.length) h = e.map((x) => `<p>${esc(x)}.</p>`).join(""); if (plano(m.d.en) !== plano(m.n)) h += `<p class="nota">En inglés: ${esc(m.d.en)}</p>`; }
   if (m.t === "transito") { tipo = "Tránsito"; if (m.d.to) h = `<button class="btn" data-ir="${m.d.to}">Abrir ese mapa</button>`; }
   if (m.t === "boss" || m.t === "punto") {
-    tipo = "Jefe o grupo · " + MODOS[E.modo]; dato(`en ${esc(m.zona.n || "esta zona")}`, pct(m.zona.prob)); if (m.d.hp) dato("vida total", m.d.hp.toLocaleString("es"));
+    tipo = "Jefe o grupo · " + MODOS[E.modo]; dato(`en ${esc(m.zona.n || "esta zona")}`, pct(m.zona.prob)); if (m.d.hp) dato("vida total", m.d.hp.toLocaleString(E.idioma));
     h = m.d.w.slice(0, 8).map((w) => { const de = w.g.map((g) => `${g[1] === g[2] ? g[1] : g[1] + "–" + g[2]} ${esc(g[0])}`).join(", "); const cuando = w.sw ? "al activar un interruptor" : w.t >= D.duration * 60 ? "por evento, sin hora fija" : w.t > 5 ? `desde el minuto ${Math.round(w.t / 60)}` : "al empezar la raid"; return `<p><b>${pct(w.c)}</b> ${cuando}${de ? `, con ${de}` : ""}.</p>`; }).join("");
   }
   if (m.t === "loot") {
@@ -995,7 +1108,7 @@ function busca(q) {
   for (const l of capas) if ((l.g === "Contenedores" || l.id.startsWith("boss:")) && l.num && ok(l.n, l.id.slice(l.id.indexOf(":") + 1).replace(/-/g, " "))) out.push({ n: l.n, s: l.g === "Contenedores" ? `Contenedor · ${l.num}` : "Jefe o grupo", icono: l.icono, c: l.color, test: (m) => m.l === l.id, p: 3 });
   for (const m of marcas) if (["salida", "transito", "rotulo"].includes(m.t) && ok(m.n, m.d?.en || "")) out.push({ n: m.n, s: { salida: "Salida", transito: "Tránsito", rotulo: "Zona del mapa" }[m.t], icono: m.icono, c: m.color, m, p: 3 });
   for (const x of D.quests) if (ok(x.n) && x.o.some((o) => o.p || o.z)) out.push({ n: x.n, s: `Misión de ${x.t}`, icono: "bandera", c: COLOR.mision, test: (m) => m.q === x, p: 1 });
-  hallazgos = out.sort((a, b) => b.p - a.p || a.n.localeCompare(b.n, "es")).slice(0, 30);
+  hallazgos = out.sort((a, b) => b.p - a.p || a.n.localeCompare(b.n, E.idioma)).slice(0, 30);
   r.innerHTML = hallazgos.length ? `<div class="lista">${hallazgos.map((x, i) => `<button class="fila" data-hit="${i}" style="--c:${x.c || ""}">${x.img ? `<img class="obj" src="${x.img}" alt="">` : `<span class="ic">${ico(x.icono)}</span>`}<span class="n">${esc(x.n)}</span><span class="s">${esc(x.s)}</span></button>`).join("")}</div>` : `<p class="nota">Nada con ese nombre en ${esc(MAPA.name)}. Prueba en inglés o con la abreviatura del juego.</p>`;
   r.hidden = false;
 }
@@ -1005,12 +1118,703 @@ function elige(i) {
   if (x.m) { sinFoco(); if (x.m.t !== "rotulo") selecciona(x.m); vuelaA(x.m, 0.45); } else enfoca(x.n, x.test);
 }
 
-/* Selector */
-function pintaSelector() {
-  const g = IDX.goons[E.modo]?.[0];
-  $("rejilla").innerHTML = IDX.maps.map((m) => `<button class="mapa" data-abre="${m.slug}"><div class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></div>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}<div class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min · ${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores${m.scav ? "" : " · solo PMC"}</span>${m.bosses[E.modo]?.length ? `<span class="jefes">${m.bosses[E.modo].map((b) => `${esc(b[0])} ${pct(b[1])}`).join(", ")}</span>` : ""}</div></button>`).join("");
+/* ══ Guía: objetos, comercio, misiones, refugio, jefes… ═════
+   Las páginas van en el hash («#/objeto/…»). Cada una devuelve su HTML; las que tienen
+   filtros devuelven además `lista`, lo único que se repinta al escribir. */
+const IMG = "https://assets.tarkov.dev/", RED = { pvp: "regular", pve: "pve", season: "pvp-season" };
+const G = { modo: "" }, V = {};
+let rutaG = "", despues = null, turnoG = 0;
+const num = (n, d = 0) => Number(n).toLocaleString(E.idioma, { maximumFractionDigits: d });
+const dinero = (n) => (n == null ? '<span class="tenue">sin precio</span>' : num(Math.round(n)) + " ₽");
+const signo = (n, f = num) => `<span class="${n > 0 ? "bien" : n < 0 ? "mal" : ""}">${n > 0 ? "+" : n < 0 ? "–" : ""}${f(Math.abs(n))}</span>`;
+const tiempo = (s) => { const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.round((s % 3600) / 60); return [d && d + " d", h && h + " h", m && m + " min"].filter(Boolean).join(" ") || "al momento"; };
+const wiki = (p) => "https://escapefromtarkov.fandom.com/wiki/" + p;
+
+/* Progreso del jugador, separado por modo */
+const perfil = () => { E.perfil ??= {}; const p = (E.perfil[E.modo] ??= {}); return Object.assign(p, { nivel: p.nivel ?? 1, fac: p.fac ?? "", lt: p.lt ?? {}, h: p.h ?? {}, hechas: p.hechas ?? [], tengo: p.tengo ?? {}, logros: p.logros ?? [] }); };
+const nivelT = (t) => perfil().lt[G.t[t]?.s] ?? 1, nivelH = (h) => perfil().h[G.h[h].s] ?? 0;
+const hecha = (q) => G.hechas.has(q.id);
+
+async function cargaGuia() {
+  const modo = E.modo;
+  if (!G.base) G.base = json("data/guia/objetos.json").then((d) => {
+    G.cats = d.cats.map((c, i) => ({ i, n: c[0], s: c[1], padre: c[2] }));
+    G.o = d.o.map((f, i) => ({ i, id: f[0], s: f[1], n: f[2], en: f[3] || "", c: f[4], cats: f[5], w: f[6], h: f[7], kg: f[8], base: f[9], col: f[10], noflea: f[11], p: f[12], dentro: f[13], wiki: f[14], nivel: f[15], preset: f[12].t === "Preset", bus: plano(`${f[2]} ${f[3] || ""} ${f[4]}`) }));
+    G.slug = new Map(); for (const o of G.o) if (!G.slug.has(o.s)) G.slug.set(o.s, o); else o.s = o.id;
+    G.porId = new Map(G.o.map((o) => [o.id, o]));
+  }).catch((e) => { G.base = null; throw e; });
+  await G.base;
+  if (G.modo === modo) return;
+  const [precios, com, mis, jefes, donde] = await Promise.all(["precios", "comercio", "misiones", "jefes", "donde"].map((f) => json(`data/guia/${modo}/${f}.json`)));
+  if (modo !== E.modo) return cargaGuia();
+  Object.assign(G, { modo, pr: precios, t: com.t, h: com.h, b: com.b, f: com.f, flea: com.flea, q: mis, jefes, donde, hechas: new Set(perfil().hechas) });
+  G.t.forEach((t, i) => (t.i = i)); G.b.forEach((b, i) => (b.i = i)); G.f.forEach((b, i) => (b.i = i)); G.q.forEach((q, i) => (q.i = i)); G.jefes.forEach((b, i) => { b.i = i; b.eq ??= []; b.pred = /usec|bear|rogue|raider|black|military|untar|santa|^af$|af-|soldier|patrol|qrf|guard/.test(b.s); });
+  G.jefesO = [...G.jefes].sort((a, b) => a.z.every((z) => z.con) - b.z.every((z) => z.con) || a.pred - b.pred); // los slugs se repiten entre mapas
+  G.sigue = G.q.map(() => []); for (const q of G.q) for (const [p] of q.pre || []) G.sigue[p].push(q.i);
+  G.rub = G.porId.get("5449016a4bdc2d6f028b456f").i;
+  fresca(modo);
 }
-const abreSelector = () => { pintaSelector(); pintaSeg(); if (!$("selector").open) $("selector").showModal(); };
+/* Los precios del repo tienen horas: se piden los del momento y, si no llegan, valen los guardados. */
+const vivos = {};
+async function fresca(modo) {
+  try {
+    const d = (vivos[modo] ??= await fetch(API + RED[modo] + "/prices").then((r) => r.json())).data.prices;
+    if (G.modo !== modo) return;
+    for (const [id, p] of Object.entries(d)) { const o = G.porId.get(id), r = p.RUB; if (o && r && G.pr[o.i]) { const x = G.pr[o.i]; x[0] = r.avg24hPrice || x[0]; x[1] = r.lastLowPrice || x[1]; x[2] = r.changeLast48hPercent ?? x[2]; x[5] = Date.parse(r.lastScan); } }
+    G.vivo = 1;
+  } catch { /* sin conexión: precios guardados */ }
+}
+const unaVezM = {}, unaVez = (u) => (unaVezM[u] ??= json(u).catch((e) => { delete unaVezM[u]; throw e; }));
+const API = "https://json.tarkov.dev/";
+
+/* ── Precios ── */
+const flea = (i) => (G.o[i].noflea ? 0 : G.pr[i]?.[0] || 0);
+function comision(base, venta, n = 1) {
+  if (!base || !venta) return 0;
+  let p0 = Math.log10(base / venta), pr = Math.log10(venta / base);
+  if (venta < base) p0 = p0 ** 1.08; else pr = pr ** 1.08;
+  const ic = (perfil().h["intelligence-center"] ?? 0) >= 3 ? 0.7 : 1;
+  return Math.ceil(base * G.flea.ti * 4 ** p0 * n + venta * G.flea.tr * 4 ** pr * n) * ic;
+}
+/** Lo mejor que sacas al vender: Mercadillo (ya sin comisión) o comerciante. */
+function vende(i) {
+  if (i === G.rub) return { v: 1, q: "" };
+  const f = flea(i), neto = f ? f - comision(G.o[i].base, f) : 0, t = G.pr[i]?.[3]?.[0];
+  return t && t[1] >= neto ? { v: t[1], q: G.t[t[0]].n, t: t[0] } : { v: neto, q: f ? "Mercadillo" : "" };
+}
+/** Lo más barato que cuesta comprarlo, o null si solo se encuentra en raid. */
+function compra(i) {
+  if (i === G.rub) return { v: 1, q: "" };
+  let m = flea(i) ? { v: flea(i), q: "Mercadillo" } : null;
+  for (const c of G.pr[i]?.[4] || []) if (!m || c[6] < m.v) m = { v: c[6], q: `${G.t[c[0]].n} ${c[3]}`, c };
+  return m;
+}
+const vale = (i) => Math.max(flea(i), G.pr[i]?.[3]?.[0]?.[1] || 0);
+const casillas = (o) => o.w * o.h || 1;
+function coste(l) { let t = 0; for (const [i, n, herr] of l || []) { if (herr) continue; const c = compra(i); if (!c) return null; t += c.v * n; } return t; }
+const cambio = (l) => { l.forEach((x) => { const p = coste(x.p), v = vende(x.o[0]).v * x.o[1]; x.coste = p; x.vale = v; x.ben = p == null || !v ? null : v - p; }); return l; };
+
+/* ── Piezas ── */
+const COLF = { default: "#262724", black: "#151614", blue: "#1a3543", yellow: "#4d4822", violet: "#3b2344", green: "#22361b", orange: "#4a2c14", grey: "#30312e", red: "#4a1f1a" };
+const enlaceO = (o) => "#/objeto/" + o.s, foto2 = (o, t = "icon") => `${IMG}${o.id}-${t}.webp`;
+const SINFOTO = `onerror="this.style.visibility='hidden'"`;
+const celda = (i, n, x = "") => { const o = G.o[i]; return `<a class="celda" href="${enlaceO(o)}" style="--f:${COLF[o.col] || COLF.default}" title="${esc(o.n)}"><i>${esc(o.c)}</i><img src="${foto2(o)}" alt="${esc(o.n)}" loading="lazy" ${SINFOTO}>${n || x ? `<b>${x}${n ? (n > 9999 ? num(n / 1000) + "k" : num(Math.ceil(n))) : ""}</b>` : ""}</a>`; };
+const celdas = (l, f = (x) => celda(x[0], x[1] > 1 ? x[1] : 0)) => (l?.length ? `<div class="celdas fijas">${l.map(f).join("")}</div>` : "");
+const objeto1 = (i, s = "") => { const o = G.o[i]; return `<a class="obj1" href="${enlaceO(o)}"><img src="${foto2(o)}" alt="" loading="lazy" style="--f:${COLF[o.col] || COLF.default}" ${SINFOTO}><span><b>${esc(o.n)}</b>${s ? `<small>${s}</small>` : ""}</span></a>`; };
+const cara = (t, l) => `<a class="cara" href="#/comerciante/${G.t[t].s}" title="${esc(G.t[t].n)}"><img src="${G.t[t].img}" alt="" loading="lazy" ${SINFOTO}><span>${esc(G.t[t].n)}${l ? ` <b>${l}</b>` : ""}</span></a>`;
+const enlaceQ = (q) => `<a class="en" href="#/mision/${q.s}">${hecha(q) ? "✓ " : ""}${esc(q.n)}</a>`;
+const nombreMapa = (s) => IDX.maps.find((m) => m.slug === s)?.name ?? s;
+const ventana = (t, h, x = "") => `<section class="vent"><h2>${t}${x ? ` <small>${x}</small>` : ""}</h2><div class="dentro">${h}</div></section>`;
+const datos = (l) => `<dl class="datos2">${l.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+const vacio = (s) => `<p class="vacio">${s}</p>`;
+
+/* Filtros: guardan en V y solo repintan la lista */
+const fSel = (k, n, op) => `<label class="fsel"><span>${n}</span><select data-f="${k}">${op.map(([v, t]) => `<option value="${esc(v)}" ${String(V[k] ?? "") === String(v) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+const fTxt = (k, n) => `<input class="campo" type="search" data-f="${k}" value="${esc(V[k] ?? "")}" placeholder="${esc(n)}" aria-label="${esc(n)}" autocomplete="off">`;
+const fChk = (k, n) => `<label class="fchk"><input type="checkbox" data-f="${k}" ${V[k] ? "checked" : ""}><span class="sw"></span>${n}</label>`;
+const fBot = (k, op) => `<div class="pest" role="group">${op.map(([v, t]) => `<button data-fv="${k}" data-v="${esc(v)}" aria-pressed="${String(V[k] ?? "") === String(v)}">${t}</button>`).join("")}</div>`;
+const filtros = (...x) => `<div class="filtros">${x.join("")}</div>`;
+const buscaTxt = (k) => { const p = plano((V[k] ?? "").trim()).split(/\s+/).filter(Boolean); return (s) => p.every((x) => s.includes(x)); };
+
+/** Tabla ordenable. cols: {k, n, v: valor para ordenar, h: celda, num, op: se oculta en móvil} */
+function tabla(id, cols, filas, orden, nada = "Nada con esos filtros.") {
+  const st = (V["t:" + id] ??= { k: orden[0], d: orden[1], n: 60 }), c = cols.find((x) => x.k === st.k) || cols[0];
+  if (!filas.length) return vacio(nada);
+  const val = c.v, vals = new Map(filas.map((f) => [f, val(f)]));
+  const l = [...filas].sort((a, b) => { const x = vals.get(a), y = vals.get(b); if (x == null || y == null) return (x == null) - (y == null); return (typeof x === "string" ? x.localeCompare(y, E.idioma) : x - y) * (st.d ? -1 : 1); });
+  return `<div class="tabla"><table><thead><tr>${cols.map((x) => `<th class="${x.num ? "num" : ""}${x.op ? " op" : ""}" ${x.k === st.k ? `aria-sort="${st.d ? "descending" : "ascending"}"` : ""}>${x.v ? `<button data-ord="${id}:${x.k}">${x.n}</button>` : x.n}</th>`).join("")}</tr></thead><tbody>${l.slice(0, st.n).map((f) => `<tr>${cols.map((x) => `<td class="${x.num ? "num" : ""}${x.op ? " op" : ""}">${x.h(f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${l.length > st.n ? `<button class="btn mas" data-mas="${id}">Ver más (${num(l.length - st.n)})</button>` : ""}`;
+}
+
+/* ── Páginas ── */
+const P = {};
+const MENU = [["", "Mapas"], ["objetos", "Objetos"], ["municion", "Munición"], ["llaves", "Llaves"], ["valor", "Qué lootear"], 0, ["misiones", "Misiones"], ["pendientes", "Lo que necesito"], ["refugio", "Refugio"], ["perfil", "Mi PMC"], 0, ["comerciantes", "Comerciantes"], ["trueques", "Trueques"], ["fabricacion", "Fabricación"], ["calculadoras", "Calculadoras"], 0, ["jefes", "Jefes"], ["logros", "Logros"], ["prestigio", "Prestigio"], ["temporada", "Temporada"], ["habilidades", "Habilidades"], ["wiki", "Wiki"]];
+const PADRE = { objeto: "objetos", mision: "misiones", comerciante: "comerciantes", jefe: "jefes", mapa: "" };
+
+/* Inicio y mapas */
+P[""] = () => {
+  despues = async () => {
+    const c = $("estado"); if (!c) return;
+    const [s, t] = await Promise.all([fetch(API + "status").then((r) => r.json()).catch(() => null), cargaGuia().then(() => relojes()).catch(() => null)]);
+    if (!c.isConnected) return;
+    const mal = s?.data?.currentStatuses?.filter((x) => x.status) ?? [], g = IDX.goons[E.modo]?.[0];
+    c.innerHTML = [s && `<span><i class="luz ${mal.length ? "roja" : ""}"></i>${mal.length ? "Con problemas: " + mal.map((x) => esc(SERVICIO[x.name] || x.name)).join(", ") : "Servidores bien"}</span>`,
+      g && `<span>Goons: <b>${esc(nombreMapa(g.m))}</b> ${haceRato(g.t)}</span>`, t && `<span>Repone antes: <b>${esc(t.n)}</b> <b data-rep="${t.i}"></b></span>`].filter(Boolean).join(""); late();
+  };
+  const g = IDX.goons[E.modo]?.[0];
+  return `<div class="cab"><h1>Mapas</h1><div class="seg" data-seg="bando" role="group" aria-label="Bando"></div></div><div id="ui-estado"></div>
+  <div id="ui-rejilla">${IDX.maps.map((m) => `<div class="mapa"><button data-abre="${m.slug}"><div class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></div>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}<div class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min · ${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores${m.scav ? "" : " · solo PMC"}</span>${m.bosses[E.modo]?.length ? `<span class="jefes">${m.bosses[E.modo].map((b) => `${esc(b[0])} ${pct(b[1])}`).join(", ")}</span>` : ""}</div></button><a class="masfotos" href="#/mapa/${m.slug}">Jefes, llaves y fotos</a></div>`).join("")}</div>`;
+};
+const SERVICIO = { Website: "web", Forum: "foro", Authentication: "inicio de sesión", Launcher: "launcher", "Group lobby": "grupos", Trading: "comercio", Matchmaking: "búsqueda de partida", "Friends and msg.": "amigos y mensajes", "Inventory operations": "inventario" };
+/** Pide las horas de reposición del momento; devuelve el comerciante que repone antes. */
+async function relojes() {
+  try { const d = (await fetch(API + RED[E.modo] + "/traders").then((r) => r.json())).data; for (const t of Object.values(d.traders ?? d)) { const x = G.t.find((y) => y.id === t.id); if (x) x.r = Date.parse(t.resetTime); } } catch { /* quedan las guardadas */ }
+  return G.t.filter((t) => t.r > Date.now()).sort((a, b) => a.r - b.r)[0];
+}
+const late = () => { for (const n of document.querySelectorAll("[data-rep]")) { const s = (G.t[n.dataset.rep].r - Date.now()) / 1000; n.textContent = s > 0 ? [s / 3600, (s % 3600) / 60, s % 60].map((x) => String(Math.floor(x)).padStart(2, "0")).join(":") : "un momento"; } };
+setInterval(late, 1000);
+
+/* Objetos */
+const CATS = [["", "Todo"], ["weapons", "Armas"], ["weapon-parts-mods", "Piezas de arma"], ["ammo", "Munición"], ["gear", "Equipamiento"], ["barter-items", "Intercambio"], ["medication", "Médico"], ["provisions", "Provisiones"], ["keys", "Llaves"], ["special-equipment", "Especial"], ["task-items", "De misión"]];
+const catS = (s) => (s ? G.cats.find((c) => c.s === s) : null);
+const colPrecio = [
+  { k: "flea", n: "Mercadillo", num: 1, v: (o) => flea(o.i) || null, h: (o) => (o.noflea ? '<span class="tenue">no se vende</span>' : flea(o.i) ? dinero(flea(o.i)) : '<span class="tenue">sin ofertas</span>') },
+  { k: "cam", n: "48 h", num: 1, op: 1, v: (o) => (flea(o.i) ? G.pr[o.i][2] : null), h: (o) => (flea(o.i) ? signo(G.pr[o.i][2], (x) => num(x, 1) + " %") : "") },
+  { k: "com", n: "Comerciante", num: 1, op: 1, v: (o) => G.pr[o.i]?.[3]?.[0]?.[1] ?? null, h: (o) => { const t = G.pr[o.i]?.[3]?.[0]; return t ? `${dinero(t[1])}<small>${esc(G.t[t[0]].n)}</small>` : ""; } },
+];
+const colCas = { k: "cas", n: "Por casilla", num: 1, v: (o) => vale(o.i) / casillas(o) || null, h: (o) => dinero(vale(o.i) / casillas(o)) };
+const c1 = (k, n, f, u = "", d = 0, op) => ({ k, n, num: 1, op, v: (o) => f(o) ?? null, h: (o) => (f(o) == null ? "" : num(f(o), d) + u) });
+const pdef = (o) => (o.p.pdef != null ? G.o[o.p.pdef].p : o.p);
+const COLT = {
+  weapons: [{ k: "cal", n: "Calibre", op: 1, v: (o) => o.p.cal ?? null, h: (o) => esc(o.p.cal ?? "") }, c1("cad", "Cadencia", (o) => o.p.cad), c1("erg", "Ergonomía", (o) => pdef(o).erg, "", 1), c1("rv", "Retroceso", (o) => pdef(o).rv)],
+  "weapon-parts-mods": [c1("erg", "Ergonomía", (o) => o.p.erg, "", 1), c1("rec", "Retroceso", (o) => (o.p.rec ? o.p.rec * 100 : null), " %", 1), c1("cap", "Capacidad", (o) => o.p.cap, "", 0, 1)],
+  gear: [c1("cl", "Clase", (o) => o.p.cl), c1("dur", "Durabilidad", (o) => o.p.dur), c1("cap", "Casillas", (o) => (o.p.rej ? o.p.cap : null)), c1("kg", "Peso", (o) => o.kg, " kg", 2, 1)],
+  provisions: [c1("ene", "Energía", (o) => o.p.ene), c1("hid", "Hidratación", (o) => o.p.hid)],
+  medication: [c1("usos", "Usos", (o) => o.p.usos), c1("ps", "PS", (o) => o.p.ps), c1("tu", "Tarda", (o) => o.p.tu, " s")],
+};
+P.objetos = (cat) => {
+  V.cat = cat || ""; const hijos = cat && catS(cat) ? G.cats.filter((c) => c.padre === catS(cat).i) : [];
+  if (V.sub && !hijos.some((h) => h.s === V.sub)) V.sub = "";
+  return { h: `<div class="cab"><h1>Objetos</h1></div><nav class="pest">${CATS.map(([s, n]) => `<a href="#/objetos${s ? "/" + s : ""}" aria-current="${s === V.cat}">${n}</a>`).join("")}</nav>
+    ${filtros(fTxt("oq", "Buscar por nombre, en español o inglés"), hijos.length ? fSel("sub", "Tipo", [["", "Todos"], ...hijos.map((h) => [h.s, h.n]).sort((a, b) => a[1].localeCompare(b[1], E.idioma))]) : "", fSel("venta", "Se vende en", [["", "Da igual"], ["flea", "Mercadillo"], ["no", "Solo comerciantes"]]), fChk("pres", "Con armas montadas"))}`,
+    lista: () => {
+      const ok = buscaTxt("oq"), c = catS(V.sub || V.cat);
+      const l = G.o.filter((o) => (!c || o.cats.includes(c.i)) && (V.pres || !o.preset) && ok(o.bus) && (!V.venta || (V.venta === "flea" ? !o.noflea && flea(o.i) : o.noflea)));
+      return `<p class="cuenta">${num(l.length)} objetos</p>` + tabla("o" + V.cat, [{ k: "n", n: "Objeto", v: (o) => o.n, h: (o) => objeto1(o.i, esc(o.c)) }, ...(COLT[V.cat] || []).map((c, i) => (i ? { ...c, op: 1 } : c)), ...colPrecio, colCas], l, ["flea", 1]);
+    } };
+};
+
+/* Ficha de un objeto */
+const porc = (x) => signo(x * 100, (y) => num(y, 1) + " %");
+function propiedades(o) {
+  const p = o.p, d = pdef(o), si = (k, n, f = num) => p[k] != null && [n, f(p[k])];
+  return [["Tamaño", `${o.w}×${o.h}`], ["Valor base", dinero(o.base)], ["Peso", num(o.kg, 3) + " kg"], p.cal && ["Calibre", `<a class="en" href="#/municion/${encodeURIComponent(p.cal)}">${esc(p.cal)}</a>`],
+    p.modos && ["Modos de fuego", p.modos.map(esc).join(", ")], si("cad", "Cadencia", (x) => num(x) + " dpm"),
+    p.t === "Weapon" || p.t === "Preset" ? ["Ergonomía", num(d.erg ?? 0, 1)] : p.erg != null && ["Ergonomía", signo(p.erg, (x) => num(x, 1))],
+    d.rv != null && ["Retroceso vertical", num(d.rv)], d.rh != null && ["Retroceso horizontal", num(d.rh)], p.rec != null && ["Retroceso", `<span class="${p.rec < 0 ? "bien" : "mal"}">${num(p.rec * 100, 1)} %</span>`], p.pre != null && ["Precisión", porc(p.pre)],
+    d.moa != null && ["Dispersión", num(d.moa, 2) + " MOA"], si("alc", "Alcance efectivo", (x) => num(x) + " m"), p.zoom && ["Aumentos", p.zoom.map((z) => num(z, 1) + "×").join(" / ")],
+    si("dan", "Daño", (x) => (p.per ? `${p.per}×${x}` : x)), si("penp", "Penetración"), si("dbl", "Daño al blindaje"), si("frag", "Fragmentación", pct), si("vel", "Velocidad", (x) => num(x) + " m/s"), si("prm", "Precisión", porc), si("rem", "Retroceso", porc), si("sl", "Hemorragia leve", porc), si("sg", "Hemorragia grave", porc), p.traz && ["Trazadora", "Sí"],
+    si("cl", "Clase de blindaje"), si("dur", "Durabilidad"), p.mat && ["Material", esc(p.mat)], p.tipo && ["Tipo", esc(p.tipo)], si("golpe", "Daño contundente que pasa", (x) => num(x * 100, 1) + " %"), p.zon && ["Protege", p.zon.map(esc).join("; ")],
+    si("vm", "Velocidad", porc), si("vg", "Giro", porc), si("ve", "Ergonomía", porc), p.nocas && ["Auriculares", "No los admite"], p.sor && ["Reduce el oído", { High: "Mucho", Low: "Poco" }[p.sor] || esc(p.sor)], si("dmod", "Alcance del oído", (x) => "×" + num(x, 2)),
+    p.cap != null && [p.rej ? "Casillas" : "Capacidad", num(p.cap)], si("usos", "Usos"), si("uds", "Unidades"), si("ps", "Puntos de salud"), si("tu", "Tarda en usarse", (x) => num(x, 1) + " s"), p.cura && ["Cura", p.cura.map(esc).join(", ")], si("dolor", "Quita el dolor", (x) => tiempo(x)), si("ene", "Energía", (x) => signo(x)), si("hid", "Hidratación", (x) => signo(x)),
+    si("esp", "Espoleta", (x) => num(x, 1) + " s"), p.dmax && ["Radio", `${num(p.dmin, 1)}–${num(p.dmax, 1)} m`], si("esq", "Metralla"), si("corte", "Corte"), si("punta", "Estocada"),
+    p.efe && ["Efectos", p.efe.map((e) => `${esc(e.n)}${e.v ? " " + signo(e.v, (x) => num(x, 2)) : ""}${e.d ? `, ${num(e.d)} s` : ""}${e.r > 1 ? ` (a los ${num(e.r)} s)` : ""}${e.pr ? ` · ${pct(e.pr)}` : ""}`).join("<br>")],
+    o.noflea ? ["Mercadillo", "No se puede vender"] : ["Mercadillo", `Desde nivel ${Math.max(o.nivel || 0, G.flea.nivel)}`]];
+}
+const usoQ = (i) => G.q.filter((q) => q.o.some((x) => x.i?.includes(i) && /giveItem|plantItem|mark|sellItem/.test(x.t)));
+P.objeto = (s) => {
+  const o = G.slug.get(s) || G.porId.get(s); if (!o) return `<div class="cab"><h1>No existe ese objeto</h1></div>` + vacio('Puede que haya cambiado de nombre. <a class="en" href="#/objetos">Buscar en objetos</a>.');
+  const i = o.i, pr = G.pr[i] || [0, 0, 0, [], []], f = flea(i), fee = comision(o.base, f), mejor = vende(i);
+  const bd = cambio(G.b.filter((b) => b.o[0] === i)), bu = cambio(G.b.filter((b) => b.p?.some((x) => x[0] === i))), fd = cambio(G.f.filter((b) => b.o[0] === i)), fu = cambio(G.f.filter((b) => b.p?.some((x) => x[0] === i)));
+  const qs = usoQ(i), ql = G.q.filter((q) => q.o.some((x) => x.k?.some((g) => g.includes(i)))), qr = G.q.filter((q) => q.fin.o?.some((x) => x[0] === i)), hs = G.h.flatMap((h, hi) => h.l.filter((l) => l.o?.some((x) => x[0] === i)).map((l) => [hi, l, l.o.find((x) => x[0] === i)]));
+  const js = G.jefes.filter((b) => b.eq.some((e) => e[1].includes(i)) || b.lo?.some((x) => x[0] === i)), loot = Object.entries(G.donde.loot[i] || {}).sort((a, b) => b[1] - a[1]), ab = Object.entries(G.donde.abre[i] || {});
+  const usos = [["Trueques", bu.length], ["Fabricación", fu.length], ["Misiones", qs.length], ["Refugio", hs.length]].filter((x) => x[1]);
+  document.title = o.n + " · RAIDMAP";
+  despues = async () => {
+    unaVez("data/guia/textos.json").then((t) => { const c = $("texto"); if (c && t[i]) c.textContent = t[i]; }).catch(() => {});
+    if (f) historico(o); if (o.wiki) fotosW(tituloW(o.wiki)); planosObj(o, ab.filter((x) => x[1]).map((x) => x[0]), loot.map((x) => x[0]));
+    if (/Mod|Scope|Magazine|Barrel|Weapon|Preset|Helmet|Armor|Rig|Night/.test(o.p.t || "")) unaVez("data/guia/compat.json").then((c) => {
+      const z = $("compat"); if (!z) return; const base = o.p.t === "Preset" ? o.p.base : i, mias = c.s[base] || [], ls = new Set(); c.l.forEach((l, k) => l.includes(i) && ls.add(k));
+      const en = Object.entries(c.s).filter(([, sl]) => sl.some((x) => ls.has(x[2]))).map(([k]) => +k);
+      z.innerHTML = (mias.length ? ventana("Qué se le monta", mias.map(([n, r, l]) => `<details class="pl"><summary>${esc(n)}${r ? " <small>obligatorio</small>" : ""}<small>${c.l[l].length}</small></summary>${celdas(c.l[l].map((x) => [x]))}</details>`).join("")) : "") + (en.length ? ventana("Se monta en", celdas(en.slice(0, 80).map((x) => [x])) + (en.length > 80 ? `<p class="nota">Y ${en.length - 80} más.</p>` : ""), en.length) : "");
+    }).catch(() => {});
+  };
+  return `<div class="ficha">
+  <div class="izq"><section class="vent insp"><h2>${esc(o.n)}</h2><div class="gran" style="--f:${COLF[o.col] || COLF.default}"><img src="${foto2(o, "512")}" alt="${esc(o.n)}" ${SINFOTO}></div><div class="dentro">${o.en ? `<p class="tenue">${esc(o.en)}</p>` : ""}<p class="migas">${o.cats.slice().reverse().filter((c) => G.cats[c].s).map((c) => esc(G.cats[c].n)).join(" / ")}</p><p id="ui-texto"></p>${datos(propiedades(o))}${o.p.rej ? `<div class="rejillas">${o.p.rej.slice(0, 30).map(([w, h]) => `<i style="width:${w * 17 + 1}px;height:${h * 17 + 1}px" title="${w}×${h}"></i>`).join("")}</div>` : ""}${o.wiki ? `<a class="btn" href="#/wiki/${o.wiki}">Leer en la wiki</a>` : ""}</div></section></div>
+  <div class="dcha">
+  ${ventana("Precio", `<div class="precios"><div><small>Lo mejor al vender</small><b>${mejor.v ? dinero(mejor.v) : "—"}</b><span>${esc(mejor.q)}${mejor.q === "Mercadillo" ? ", ya sin comisión" : ""}</span></div><div><small>Mercadillo, media 24 h</small><b>${f ? dinero(f) : "—"}</b><span>${f ? `mínimo ${dinero(pr[1])} · ${signo(pr[2], (x) => num(x, 1) + " %")} en 48 h` : o.noflea ? "no se puede vender ahí" : "sin ofertas"}</span></div><div><small>Por casilla</small><b>${dinero(vale(i) / casillas(o))}</b><span>${f ? `comisión ${dinero(fee)}` : ""}</span></div></div>${f ? '<div id="ui-graf"></div>' : ""}
+    <div class="dos2"><div><h3>Vender a</h3>${pr[3]?.length ? pr[3].map(([t, v]) => `<p class="lin">${cara(t)}<b>${dinero(v)}</b></p>`).join("") : vacio("Ningún comerciante lo compra.")}</div><div><h3>Comprar a</h3>${pr[4]?.length ? pr[4].map((c) => `<p class="lin">${cara(c[0], c[3])}<b>${c[2] === "RUB" ? dinero(c[1]) : num(c[1]) + ({ USD: " $", EUR: " €" }[c[2]] || " " + c[2])}</b></p>${c[4] >= 0 || c[5] ? `<p class="nota">${[c[4] >= 0 && "Tras " + enlaceQ(G.q[c[4]]), c[5] && `máximo ${c[5]} por reposición`].filter(Boolean).join(" · ")}</p>` : ""}`).join("") : vacio("Nadie lo vende por dinero.")}</div></div>`)}
+  ${usos.length ? `<p class="aviso2">Antes de venderlo: se usa en ${usos.map(([n, c]) => `<b>${c}</b> ${{ Trueques: c === 1 ? "trueque" : "trueques", Fabricación: c === 1 ? "receta" : "recetas", Misiones: c === 1 ? "misión" : "misiones", Refugio: c === 1 ? "mejora del refugio" : "mejoras del refugio" }[n]}`).join(", ")}.</p>` : ""}
+  ${ab.length ? ventana("Abre en", ab.map(([m, n]) => `<p class="lin"><span>${esc(nombreMapa(m))}</span>${n ? `<button class="btn" data-ver="llave" data-id="${o.id}" data-en="${m}">Ver ${n === 1 ? "la puerta" : n + " cerraduras"} en el mapa</button>` : "<span>Hace falta para entrar</span>"}</p>`).join("")) : ""}
+  <div id="ui-planos"></div>${loot.length ? ventana("Aparece suelto en", loot.map(([m, n]) => `<p class="lin"><span>${esc(nombreMapa(m))} <small class="tenue">${n} ${n === 1 ? "sitio" : "sitios"}</small></span><button class="btn" data-ver="obj" data-id="${o.id}" data-en="${m}">Ver en el mapa</button></p>`).join("") + '<p class="nota">Son sitios donde puede salir, no siempre está. En contenedores también puede aparecer.</p>') : ""}<div id="ui-planos2"></div>
+  ${qs.length || ql.length || qr.length ? ventana("Misiones", [[qs, "Lo piden"], [ql, "Hace falta como llave"], [qr, "Lo dan de premio"]].filter((x) => x[0].length).map(([l, n]) => `<h3>${n}</h3>` + l.map((q) => { const x = q.o.find((y) => y.i?.includes(i)); return `<p class="lin">${enlaceQ(q)}<span class="tenue">${l === qs && x ? `×${x.c || 1}${x.fir ? " encontrado en raid" : ""} · ` : ""}${esc(G.t[q.c].n)}</span></p>`; }).join("")).join("")) : ""}
+  ${hs.length ? ventana("Refugio", hs.map(([h, l, x]) => `<p class="lin"><a class="en" href="#/refugio">${esc(G.h[h].n)} ${l.l}</a><span class="tenue">×${num(x[1])}${x[2] ? " encontrado en raid" : ""}${nivelH(h) >= l.l ? " · hecho" : ""}</span></p>`).join("")) : ""}
+  ${bd.length ? ventana("Se consigue por trueque", bd.map(trueque).join("")) : ""}${bu.length ? ventana("Sirve para trueques", bu.map(trueque).join(""), bu.length) : ""}
+  ${fd.length ? ventana("Se fabrica", fd.map(receta).join("")) : ""}${fu.length ? ventana("Sirve para fabricar", fu.map(receta).join(""), fu.length) : ""}
+  ${o.dentro.length ? ventana("Contiene", celdas(o.dentro)) : ""}${o.p.mun?.length ? ventana("Munición que admite", municionDe(o.p.mun)) : ""}
+  ${o.p.pres?.length ? ventana("Montajes", celdas(o.p.pres.map((x) => [x]))) : ""}${js.length ? ventana("Lo llevan", js.map((b) => { const x = b.lo?.find((y) => y[0] === i); return `<p class="lin"><a class="en" href="#/jefe/${b.i}">${esc(b.n)}</a><span class="tenue">${x ? num(x[1], 1) + " %" : "equipado"}</span></p>`; }).join("")) : ""}
+  <div id="ui-compat"></div><div id="ui-fotosw"></div></div></div>`;
+};
+const flecha = '<span class="fl" aria-label="a cambio de">→</span>';
+const trueque = (b) => `<div class="cambio">${celdas(b.p)}${flecha}${celdas([b.o])}<p>${cara(b.c, b.n)}${b.q >= 0 ? `<span class="nota">Tras ${enlaceQ(G.q[b.q])}</span>` : ""}<span>Cuesta ${dinero(b.coste)}</span>${b.ben != null ? `<span>Al revender ${signo(b.ben, dinero)}</span>` : ""}</p></div>`;
+const receta = (b) => `<div class="cambio">${celdas(b.p, (x) => celda(x[0], x[1] > 1 ? x[1] : 0, x[2] ? "herr. " : ""))}${flecha}${celdas([b.o])}<p><a class="en" href="#/refugio">${esc(G.h[b.e].n)} ${b.n}</a><span>${tiempo(b.s)}</span>${b.q >= 0 ? `<span class="nota">Tras ${enlaceQ(G.q[b.q])}</span>` : ""}<span>Cuesta ${dinero(b.coste)}</span>${b.ben != null ? `<span>Al vender ${signo(b.ben, dinero)}</span>` : ""}</p></div>`;
+
+/* Histórico del Mercadillo */
+async function historico(o) {
+  let d; try { d = (await fetch(`${API}${RED[E.modo]}/prices/${o.id}`).then((r) => r.json())).data; } catch { return; }
+  const z = $("graf"); if (!z || !d?.length) return;
+  const dias = new Map(); // el histórico mezcla puntos diarios y por horas: se deja la media de cada día
+  for (const x of d) if (x.currency === "RUB" && x.price) { const k = Math.floor(x.timestamp / 864e5), y = dias.get(k) || dias.set(k, []).get(k); y.push(x.price); }
+  const medio = (l) => [...l].sort((a, b) => a - b)[l.length >> 1];
+  d = [...dias].sort((a, b) => a[0] - b[0]).map(([k, l]) => ({ timestamp: k * 864e5, price: medio(l) }));
+  // Alguna oferta absurda aplasta la gráfica: fuera lo que se dispara respecto a sus días vecinos.
+  d = d.filter((x, i) => { const m = medio(d.slice(Math.max(0, i - 7), i + 8).map((y) => y.price)); return x.price < m * 5; });
+  const pinta = (dias) => {
+    const desde = dias ? Date.now() - dias * 864e5 : 0; let l = d.filter((x) => x.timestamp >= desde); if (l.length < 3) { z.innerHTML = vacio("Aún no hay histórico suficiente para ese periodo."); return; }
+    const paso = Math.ceil(l.length / 260); if (paso > 1) l = l.filter((_, k) => k % paso === 0 || k === l.length - 1);
+    const W = 640, H = 170, ml = 58, mb = 22, max = Math.max(...l.map((x) => x.price)) * 1.06, min = Math.min(...l.map((x) => x.price)) * 0.94, t0 = l[0].timestamp, t1 = l.at(-1).timestamp;
+    const X = (t) => ml + ((t - t0) / (t1 - t0 || 1)) * (W - ml - 8), Y = (v) => 8 + (1 - (v - min) / (max - min || 1)) * (H - mb - 8), f = (t) => new Date(t).toLocaleDateString(E.idioma, dias && dias < 400 ? { day: "numeric", month: "short" } : { month: "short", year: "numeric" });
+    z.innerHTML = `<div class="pest">${[[30, "Mes"], [180, "6 meses"], [365, "Año"], [0, "Todo"]].map(([n, t]) => `<button data-dias="${n}" aria-pressed="${n === dias}">${t}</button>`).join("")}</div><div class="graf"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio medio en el Mercadillo, de ${f(t0)} a ${f(t1)}: de ${rublos(l[0].price)} a ${rublos(l.at(-1).price)}">${[0, 0.5, 1].map((k) => { const v = min + (max - min) * k; return `<line x1="${ml}" x2="${W - 8}" y1="${Y(v)}" y2="${Y(v)}" class="reja"/><text x="${ml - 7}" y="${Y(v) + 4}" text-anchor="end">${rublos(v)}</text>`; }).join("")}<text x="${ml}" y="${H - 4}">${f(t0)}</text><text x="${W - 8}" y="${H - 4}" text-anchor="end">${f(t1)}</text><path d="M${l.map((x) => X(x.timestamp).toFixed(1) + " " + Y(x.price).toFixed(1)).join("L")}" class="linea"/><g class="cur" hidden><line y1="8" y2="${H - mb}" class="reja"/><circle r="4"/></g></svg><output hidden></output></div>`;
+    const s = z.querySelector("svg"), g = s.querySelector(".cur"), out = z.querySelector("output");
+    s.onpointermove = (e) => { const r = s.getBoundingClientRect(), t = t0 + (((e.clientX - r.left) / r.width) * W - ml) / (W - ml - 8) * (t1 - t0); const p = l.reduce((a, b) => (Math.abs(b.timestamp - t) < Math.abs(a.timestamp - t) ? b : a)); g.removeAttribute("hidden"); g.querySelector("line").setAttribute("x1", X(p.timestamp)); g.querySelector("line").setAttribute("x2", X(p.timestamp)); g.querySelector("circle").setAttribute("cx", X(p.timestamp)); g.querySelector("circle").setAttribute("cy", Y(p.price)); out.hidden = false; out.innerHTML = `${new Date(p.timestamp).toLocaleDateString(E.idioma, { day: "numeric", month: "short", year: "numeric" })} <b>${dinero(p.price)}</b>`; out.style.left = Math.min(74, Math.max(10, (X(p.timestamp) / W) * 100)) + "%"; };
+    s.onpointerleave = () => { g.setAttribute("hidden", ""); out.hidden = true; };
+    z.querySelector(".pest").onclick = (e) => { const b = e.target.closest("[data-dias]"); if (b) pinta(+b.dataset.dias); };
+  };
+  pinta(180);
+}
+
+/* Munición. Probabilidad de atravesar al primer tiro una placa nueva, con la fórmula que ha sacado la comunidad. */
+function atraviesa(pen, clase) { const a = clase * 10 * 1.006; if (pen < a - 15) return 0; if (pen < a) return (0.4 * (pen - a + 15) ** 2) / 100; return Math.min(1, (100 + pen / (0.9 * a - pen)) / 100); }
+const colsMun = [{ k: "n", n: "Cartucho", v: (o) => o.n, h: (o) => objeto1(o.i, esc(o.p.cal)) }, { k: "dan", n: "Daño", num: 1, v: (o) => o.p.dan * (o.p.per || 1), h: (o) => (o.p.per ? `${o.p.per}×${o.p.dan}` : o.p.dan) }, { k: "pen", n: "Penetración", num: 1, v: (o) => o.p.penp, h: (o) => `<b>${o.p.penp}</b>` },
+  ...[1, 2, 3, 4, 5, 6].map((c) => ({ k: "c" + c, n: "C" + c, num: 1, v: (o) => atraviesa(o.p.penp, c), h: (o) => { const p = atraviesa(o.p.penp, c); return `<span class="clase" style="--p:${Math.round(p * 100)}%">${Math.round(p * 100)}</span>`; } })),
+  c1("dbl", "Al blindaje", (o) => o.p.dbl, "", 0, 1), c1("frag", "Fragm.", (o) => (o.p.frag ?? 0) * 100, " %", 0, 1), c1("vel", "Velocidad", (o) => o.p.vel, " m/s", 0, 1), c1("rem", "Retroceso", (o) => (o.p.rem ?? 0) * 100, " %", 0, 1),
+  { k: "pv", n: "Comprar", num: 1, v: (o) => compra(o.i)?.v ?? null, h: (o) => { const c = compra(o.i); return c ? `${dinero(c.v)}<small>${esc(c.q)}</small>` : '<span class="tenue">solo en raid</span>'; } }];
+const balas = () => G.o.filter((o) => o.p.t === "Ammo" && o.p.dan && !/^(40|72|26x75|20x1)/.test(o.p.cal));
+const municionDe = (l) => tabla("mun", colsMun, l.map((i) => G.o[i]).filter((o) => o.p.dan), ["pen", 1]);
+P.municion = (cal) => {
+  if (cal) V.cal = decodeURIComponent(cal);
+  const cs = [...new Set(balas().map((o) => o.p.cal))].sort((a, b) => a.localeCompare(b, E.idioma, { numeric: true }));
+  return { h: `<div class="cab"><h1>Munición</h1></div>${filtros(fSel("cal", "Calibre", [["", "Todos"], ...cs.map((c) => [c, c])]), fTxt("mq", "Buscar cartucho"), fChk("mcom", "Solo la que se puede comprar"))}`, lista: () => {
+    const ok = buscaTxt("mq"), todo = balas(), l = todo.filter((o) => (!V.cal || o.p.cal === V.cal) && ok(o.bus) && (!V.mcom || compra(o.i))), si = new Set(l);
+    const W = 760, H = 330, X = (d) => 44 + (Math.min(d, 260) / 260) * (W - 60), Y = (p) => H - 34 - (Math.min(p, 80) / 80) * (H - 50);
+    const nombra = l.length <= 14;
+    return `<div class="graf mun"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daño y penetración de cada cartucho; la tabla de debajo tiene los mismos datos">${[1, 2, 3, 4, 5, 6].map((c) => `<line x1="44" x2="${W - 16}" y1="${Y(c * 10)}" y2="${Y(c * 10)}" class="reja"/><text x="50" y="${Y(c * 10) - 4}" >clase ${c}</text>`).join("")}${[0, 20, 40, 60, 80].map((p) => `<text x="36" y="${Y(p) + 4}" text-anchor="end">${p}</text>`).join("")}${[50, 100, 150, 200, 250].map((d) => `<text x="${X(d)}" y="${H - 16}" text-anchor="middle">${d === 250 ? "250+" : d}</text>`).join("")}<text x="${W / 2}" y="${H - 2}" text-anchor="middle">Daño</text><text x="50" y="${Y(80) + 4}">Penetración</text>
+      ${[...todo.filter((o) => !si.has(o)), ...l].map((o) => { const d = o.p.dan * (o.p.per || 1); return `<a href="${enlaceO(o)}" class="${si.has(o) ? "" : "fondo"}" data-pun="${esc(o.c)} · ${esc(o.p.cal)} · daño ${o.p.per ? o.p.per + "×" : ""}${o.p.dan}, penetración ${o.p.penp}"><circle cx="${X(d)}" cy="${Y(o.p.penp)}" r="11" class="toca"/><circle cx="${X(d)}" cy="${Y(o.p.penp)}" r="4.5"/>${nombra && si.has(o) ? `<text x="${X(d) + 8}" y="${Y(o.p.penp) + 4}">${esc(o.c)}</text>` : ""}</a>`; }).join("")}</svg><output hidden></output></div>
+      <p class="nota">C1 a C6: probabilidad aproximada (%) de atravesar al primer tiro una placa nueva de esa clase. Es un cálculo de la comunidad, no un dato oficial.</p>${tabla("munp", colsMun, l, ["pen", 1])}`;
+  } };
+};
+
+/* Llaves */
+P.llaves = () => ({ h: `<div class="cab"><h1>Llaves</h1></div>${filtros(fTxt("lq", "Buscar llave"), fSel("lm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("lmis", "Solo las que piden misiones"))}`, lista: () => {
+  const c = catS("keys"), ok = buscaTxt("lq"), por = new Map(); for (const q of G.q) for (const x of q.o) for (const g of x.k || []) for (const k of g) por.set(k, (por.get(k) || new Set()).add(q));
+  const l = G.o.filter((o) => o.cats.includes(c.i) && ok(o.bus) && (!V.lm || G.donde.abre[o.i]?.[V.lm] !== undefined) && (!V.lmis || por.has(o.i)));
+  return `<p class="cuenta">${l.length} llaves</p>` + tabla("ll", [{ k: "n", n: "Llave", v: (o) => o.n, h: (o) => objeto1(o.i, esc(o.c)) }, { k: "m", n: "Mapa", v: (o) => Object.keys(G.donde.abre[o.i] || {})[0] ?? null, h: (o) => Object.keys(G.donde.abre[o.i] || {}).map((m) => `<button class="en" data-ver="llave" data-id="${o.id}" data-en="${m}">${esc(nombreMapa(m))}</button>`).join(", ") }, c1("usos", "Usos", (o) => o.p.usos), { k: "q", n: "Misiones", num: 1, op: 1, v: (o) => por.get(o.i)?.size ?? null, h: (o) => por.get(o.i)?.size ?? "" }, ...colPrecio], l, ["flea", 1]);
+} });
+
+/* Qué lootear: valor por casilla */
+P.valor = () => ({ h: `<div class="cab"><h1>Qué lootear</h1></div><p class="intro">Lo que más vale por casilla de mochila, con el mejor precio entre Mercadillo y comerciantes.</p>${filtros(fTxt("vq", "Buscar"), fSel("vc", "Tipo", CATS.slice(0, 9).map(([a, b]) => [a, b])), fChk("vnec", "Quitar lo que necesito guardar"))}`, lista: () => {
+  const ok = buscaTxt("vq"), c = catS(V.vc || ""), nec = V.vnec ? new Set(necesidades().map((n) => n.i)) : null;
+  const l = G.o.filter((o) => !o.preset && o.p.t !== "Weapon" && o.i !== G.rub && !/^(money)$/.test(G.cats[o.cats.at(-1)]?.s) && (!c || o.cats.includes(c.i)) && ok(o.bus) && !nec?.has(o.i)).map((o) => [o.i, vale(o.i) / casillas(o)]).filter((x) => x[1] > 5000).sort((a, b) => b[1] - a[1]);
+  return [["Cógelo siempre", 150000, Infinity], ["Muy bueno", 70000, 150000], ["Bueno", 35000, 70000], ["Si te cabe", 20000, 35000], ["Relleno", 10000, 20000]].map(([n, a, b]) => { const x = l.filter((y) => y[1] >= a && y[1] < b); return x.length ? ventana(n, celdas(x.slice(0, 90), (y) => celda(y[0], 0, rublos(y[1]))) + (x.length > 90 ? `<p class="nota">Y ${x.length - 90} más de este nivel.</p>` : ""), b === Infinity ? `más de ${rublos(a)} por casilla` : `${rublos(a)} a ${rublos(b)}`) : ""; }).join("") || vacio("Nada con esos filtros.");
+} });
+
+/* ── Misiones ── */
+const disponible = (q) => { const p = perfil(); return !hecha(q) && p.nivel >= (q.l || 0) && (!q.fc || !p.fac || q.fc === p.fac) && (q.pre || []).every(([i, s]) => /active/.test(s) || hecha(G.q[i])) && (q.rc || []).every(([t, tipo, v]) => tipo !== "level" || nivelT(t) >= v); };
+const sirve = (q) => !q.fc || !perfil().fac || q.fc === perfil().fac;
+const caja = (q) => `<button class="tic" data-hecha="${q.id}" aria-pressed="${hecha(q)}" aria-label="Marcar ${esc(q.n)} como hecha"></button>`;
+const estrellaQ = (q) => { const s = siguiendo().has(q.id); return `<button class="sigue" data-sigueg="${q.id}" aria-pressed="${s}" aria-label="Seguir ${esc(q.n)} en el mapa">${ico(s ? "estrella" : "estrella0")}</button>`; };
+const barra = (n, a, b) => `<div class="bar"><span>${n}</span><b>${num(a)} de ${num(b)}</b><i style="--p:${b ? (a / b) * 100 : 0}%"></i></div>`;
+P.misiones = () => {
+  const l = G.q.filter(sirve), k = l.filter((q) => q.kp), f = l.filter((q) => q.lk), h = (x) => x.filter(hecha).length;
+  return { h: `<div class="cab"><h1>Misiones</h1><a class="btn" href="#/perfil">Nivel ${perfil().nivel}</a></div><div class="bars">${barra("Todas", h(l), l.length)}${barra("Kappa", h(k), k.length)}${f.length ? barra("Farero", h(f), f.length) : ""}</div>
+    ${fBot("qe", [["", "Todas"], ["disp", "Disponibles"], ["sigo", "En curso"], ["no", "Sin hacer"], ["si", "Hechas"]])}
+    ${filtros(fTxt("qq", "Buscar misión u objetivo"), fSel("qt", "Comerciante", [["", "Todos"], ...G.t.map((t, i) => [i, t.n]).filter(([i]) => G.q.some((q) => q.c === i))]), fSel("qm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("qk", "Solo Kappa"))}`, lista: () => {
+    const ok = buscaTxt("qq"), s = siguiendo();
+    const l2 = l.filter((q) => (!V.qe || { disp: disponible(q), sigo: s.has(q.id), no: !hecha(q), si: hecha(q) }[V.qe]) && (!V.qt || q.c === +V.qt) && (!V.qm || q.m === V.qm || q.o.some((o) => o.m?.includes(V.qm))) && (!V.qk || q.kp) && ok(plano(q.n + " " + q.en + " " + q.o.map((o) => o.d).join(" "))));
+    return `<p class="cuenta">${l2.length} misiones${V.qe === "disp" ? ` que puedes hacer con nivel ${perfil().nivel}. Marca las hechas y saldrán las siguientes.` : ""}</p>` + tabla("mis", [
+      { k: "n", n: "Misión", v: (q) => q.n, h: (q) => `<div class="qn">${caja(q)}${estrellaQ(q)}<a class="obj1" href="#/mision/${q.s}">${q.img ? `<img class="mini2" src="${IMG}${q.id}.webp" alt="" loading="lazy" ${SINFOTO}>` : ""}<span><b>${esc(q.n)}</b>${q.en !== q.n ? `<small>${esc(q.en)}</small>` : ""}</span></a></div>` },
+      { k: "c", n: "Comerciante", v: (q) => q.c, h: (q) => cara(q.c) }, { k: "l", n: "Nivel", num: 1, v: (q) => q.l || 0, h: (q) => q.l || 1 },
+      { k: "m", n: "Mapas", op: 1, v: (q) => mapasQ(q)[0] ?? null, h: (q) => mapasQ(q).map((m) => esc(nombreMapa(m))).join(", ") }, { k: "x", n: "Experiencia", num: 1, op: 1, v: (q) => q.x || 0, h: (q) => num(q.x || 0) },
+      { k: "kp", n: "Kappa", op: 1, v: (q) => q.kp || 0, h: (q) => (q.kp ? "Sí" : "") }], l2, ["l", 0]);
+  } };
+};
+const mapasQ = (q) => { const m = [...new Set(q.o.flatMap((o) => o.m || []))]; return m.length > 6 ? [] : m.length ? m : q.m ? [q.m] : []; };
+const premios = (r) => { const x = [r.rep && r.rep.map(([t, v]) => `<p class="lin">${cara(t)}<b>${signo(v, (y) => num(y, 2))}</b></p>`).join(""), r.o && celdas(r.o), r.com && r.com.map((t) => `<p class="lin"><span>Desbloquea a</span>${cara(t)}</p>`).join(""), r.ofe && `<h3>Desbloquea a la venta</h3>${celdas(r.ofe, (y) => celda(y[2], 0, `${esc(G.t[y[0]].n.slice(0, 7))} ${y[1]}`))}`, r.fab && `<h3>Desbloquea en el refugio</h3>${celdas(r.fab, (y) => celda(y[2]))}`, r.hab && r.hab.map(([n, l]) => `<p class="lin"><span>${esc(n)}</span><b>+${l}</b></p>`).join(""), r.per && `<p class="lin"><span>Personalización</span><span>${r.per.map(esc).join(", ")}</span></p>`].filter(Boolean); return x.join(""); };
+P.mision = (s) => {
+  const q = G.q.find((x) => x.s === s || x.id === s); if (!q) return `<div class="cab"><h1>Esa misión no está en ${MODOS[E.modo]}</h1></div>` + vacio('Prueba con otro modo de juego o <a class="en" href="#/misiones">mira la lista</a>.');
+  document.title = q.n + " · RAIDMAP";
+  const sig = G.sigue[q.i], faltan = previas(q).filter((x) => !hecha(x)), dis = disponible(q);
+  despues = () => { planosQ(q); if (q.w) guiaWiki(q.w); };
+  return `<div class="ficha mision"><div class="izq"><section class="vent"><h2>${esc(q.n)}</h2>${q.img ? `<img class="ancha" src="${IMG}${q.id}.webp" alt="" ${SINFOTO}>` : ""}<div class="dentro">${q.en !== q.n ? `<p class="tenue">${esc(q.en)}</p>` : ""}<div class="qn">${caja(q)}<span>${hecha(q) ? "Hecha" : dis ? "Puedes hacerla ya" : "Aún no disponible"}</span>${estrellaQ(q)}</div>
+    ${datos([["Comerciante", cara(q.c)], ["Nivel mínimo", q.l || 1], q.rc && ["Lealtad", q.rc.map(([t, tipo, v, c]) => `${esc(G.t[t].n)}: ${tipo === "level" ? "nivel" : "reputación"} ${c === "<" || c === "<=" ? "menor de" : ""} ${num(v, 2)}`).join("<br>")], ["Experiencia", num(q.x || 0)], q.fc && ["Solo", q.fc], ["Kappa", q.kp ? "La pide" : "No hace falta"], q.lk && ["Farero", "La pide"], q.esp && ["Espera", tiempo(q.esp)], q.rst && ["Si falla", "Se puede repetir"]])}
+    ${mapasQ(q).filter((m) => q.o.some((o) => o.pos && o.m?.includes(m))).map((m) => `<button class="btn ancho" data-ver="q" data-id="${q.id}" data-en="${m}">Ver en ${esc(nombreMapa(m))}</button>`).join("")}</div></section></div>
+  <div class="dcha">${ventana("Objetivos", `<ol class="obj">${q.o.map((o) => `<li>${esc(o.d)}${o.c ? ` <b>×${num(o.c)}</b>` : ""}${o.fir ? ' <span class="marca">encontrado en raid</span>' : ""}${o.op ? ' <span class="tenue">(opcional)</span>' : ""}${o.qi ? `<p class="lin"><span><img class="mini" src="${IMG}${o.qi[1]}" alt="" ${SINFOTO}> ${esc(o.qi[0])}</span></p>` : ""}${o.i?.length ? celdas(o.i.slice(0, 16).map((i) => [i, o.i.length === 1 ? o.c : 0])) + (o.i.length > 1 ? `<p class="nota">Vale cualquiera${o.i.length > 16 ? ` de los ${o.ni || o.i.length}` : ""}.</p>` : "") : ""}${o.ma >= 0 ? celdas([[o.ma]]) : ""}${o.k ? `<p class="nota">Llave: ${o.k.map((g) => g.map((k) => `<a class="en" href="${enlaceO(G.o[k])}">${esc(G.o[k].n)}</a>`).join(" o ")).join("; ")}</p>` : ""}${o.ar ? `<details class="pl"><summary>Armas que valen<small>${o.ar.length}</small></summary>${celdas(o.ar.map((x) => [x]))}</details>` : ""}</li>`).join("")}</ol>${q.fallo ? `<h3>Se falla si</h3>${q.fallo.map((f) => `<p>${esc(f)}</p>`).join("")}` : ""}`)}<div id="ui-planos"></div>
+  ${ventana("Premio", premios(q.fin) || vacio("Solo experiencia."))}${Object.keys(q.ini).length ? ventana("Al aceptarla te dan", premios(q.ini)) : ""}
+  <section class="vent" id="ui-guiaw" hidden></section>
+  ${q.pre || sig.length ? ventana("Cadena", `${q.pre ? `<h3>Antes hay que</h3>${q.pre.map(([i, s]) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">${/failed/.test(s) && !/complete/.test(s) ? "fallarla" : /active/.test(s) ? "tenerla aceptada" : "completarla"} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}${faltan.length > 1 ? `<p class="nota">En total te quedan ${faltan.length} misiones por delante.</p>` : ""}` : ""}${sig.length ? `<h3>Abre el paso a</h3>${sig.map((i) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">nivel ${G.q[i].l || 1} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}` : ""}`) : ""}</div></div>`;
+};
+/** Todas las misiones que hay que completar antes de una. */
+function previas(q, vistas = new Set()) { for (const [i, s] of q.pre || []) if (/complete/.test(s) && !vistas.has(G.q[i])) { vistas.add(G.q[i]); previas(G.q[i], vistas); } return [...vistas]; }
+function marcaHecha(id) {
+  const p = perfil(), q = G.q.find((x) => x.id === id), l = new Set(p.hechas);
+  if (l.has(id)) { l.delete(id); } else { const a = previas(q).filter((x) => !l.has(x.id)); l.add(id); a.forEach((x) => l.add(x.id)); if (a.length) avisa(`También he marcado ${a.length === 1 ? "la misión anterior" : `las ${a.length} misiones anteriores`}: hay que hacerlas para llegar a esta.`); const s = siguiendo(); [id, ...a.map((x) => x.id)].forEach((x) => s.delete(x)); E.sigo[E.modo] = [...s]; }
+  p.hechas = [...l]; G.hechas = l; guarda();
+}
+
+/* ── Lo que necesito ── */
+function necesidades() {
+  const m = new Map(), pon = (i, n, de, fir) => { const x = m.get(i + (fir ? "f" : "")) || { i, fir, n: 0, de: [] }; x.n += n; x.de.push(de); m.set(i + (fir ? "f" : ""), x); };
+  for (const q of G.q) if (!hecha(q) && sirve(q) && (!V.nk || q.kp) && (!V.nd || disponible(q) || siguiendo().has(q.id))) for (const o of q.o) if (/giveItem|plantItem|mark/.test(o.t) && !o.op) { const i = o.i?.length === 1 ? o.i[0] : o.ma; if (i >= 0 && i !== G.rub && i != null) pon(i, o.c || 1, enlaceQ(q), o.fir); }
+  if (!V.nq) G.h.forEach((h, hi) => h.l.forEach((l) => { if (l.l > nivelH(hi) && (!V.nd || l.l === nivelH(hi) + 1)) for (const [i, n, fir] of l.o || []) if (i !== G.rub) pon(i, n, `<a class="en" href="#/refugio">${esc(h.n)} ${l.l}</a>`, fir); }));
+  return [...m.values()];
+}
+P.pendientes = () => ({ h: `<div class="cab"><h1>Lo que necesito</h1></div><p class="intro">Objetos que piden tus misiones sin hacer y las mejoras del refugio que te faltan. Apunta lo que ya tienes guardado.</p>${filtros(fTxt("nn", "Buscar objeto"), fChk("nd", "Solo lo que puedo hacer ahora"), fChk("nk", "Solo Kappa"), fChk("nq", "Sin refugio"), fChk("nf", "Solo encontrado en raid"))}`, lista: () => {
+  const ok = buscaTxt("nn"), t = perfil().tengo, k = (x) => G.o[x.i].id + (x.fir ? "f" : ""), l = necesidades().filter((x) => ok(G.o[x.i].bus) && (!V.nf || x.fir)), f = (x) => Math.max(0, x.n - (t[k(x)] || 0));
+  const total = l.reduce((s, x) => s + (x.fir ? 0 : (compra(x.i)?.v || 0) * f(x)), 0);
+  return `<p class="cuenta">${l.filter((x) => !f(x)).length} de ${l.length} completos · comprar lo que se puede comprar: ${dinero(total)}</p>` + tabla("nec", [{ k: "n", n: "Objeto", v: (x) => G.o[x.i].n, h: (x) => objeto1(x.i, x.fir ? '<span class="marca">encontrado en raid</span>' : "") }, { k: "t", n: "Tengo", num: 1, v: (x) => (t[k(x)] || 0) / x.n, h: (x) => `<span class="cuantos"><button data-tengo="${k(x)}" data-mas1="-1" aria-label="Quitar uno">–</button><b>${t[k(x)] || 0}/${num(x.n)}</b><button data-tengo="${k(x)}" data-mas1="1" aria-label="Sumar uno">+</button></span>` }, { k: "f", n: "Faltan", num: 1, v: f, h: (x) => f(x) || '<span class="bien">✓</span>' }, { k: "p", n: "Comprar", num: 1, op: 1, v: (x) => (x.fir ? null : (compra(x.i)?.v ?? null)), h: (x) => (x.fir ? "" : dinero(compra(x.i)?.v)) }, { k: "d", n: "Para", op: 1, h: (x) => x.de.slice(0, 5).join(", ") + (x.de.length > 5 ? ` y ${x.de.length - 5} más` : "") }], l, ["f", 1], "Nada pendiente con esos filtros.");
+} });
+
+/* ── Refugio ── */
+P.refugio = () => {
+  const listos = (h, hi) => { const n = nivelH(hi), l = h.l.find((x) => x.l === n + 1); return l && (l.h || []).every(([a, b]) => nivelH(a) >= b) && (l.c || []).every(([t, v, tipo]) => tipo !== "level" || nivelT(t) >= v); };
+  const tot = G.h.reduce((s, h) => s + h.l.length, 0), hay = G.h.reduce((s, h, i) => s + nivelH(i), 0);
+  return `<div class="cab"><h1>Refugio</h1><button class="btn" data-refu="0">Poner a cero</button></div><p class="intro">Marca el nivel que tienes en cada módulo. Se usa en Lo que necesito, Fabricación y la comisión del Mercadillo.</p><div class="bars">${barra("Construido", hay, tot)}</div>
+  <div class="modulos">${G.h.map((h, i) => { const n = nivelH(i), sig = h.l.find((x) => x.l === n + 1), rec = G.f.filter((f) => f.e === i).length; return `<section class="vent"><h2><img src="${h.img}" alt="" ${SINFOTO}>${esc(h.n)}<small>${rec ? `<a class="en" href="#/fabricacion" data-pone="fe" data-v="${i}">${rec} recetas</a>` : ""}</small></h2><div class="dentro"><div class="seg niveles" role="group" aria-label="Nivel de ${esc(h.n)}">${[0, ...h.l.map((l) => l.l)].map((l) => `<button data-hn="${h.s}" data-v="${l}" aria-pressed="${n === l}">${l}</button>`).join("")}</div>
+    ${sig ? `<p class="tenue">Para el nivel ${sig.l}${listos(h, i) ? '<b class="bien"> · solo te faltan los objetos</b>' : ""}</p>${celdas(sig.o)}${reqH(sig)}` : `<p class="bien">Al máximo.</p>`}
+    <details class="pl"><summary>Todos los niveles</summary>${h.l.map((l) => `<h3>Nivel ${l.l}</h3>${l.b ? `<p>${l.b.map((b) => esc(b[0]) + (b[1] ? ` ${bono(b)}` : "")).join("<br>")}</p>` : ""}${celdas(l.o)}${reqH(l)}`).join("")}</details></div></section>`; }).join("")}</div>`;
+};
+const bono = ([, v, t]) => (t === "StashSize" ? num(v) + " casillas" : /Slots/.test(t) ? "+" + v : /Regeneration|Reserve/.test(t) ? "+" + num(v, 2) : signo(Math.abs(v) < 1 ? v * 100 : v, (x) => num(x, 1) + " %"));
+const reqH = (l) => { const x = [...(l.h || []).map(([h, n]) => `<span class="${nivelH(h) >= n ? "bien" : ""}">${esc(G.h[h].n)} ${n}</span>`), ...(l.c || []).map(([t, v]) => `<span class="${nivelT(t) >= v ? "bien" : ""}">${esc(G.t[t].n)} ${num(v, 2)}</span>`), ...(l.sk || []).map(([s, n]) => `<span>${esc(s)} ${n}</span>`), l.t && `<span>${tiempo(l.t)} de obra</span>`, l.o?.length && `<span>${dinero(coste(l.o))}</span>`].filter(Boolean); return x.length ? `<p class="reqs">${x.join("")}</p>` : ""; };
+
+/* ── Mi PMC ── */
+P.perfil = () => {
+  const p = perfil(); return `<div class="cab"><h1>Mi PMC</h1></div><p class="intro">Se guarda en este navegador, por separado en ${Object.values(MODOS).join(", ")}. Ahora: <b>${MODOS[E.modo]}</b>.</p>
+  ${ventana("Personaje", `<div class="filtros"><label class="fsel"><span>Nivel</span><input class="campo" type="number" min="1" max="79" value="${p.nivel}" data-pf="nivel"></label><label class="fsel"><span>Facción</span><select data-pf="fac">${["", "USEC", "BEAR"].map((f) => `<option ${p.fac === f ? "selected" : ""} value="${f}">${f || "Sin elegir"}</option>`).join("")}</select></label></div>`)}
+  ${ventana("Lealtad de los comerciantes", `<div class="leal">${G.t.map((t, i) => (t.l.length > 1 && t.s !== "fence" ? `<div class="lin">${cara(i)}<div class="seg niveles">${t.l.map((l) => `<button data-lt="${t.s}" data-v="${l[0]}" aria-pressed="${nivelT(i) === l[0]}">${l[0]}</button>`).join("")}</div></div>` : "")).join("")}</div>`)}
+  ${ventana("Copia de seguridad", `<p>Descarga tu progreso para pasarlo a otro ordenador o al móvil.</p><div class="chips"><button class="btn" data-copia="baja">Descargar progreso</button><button class="btn" data-copia="sube">Cargar un archivo</button></div>`)}`;
+};
+function copia(que) {
+  if (que === "baja") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ raidmap: 1, perfil: E.perfil, sigo: E.sigo })], { type: "application/json" })); a.download = "raidmap-progreso.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); return; }
+  const f = Object.assign(document.createElement("input"), { type: "file", accept: ".json" });
+  f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (d.raidmap !== 1 || typeof d.perfil !== "object" || !d.perfil) throw 0; E.perfil = Object.fromEntries(Object.keys(MODOS).filter((m) => d.perfil[m]).map((m) => [m, sanea(d.perfil[m])])); E.sigo = Object.fromEntries(Object.keys(MODOS).filter((m) => Array.isArray(d.sigo?.[m])).map((m) => [m, d.sigo[m].map(String)])); G.hechas = new Set(perfil().hechas); guarda(); pintaGuia(); avisa("Progreso cargado."); } catch { avisa("Ese archivo no es una copia de RAIDMAP."); } };
+  f.click();
+}
+const sanea = (p) => { const nums = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, +v || 0])), l = (x) => (Array.isArray(x) ? x.map(String) : []); return { nivel: Math.min(79, Math.max(1, +p.nivel || 1)), fac: ["USEC", "BEAR"].includes(p.fac) ? p.fac : "", lt: nums(p.lt), h: nums(p.h), hechas: l(p.hechas), tengo: nums(p.tengo), logros: l(p.logros) }; };
+
+/* ── Comercio ── */
+P.comerciantes = () => { despues = () => relojes().then(late); return `<div class="cab"><h1>Comerciantes</h1></div><div class="caras">${G.t.map((t, i) => `<a class="carta" href="#/comerciante/${t.s}"><img src="${t.img}" alt="" loading="lazy" ${SINFOTO}><strong>${esc(t.n)}</strong><span>${G.q.filter((q) => q.c === i).length || "Sin"} misiones · ${G.b.filter((b) => b.c === i).length || "sin"} trueques</span>${t.r > Date.now() - 864e5 ? `<span>Repone en <b data-rep="${i}"></b></span>` : ""}</a>`).join("")}</div>`; };
+P.comerciante = (s) => {
+  const i = G.t.findIndex((t) => t.s === s), t = G.t[i]; if (!t) return vacio("No existe ese comerciante."); document.title = t.n + " · RAIDMAP"; V.ct ??= "venta";
+  despues = () => relojes().then(late);
+  return { h: `<div class="cab comer"><img src="${t.img}" alt="" ${SINFOTO}><div><h1>${esc(t.n)}</h1><p class="tenue">${esc(t.d)}</p>${t.r > Date.now() - 864e5 ? `<p>Repone en <b data-rep="${i}"></b></p>` : ""}</div></div>
+    ${t.l.length > 1 ? `<div class="tabla"><table><thead><tr><th>Lealtad</th><th class="num">Tu nivel</th><th class="num">Reputación</th>${t.l.some((l) => l[3]) ? '<th class="num">Gastado</th>' : ""}<th class="num op">Seguro</th></tr></thead><tbody>${t.l.map((l) => `<tr><td>${l[0]}${nivelT(i) === l[0] && t.s !== "fence" ? ' <span class="marca">el tuyo</span>' : ""}</td><td class="num">${l[1] || "–"}</td><td class="num">${num(l[2], 2)}</td>${t.l.some((x) => x[3]) ? `<td class="num">${l[3] ? num(l[3]) + ({ USD: " $", EUR: " €", RUB: " ₽" }[t.m] || " " + t.m) : "–"}</td>` : ""}<td class="num op">${l[5] ? pct(l[5]) : "–"}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${fBot("ct", [["venta", "Vende"], ["trueque", "Trueques"], ["mision", "Misiones"]])}${filtros(fTxt("cq", "Buscar"), fSel("cl", "Lealtad", [["", "Todas"], ...t.l.map((l) => [l[0], "Hasta " + l[0]])]))}`, lista: () => {
+    const ok = buscaTxt("cq"), n = +V.cl || 9;
+    if (V.ct === "mision") return tabla("cmis", [{ k: "n", n: "Misión", v: (q) => q.n, h: (q) => `<div class="qn">${caja(q)}<a href="#/mision/${q.s}"><b>${esc(q.n)}</b></a></div>` }, { k: "l", n: "Nivel", num: 1, v: (q) => q.l || 1, h: (q) => q.l || 1 }, { k: "m", n: "Mapas", v: (q) => mapasQ(q)[0] ?? null, h: (q) => mapasQ(q).map((m) => esc(nombreMapa(m))).join(", ") }], G.q.filter((q) => q.c === i && ok(plano(q.n + " " + q.en))), ["l", 0], "No da misiones en este modo.");
+    if (V.ct === "trueque") return cambio(G.b.filter((b) => b.c === i && b.n <= n && ok(G.o[b.o[0]].bus))).map(trueque).join("") || vacio("No tiene trueques con esos filtros.");
+    const l = G.o.flatMap((o) => (G.pr[o.i]?.[4] || []).filter((c) => c[0] === i && c[3] <= n && ok(o.bus)).map((c) => ({ o, c })));
+    return tabla("cv", [{ k: "n", n: "Objeto", v: (x) => x.o.n, h: (x) => objeto1(x.o.i, x.c[4] >= 0 ? "Tras " + esc(G.q[x.c[4]].n) : esc(x.o.c)) }, { k: "l", n: "Lealtad", num: 1, v: (x) => x.c[3], h: (x) => x.c[3] }, { k: "p", n: "Precio", num: 1, v: (x) => x.c[6], h: (x) => (x.c[2] === "RUB" ? dinero(x.c[1]) : num(x.c[1]) + ({ USD: " $", EUR: " €" }[x.c[2]] || " " + x.c[2])) }, { k: "f", n: "Mercadillo", num: 1, op: 1, v: (x) => flea(x.o.i) || null, h: (x) => (flea(x.o.i) ? dinero(flea(x.o.i)) : "") }, { k: "lim", n: "Límite", num: 1, op: 1, v: (x) => x.c[5] || null, h: (x) => x.c[5] || "" }], l, ["l", 0], "No vende nada por dinero con esos filtros.");
+  } };
+};
+const puedoB = (b) => nivelT(b.c) >= (b.n || 1) && !(b.q >= 0 && !hecha(G.q[b.q])), puedoF = (b) => nivelH(b.e) >= (b.n || 1) && !(b.q >= 0 && !hecha(G.q[b.q]));
+P.trueques = () => ({ h: `<div class="cab"><h1>Trueques</h1></div>${filtros(fTxt("bq", "Buscar lo que das o recibes"), fSel("bc", "Comerciante", [["", "Todos"], ...G.t.map((t, i) => [i, t.n]).filter(([i]) => G.b.some((b) => b.c === i))]), fChk("bp", "Solo los que puedo hacer"), fChk("bb", "Solo con beneficio"))}`, lista: () => {
+  const ok = buscaTxt("bq"), l = cambio(G.b.filter((b) => (!V.bc || b.c === +V.bc) && (!V.bp || puedoB(b)) && (ok(G.o[b.o[0]].bus) || b.p.some((x) => ok(G.o[x[0]].bus))))).filter((b) => !V.bb || b.ben > 0);
+  return `<p class="cuenta">${num(l.length)} trueques</p>` + tabla("tru", [{ k: "o", n: "Recibes", v: (b) => G.o[b.o[0]].n, h: (b) => objeto1(b.o[0], b.o[1] > 1 ? "×" + num(b.o[1]) : "") }, { k: "p", n: "Das", h: (b) => celdas(b.p) }, { k: "c", n: "Con", v: (b) => b.c * 10 + b.n, h: (b) => cara(b.c, b.n) }, { k: "co", n: "Cuesta", num: 1, v: (b) => b.coste, h: (b) => dinero(b.coste) }, { k: "co2", n: "Comprado hecho", num: 1, op: 1, v: (b) => compra(b.o[0])?.v ?? null, h: (b) => { const c = compra(b.o[0]); return c ? dinero(c.v * b.o[1]) : '<span class="tenue">solo así</span>'; } }, { k: "b", n: "Al revender", num: 1, v: (b) => b.ben, h: (b) => (b.ben == null ? "" : signo(b.ben, dinero)) }], l, ["b", 1]);
+} });
+P.fabricacion = () => ({ h: `<div class="cab"><h1>Fabricación</h1></div>${filtros(fTxt("fq", "Buscar producto o ingrediente"), fSel("fe", "Módulo", [["", "Todos"], ...G.h.map((h, i) => [i, h.n]).filter(([i]) => G.f.some((f) => f.e === i))]), fChk("fp", "Solo lo que puedo fabricar"))}`, lista: () => {
+  const ok = buscaTxt("fq"), l = cambio(G.f.filter((b) => (V.fe === "" || V.fe == null || b.e === +V.fe) && (!V.fp || puedoF(b)) && (ok(G.o[b.o[0]].bus) || (b.p || []).some((x) => ok(G.o[x[0]].bus)))));
+  return `<p class="cuenta">${l.length} recetas. El beneficio ya descuenta la comisión; las herramientas no se gastan.</p>` + tabla("fab", [{ k: "o", n: "Sale", v: (b) => G.o[b.o[0]].n, h: (b) => objeto1(b.o[0], b.o[1] > 1 ? "×" + num(b.o[1]) : "") }, { k: "p", n: "Hace falta", h: (b) => celdas(b.p, (x) => celda(x[0], x[1] > 1 ? x[1] : 0, x[2] ? "herr. " : "")) }, { k: "e", n: "En", v: (b) => G.h[b.e].n + b.n, h: (b) => `${esc(G.h[b.e].n)} ${b.n}` }, { k: "s", n: "Tarda", num: 1, v: (b) => b.s, h: (b) => tiempo(b.s) }, { k: "co", n: "Cuesta", num: 1, op: 1, v: (b) => b.coste, h: (b) => dinero(b.coste) }, { k: "b", n: "Beneficio", num: 1, v: (b) => b.ben, h: (b) => (b.ben == null ? "" : signo(b.ben, dinero)) }, { k: "h", n: "Por hora", num: 1, v: (b) => (b.ben == null || !b.s ? null : (b.ben / b.s) * 3600), h: (b) => (b.ben == null || !b.s ? "" : signo((b.ben / b.s) * 3600, dinero)) }], l, ["h", 1]);
+} });
+
+/* ── Calculadoras ── */
+P.calculadoras = () => {
+  V.gpu ??= 10; V.xb ??= 50000; V.xv ??= 100000; V.xn ??= 1;
+  return { h: `<div class="cab"><h1>Calculadoras</h1></div>`, lista: () => {
+    const fee = comision(+V.xb, +V.xv, +V.xn), btc = G.porId.get("59faff1d86f7746c51718c9c"), gpu = G.porId.get("57347ca924597744596b4e71"), cr = G.f.find((f) => f.o[0] === btc.i), d = cr?.s || 145000, n = +V.gpu, dia = (86400 / d) * (1 + (n - 1) * 0.041225), pv = vende(btc.i).v, exp = V.lv ??= 15;
+    return ventana("Comisión del Mercadillo", `<div class="filtros"><label class="fsel"><span>Valor base del objeto</span><input class="campo" type="number" min="1" data-cal="xb" value="${V.xb}"></label><label class="fsel"><span>Precio al que lo pones</span><input class="campo" type="number" min="1" data-cal="xv" value="${V.xv}"></label><label class="fsel"><span>Cantidad</span><input class="campo" type="number" min="1" data-cal="xn" value="${V.xn}"></label></div>${datos([["Comisión", dinero(fee)], ["Te quedas", dinero(V.xv * V.xn - fee)]])}<p class="nota">El valor base sale en la ficha de cada objeto como «Valor base». ${(perfil().h["intelligence-center"] ?? 0) >= 3 ? "Incluye el 30 % de descuento de tu Centro de Inteligencia 3." : "Con el Centro de Inteligencia al 3 pagas un 30 % menos."}</p>`)
+      + ventana("Granja de bitcoins", `<label class="fsel"><span>Tarjetas gráficas: <b>${n}</b></span><input type="range" min="1" max="50" data-cal="gpu" value="${n}"></label>${datos([["Bitcoins al día", num(dia, 2)], ["Un bitcoin cada", tiempo(86400 / dia)], ["Ingresos al día", dinero(dia * pv)], ["Precio del bitcoin", `${dinero(pv)} (${esc(vende(btc.i).q)})`], compra(gpu.i) && ["Amortizas las tarjetas en", num((compra(gpu.i).v * n) / (dia * pv), 1) + " días"]])}<p class="nota">Sin contar el combustible.</p>`)
+      + (G.prog ? ventana("Experiencia por nivel", `<label class="fsel"><span>Nivel: <b>${exp}</b></span><input type="range" min="1" max="${G.prog.niveles.length}" data-cal="lv" value="${exp}"></label>${datos([["Experiencia total", num(G.prog.niveles[exp - 1])], G.prog.niveles[exp] && ["Para el siguiente", num(G.prog.niveles[exp] - G.prog.niveles[exp - 1])]])}`) : "");
+  } };
+};
+
+/* ── Jefes ── */
+P.jefes = () => ({ h: `<div class="cab"><h1>Jefes</h1></div>${filtros(fTxt("jq", "Buscar"), fSel("jm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("jg", "Con sus guardias"))}`, lista: () => {
+  const ok = buscaTxt("jq"), l = G.jefesO.filter((b) => (V.jg || !b.z.every((z) => z.con)) && ok(plano(b.n + " " + (b.en || ""))) && (!V.jm || b.z.some((z) => z.m === V.jm)));
+  return l.length ? `<div class="caras">${l.map((b) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${zonasJ(b).slice(0, 5).map((z) => `${esc(z.n)} ${pct(z.c)}`).join(", ")}${zonasJ(b).length > 5 ? "…" : ""}</span>${b.hp ? `<span>${num(b.hp.reduce((s, h) => s + h[1], 0))} de vida</span>` : ""}</a>`).join("")}</div>` : vacio("Nadie con esos filtros.");
+} });
+const zonasJ = (b) => { const m = new Map(); for (const z of b.z) { const x = m.get(z.m); if (!x || z.c > x.c) m.set(z.m, { ...z, n: nombreMapa(z.m) }); } return [...m.values()].sort((a, c) => c.c - a.c); };
+P.jefe = (s) => {
+  const b = G.jefes[s] || G.jefes.find((x) => x.s === s); if (!b) return vacio("No sale en este modo."); document.title = b.n + " · RAIDMAP"; const pw = (b.en || b.n).replace(/ \(.*/, ""); despues = () => { planosJefe(b); fotosW(pw); };
+  return `<div class="ficha"><div class="izq"><section class="vent"><h2>${esc(b.n)}</h2>${b.pos || b.img ? `<img class="ancha" src="${b.pos || b.img}" alt="${esc(b.n)}" ${SINFOTO}>` : ""}<div class="dentro">${b.en ? `<p class="tenue">${esc(b.en)}</p>` : ""}${b.hp ? datos([...b.hp.map(([n, v]) => [n[0].toUpperCase() + n.slice(1), num(v)]), ["Total", `<b>${num(b.hp.reduce((x, h) => x + h[1], 0))}</b>`]]) : ""}<a class="btn" href="#/wiki/${encodeURIComponent(pw.replace(/ /g, "_"))}">Leer en la wiki</a></div></section></div>
+  <div class="dcha">${ventana("Dónde sale", b.z.map((z) => `<p class="lin"><span>${esc(nombreMapa(z.m))}${z.v !== z.m ? ` <small class="tenue">${esc(IDX.maps.find((m) => m.slug === z.m)?.variants.find((v) => v.id === z.v)?.label ?? "")}</small>` : ""}${z.con ? ` <small class="tenue">con ${esc(z.con)}</small>` : z.e?.length ? ` <small class="tenue">con ${z.e.map(esc).join(", ")}</small>` : ""}</span><b class="mal">${pct(z.c)}</b>${z.con ? "" : `<button class="btn" data-ver="jefe" data-id="${b.s}" data-en="${z.v}">Ver en el mapa</button>`}</p>`).join(""))}<div id="ui-planos"></div>
+  ${b.eq.length ? ventana("Equipo que puede llevar", b.eq.map(([n, l]) => `<h3>${n}</h3>${celdas(l.slice(0, 60).map((i) => [i]))}`).join("")) : ""}${b.lo ? ventana("Loot encima", celdas(b.lo.filter((x) => x[1] >= 0.5), (x) => celda(x[0], 0, num(x[1], 1) + " %")), "probabilidad de cada objeto") : ""}<div id="ui-fotosw"></div></div></div>`;
+};
+
+/* ── Logros, prestigio, temporada y habilidades ── */
+const cargaProg = () => (G.prog ? Promise.resolve() : json("data/guia/progreso.json").then((d) => { G.prog = d; }));
+const RAREZA = { common: "Común", rare: "Raro", legendary: "Legendario" };
+P.logros = () => { const p = perfil(); return { h: `<div class="cab"><h1>Logros</h1></div><div class="bars">${barra("Conseguidos", p.logros.length, G.prog.logros.length)}</div>${filtros(fTxt("gq", "Buscar logro"), fSel("gr", "Rareza", [["", "Todas"], ...Object.entries(RAREZA)]), fChk("gn", "Solo los que me faltan"))}`, lista: () => { const ok = buscaTxt("gq"); return tabla("log", [{ k: "n", n: "Logro", v: (a) => a.n, h: (a) => `<div class="qn"><button class="tic" data-logro="${a.id}" aria-pressed="${p.logros.includes(a.id)}" aria-label="Marcar ${esc(a.n)}"></button><img class="logro" src="${IMG}${a.img}" alt="" loading="lazy" ${SINFOTO}><span><b>${esc(a.n)}</b><small>${esc(a.d)}</small></span></div>` }, { k: "r", n: "Rareza", v: (a) => Object.keys(RAREZA).indexOf(a.r), h: (a) => `<span class="r-${a.r}">${RAREZA[a.r] ?? esc(a.r)}</span>` }, { k: "p", n: "Lo tienen", num: 1, v: (a) => a.p, h: (a) => num(a.p, 2) + " %" }], G.prog.logros.filter((a) => (!V.gr || a.r === V.gr) && (!V.gn || !p.logros.includes(a.id)) && ok(plano(a.n + " " + a.d))), ["p", 1]); } }; };
+P.prestigio = () => `<div class="cab"><h1>Prestigio</h1></div><p class="intro">Reinicias el personaje a cambio de premios permanentes. Esto pide cada nivel.</p>${G.prog.prestigio.map((p) => ventana(`Prestigio ${p.l}`, `<div class="pres"><img src="${IMG}${p.img}" alt="" loading="lazy" ${SINFOTO}><div><h3>Requisitos</h3><ul class="obj">${p.o.map((c) => { const q = c.q && G.q.find((x) => x.id === c.q); return `<li>${{ playerLevel: () => "Nivel " + c.nv, taskStatus: () => (q ? "Completar " + enlaceQ(q) : "Completar una misión que no está en este modo"), skill: () => `${esc(c.sk)} al nivel ${c.nv}`, hideoutStation: () => `${esc(G.h[c.h]?.n)} al nivel ${c.nv}`, haveItem: () => (c.i[0] === G.rub ? dinero(c.c) : `${num(c.c)} × ${esc(G.o[c.i[0]]?.n)}`) }[c.t]?.() ?? esc(c.d || c.t)}</li>`; }).join("")}</ul>${p.g.length ? `<p class="nota">Puedes conservar objetos en ${p.g.map(([a, b]) => `${a}×${b}`).join(" y ")} casillas.</p>` : ""}<h3>Premios</h3>${premios(p.r)}</div></div>`)).join("")}`;
+P.temporada = async () => { const s = (G.temp ??= await json("data/guia/temporada.json").catch(() => null)); if (!s) return `<div class="cab"><h1>Temporada</h1></div>` + vacio("Ahora mismo no hay ninguna temporada en marcha."); const f = (d) => new Date(d).toLocaleDateString(E.idioma, { day: "numeric", month: "long", year: "numeric" }), n = Object.fromEntries(s.personales.map((p) => [p.id, p.n])), q = Math.ceil((s.fin - Date.now()) / 864e5), p = (x) => `<div class="perk"><img src="${IMG}${x.img}" alt="" loading="lazy" ${SINFOTO}><div><b>${esc(x.n)}</b>${x.p != null ? ` <span class="${x.p > 0 ? "bien" : "mal"}">${x.p > 0 ? "+" : ""}${x.p} puntos</span>` : ""}<p>${esc(x.d)}</p>${x.x?.length ? `<p class="nota">No se junta con ${x.x.map((i) => esc(n[i] ?? "")).filter(Boolean).join(", ")}</p>` : ""}</div></div>`;
+  return `<div class="cab"><h1>${esc(s.n)}</h1></div><p class="intro">Del ${f(s.ini)} al ${f(s.fin)}${q > 0 ? `. Quedan <b>${q} días</b>` : ", ya terminada"}.</p><img class="ancha tope" src="${s.img}" alt="" ${SINFOTO}>${ventana("Reglas para todos", `<div class="perks">${s.comunes.map(p).join("")}</div>`)}${ventana("Ventajas y desventajas a elegir", `<p class="nota">Las que dan puntos te perjudican; las que restan te ayudan.</p><div class="perks">${s.personales.sort((a, b) => b.p - a.p).map(p).join("")}</div>`)}`; };
+P.habilidades = () => `<div class="cab"><h1>Habilidades</h1></div><p class="intro">Toca una para leer qué hace y cómo subirla.</p><div class="perks">${G.prog.habilidades.sort((a, b) => a.n.localeCompare(b.n, E.idioma)).map((s) => `<a class="perk" href="#/wiki/${s.w}"><img src="${IMG}${s.img}" alt="" loading="lazy" ${SINFOTO}><b>${esc(s.n)}</b></a>`).join("")}</div>`;
+
+/* ── Wiki ──────────────────────────────────
+   Se lee al momento de la API pública de Fandom. No se copia nada al repositorio: el texto
+   es CC BY-SA y cada página lleva su atribución y el enlace al original. */
+const FANDOM = "https://escapefromtarkov.fandom.com", WIKI = { en: FANDOM, es: FANDOM + "/es", ru: FANDOM + "/ru" }, LENGUA = { es: "Español", en: "English", ru: "Русский" };
+const paginasW = new Map();
+const pideWiki = (l, q) => fetch(`${WIKI[l]}/api.php?${new URLSearchParams({ format: "json", formatversion: 2, origin: "*", ...q })}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const tituloW = (s) => { try { return decodeURIComponent(s).replace(/_/g, " "); } catch { return s.replace(/_/g, " "); } };
+const rutaW = (l, t) => `#/wiki/${l === "en" ? "" : l + ":"}${encodeURIComponent(t.replace(/ /g, "_"))}`;
+const fueraW = (l, t) => `${WIKI[l]}/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}`;
+function leeWiki(l, t) {
+  const k = l + t; if (!paginasW.has(k)) paginasW.set(k, pideWiki(l, { action: "parse", page: t, prop: "text|langlinks|displaytitle", redirects: 1, disableeditsection: 1, disabletoc: 1 }).then((d) => { if (!d.parse) throw new Error(d.error?.code || "sin página"); return { titulo: d.parse.title, cuerpo: limpiaW(d.parse.text, l), otros: (d.parse.langlinks || []).filter((x) => WIKI[x.lang] && x.lang !== l) }; }).catch((e) => { paginasW.delete(k); throw e; }));
+  return paginasW.get(k);
+}
+const fotoW = (l, k, n) => { const e = document.createElement("a"); e.className = "fotow"; e.href = `${WIKI[l]}/wiki/File:${encodeURIComponent(k)}`; e.target = "_blank"; e.rel = "noopener"; e.innerHTML = ico("foto"); e.append(n); return e; };
+const VALEN = new Set("P BR B STRONG I EM U S SMALL SUB SUP UL OL LI DL DT DD H2 H3 H4 H5 H6 TABLE CAPTION THEAD TBODY TFOOT TR TH TD DIV SPAN FIGURE FIGCAPTION BLOCKQUOTE PRE CODE HR ASIDE SECTION CENTER DEL ABBR".split(" "));
+const FUERA = ".va-navbox,.va-navbox-border,.interactive-maps-container,.mw-collapsible-toggle,script,style,noscript,iframe,object,embed,form,input,button,link,meta,svg,audio,video,.mw-editsection,.toc,.navbox,.noprint,.mw-empty-elt,.wikia-gallery-add";
+/** Rehace el HTML de la wiki solo con etiquetas de texto, tablas, enlaces e imágenes de Fandom. */
+function limpiaW(html, l) {
+  const doc = new DOMParser().parseFromString(html, "text/html"), raiz = doc.querySelector(".mw-parser-output") || doc.body;
+  raiz.querySelectorAll(FUERA).forEach((n) => n.remove());
+  const copia = (n, a) => {
+    for (const h of n.childNodes) {
+      if (h.nodeType === 3) { a.append(h.data); continue; }
+      if (h.nodeType !== 1) continue;
+      if (h.matches(".tabber")) { const r = [...h.querySelectorAll(":scope > .wds-tabs__wrapper .wds-tabs__tab")].map((x) => x.textContent.trim()), c = [...h.querySelectorAll(":scope > .wds-tab__content")]; c.forEach((x, i) => { const d = document.createElement("details"), s = document.createElement("summary"); d.className = "pl"; d.open = !i; s.textContent = r[i] || `Parte ${i + 1}`; d.append(s); copia(x, d); a.append(d); }); continue; }
+      if (h.matches("table.va-infobox")) {
+        const s = document.createElement("aside"), t = document.createElement("h2"), dl = document.createElement("dl"); s.className = "infow"; dl.className = "datos2"; t.textContent = h.querySelector(".va-infobox-title-main")?.textContent || "";
+        s.append(t);
+        h.querySelectorAll(".va-infobox-label").forEach((e) => { const v = e.parentNode.querySelector(".va-infobox-content"); if (!v) return; const d = document.createElement("div"), a1 = document.createElement("dt"), b1 = document.createElement("dd"); a1.textContent = e.textContent.trim(); copia(v, b1); d.append(a1, b1); dl.append(d); });
+        s.append(dl); a.append(s); continue;
+      }
+      if (h.matches("ul.gallery")) {
+        const g = document.createElement("div"); g.className = "galw";
+        for (const b of h.querySelectorAll(":scope > .gallerybox")) { const i = b.querySelector("img"), n = b.querySelector(".gallerytext")?.textContent.trim(); if (i?.dataset.imageKey) g.append(fotoW(l, i.dataset.imageKey, n || i.alt.replace(/_/g, " "))); }
+        a.append(g); continue;
+      }
+      if (h.tagName === "IMG") {
+        // Fandom solo sirve sus imágenes dentro de su web. Se enlaza la página de cada foto, sin forzarlas aquí.
+        const w = +h.getAttribute("width"), k = h.dataset.imageKey; if (!k || (w && w < 120)) continue;
+        a.append(fotoW(l, k, (h.alt || k).replace(/\.(png|jpe?g|webp|gif)$/i, "").replace(/_/g, " "))); continue;
+      }
+      if (h.tagName === "A") {
+        const r = h.getAttribute("href") || ""; if (h.querySelector("img") && (!r || /File:|Archivo:|nocookie\.net/.test(r))) { copia(h, a); continue; }
+        let u; try { u = new URL(r, WIKI.en + "/wiki/"); } catch { copia(h, a); continue; }
+        const e = document.createElement("a"), m = u.origin === WIKI.en && u.pathname.match(/^(?:\/(es|ru))?\/wiki\/([^?]+)$/);
+        if (r.startsWith("#") || !/^https?:$/.test(u.protocol) || /[?&]redlink=1/.test(u.search)) { copia(h, a); continue; }
+        if (m && !/^(File|Archivo|Файл|Special|Especial|Category|Categoría|Категория|User|Template|Plantilla|Talk):/i.test(tituloW(m[2]))) e.href = rutaW(m[1] || "en", tituloW(m[2])); else { e.href = u.href; e.target = "_blank"; e.rel = "noopener noreferrer"; }
+        copia(h, e); a.append(e); continue;
+      }
+      if (!VALEN.has(h.tagName)) { copia(h, a); continue; }
+      const e = document.createElement(h.tagName); for (const k of ["colspan", "rowspan"]) if (+h.getAttribute(k) > 1) e.setAttribute(k, Math.min(99, +h.getAttribute(k)));
+      if (h.tagName === "ASIDE") e.className = "infow"; else if (/gallery/.test(h.className)) e.className = h.matches(".wikia-gallery,.gallery") ? "galw" : "";
+      copia(h, e); a.append(e);
+    }
+  };
+  const c = document.createElement("div"); c.className = "textow"; copia(raiz, c);
+  c.querySelectorAll("p,span,div,li").forEach((n) => { if (!n.textContent.trim() && !n.querySelector("img,br")) n.remove(); });
+  c.querySelectorAll("table").forEach((t) => { const d = document.createElement("div"); d.className = "tabw"; t.replaceWith(d); d.append(t); });
+  return c;
+}
+/** Todas las fotos de una página de la wiki, con su pie, en una galería. */
+async function fotosW(t) {
+  const z = $("fotosw"); if (!z) return; z.innerHTML = "";
+  try {
+    const p = await leeWiki("en", t), v = new Map();
+    for (const a of p.cuerpo.querySelectorAll(".fotow")) if (!/icon|portrait|infobox|banner|overview/i.test(a.textContent)) v.set(a.href, a);
+    if (!z.isConnected || !v.size) return;
+    z.innerHTML = ventana("Fotos en la wiki", `<p class="nota">Fandom solo enseña sus fotos en su web: cada enlace abre la suya.</p><div class="chips"></div><p><a class="btn" href="${esc(rutaW("en", t))}">Leer la página entera</a></p>` + pieW("en", t), v.size);
+    z.querySelector(".chips").append(...[...v.values()].slice(0, 40).map((a) => a.cloneNode(true)));
+  } catch { /* sin fotos: la ficha ya enlaza la página */ }
+}
+/* ── Planos propios con los puntos marcados ── */
+const trazoP = (m, x, z) => [m[2] * x + m[3] * z + m[6], m[4] * x + m[5] * z + m[7]];
+/** `grupos`: [[etiqueta, [[x, z], …]], …]. Recorta el plano alrededor de los puntos y los numera. */
+function planoCon(slug, grupos) {
+  const m = G.planos[slug]; if (!m) return "";
+  const g = grupos.map(([n, l]) => [n, l.map(([x, z]) => trazoP(m, x, z)).filter(([x, y]) => x >= 0 && y >= 0 && x <= m[0] && y <= m[1])]), t = g.flatMap((x) => x[1]); if (!t.length) return "";
+  const xs = t.map((p) => p[0]), ys = t.map((p) => p[1]), ax = Math.min(...xs), bx = Math.max(...xs), ay = Math.min(...ys), by = Math.max(...ys);
+  let w = Math.max(bx - ax + 160, (by - ay + 160) * 1.6, m[0] * 0.4), h = w / 1.6; if (w > m[0] && h > m[1]) { w = m[0]; h = m[1]; }
+  const x0 = w >= m[0] ? (m[0] - w) / 2 : Math.min(m[0] - w, Math.max(0, (ax + bx - w) / 2)), y0 = h >= m[1] ? (m[1] - h) / 2 : Math.min(m[1] - h, Math.max(0, (ay + by - h) / 2)), r = w / 46, muchos = t.length > 40;
+  return `<svg class="planito" viewBox="${[x0, y0, w, h].map((v) => v.toFixed(1)).join(" ")}" role="img" aria-label="${esc(nombreMapa(slug))}"><image href="assets/planos/${slug}.webp" width="${m[0]}" height="${m[1]}"/>${g.map(([n, l]) => l.map(([x, y]) => (muchos || !n ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.5).toFixed(1)}"/>` : `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r / 14).toFixed(3)})"><rect x="-14" y="-14" width="28" height="28"/><text y="6.5">${esc(n)}</text></g>`)).join("")).join("")}</svg>`;
+}
+/** Pinta en `zona` un plano por mapa. `saca(datos)` devuelve los grupos de ese mapa. */
+async function planosEn(zona, titulo, slugs, saca, leyenda = () => "", boton = () => "") {
+  const modo = E.modo; G.planos ??= await fetch("assets/planos/planos.json").then((r) => r.json()).catch(() => ({}));
+  const hs = await Promise.all(slugs.slice(0, 4).map(async (s) => {
+    for (const v of IDX.maps.find((m) => m.slug === s)?.variants || []) { const d = await json(`data/${modo}/${v.id}.json`).catch(() => null), g = d ? saca(d) : [], h = g.length ? planoCon(s, g) : ""; if (h) return `<figure class="plano"><figcaption><b>${esc(nombreMapa(s))}</b>${boton(s, v.id)}</figcaption>${h}${leyenda(g)}</figure>`; }
+    return "";
+  }));
+  const z = $(zona), h = hs.join(""); if (z && h && modo === E.modo) z.innerHTML = ventana(titulo, `<div class="planos">${h}</div>`);
+}
+const sitiosQ = (o) => [...(o.p || []).map((p) => [p[0], p[2]]), ...(o.z || []).map((z) => [z[0], z[2]])];
+const verMapa = (que, id) => (s, v) => `<button class="btn" data-ver="${que}" data-id="${id}" data-en="${v}">Abrir el mapa</button>`;
+const planosQ = (q) => planosEn("planos", "Dónde se hace", mapasQ(q), (d) => (d.quests.find((x) => x.id === q.id)?.o || []).map((o) => [String(q.o.findIndex((y) => y.d === o.d) + 1 || ""), sitiosQ(o)]).filter((x) => x[1].length), () => '<p class="nota">El número es el del objetivo.</p>', verMapa("q", q.id));
+const planosJefe = (b) => planosEn("planos", "Sus zonas", [...new Set(b.z.filter((z) => !z.con).map((z) => z.m))], (d) => d.bosses.filter((x) => x.s === b.s).flatMap((x) => x.w.flatMap((w) => w.z)).filter((z) => z.p?.length).map((z, i) => [String(i + 1), z.p.map((p) => [p[0], p[2]]), z.n]), (g) => (g.some((x) => x[2]) ? `<ol class="ley">${g.map((x) => `<li>${esc(x[2] || "—")}</li>`).join("")}</ol>` : ""), verMapa("jefe", b.s));
+const planosObj = (o, ll, lo) => { const k = OBJ.findIndex((x) => x[0] === o.id); if (k >= 0) { if (ll.length) planosEn("planos", "Dónde se usa", ll, (d) => [["", d.locks.filter((l) => l[3] === k).map((l) => [l[0], l[2]])]].filter((x) => x[1].length), undefined, verMapa("llave", o.id)); if (lo.length) planosEn("planos2", "Dónde aparece", lo, (d) => [["", d.loose.filter((l) => l[3].includes(k)).map((l) => [l[0], l[2]])]].filter((x) => x[1].length), undefined, verMapa("obj", o.id)); } };
+const pieW = (l, t) => `<p class="nota">Texto de la <a class="en" href="${esc(fueraW(l, t))}" target="_blank" rel="noopener">Escape from Tarkov Wiki</a>, de sus autores, con licencia <a class="en" href="https://www.fandom.com/licensing" target="_blank" rel="noopener">CC BY-SA</a>.</p>`;
+const falloW = (l, t, e) => vacio(`${/missingtitle/.test(e?.message) ? "Esa página no existe en la wiki." : "No he podido traer la página de la wiki."} <a class="en" href="${esc(fueraW(l, t))}" target="_blank" rel="noopener">Abrirla en Fandom</a>.`);
+/* Página de cada mapa: lo que hay que saber antes de entrar y las fotos de la wiki */
+P.mapa = (s) => {
+  const m = IDX.maps.find((x) => x.slug === s); if (!m) return vacio("No existe ese mapa."); document.title = m.name + " · RAIDMAP";
+  const js = G.jefes.filter((b) => b.z.some((z) => z.m === s && !z.con)).map((b) => [b, Math.max(...b.z.filter((z) => z.m === s).map((z) => z.c))]).sort((a, b) => b[1] - a[1]), qs = G.q.filter((q) => sirve(q) && mapasQ(q).includes(s)), ll = Object.keys(G.donde.abre).filter((i) => G.donde.abre[i][s] !== undefined).sort((a, b) => flea(b) - flea(a));
+  despues = () => m.wiki && fotosW(tituloW(m.wiki));
+  return `<div class="ficha"><div class="izq"><section class="vent"><h2>${esc(m.name)}</h2><img class="ancha" src="assets/mapas/${m.slug}.webp" alt=""><div class="dentro">${datos([["Duración", m.duration + " min"], ["Jugadores", esc(m.players)], ["Scav jugador", m.scav ? "Sí" : "No"]])}<button class="btn ancho fuerte" data-abre="${m.slug}">Abrir el mapa</button>${m.wiki ? `<a class="btn ancho" href="#/wiki/${esc(m.wiki)}">Leer en la wiki</a>` : ""}</div></section></div>
+  <div class="dcha">${js.length ? ventana("Jefes", `<div class="caras">${js.map(([b, c]) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${pct(c)}</span></a>`).join("")}</div>`) : ""}
+  <div id="ui-fotosw"></div>
+  ${ll.length ? ventana("Llaves", celdas(ll.map((i) => [+i]), (x) => celda(x[0], 0, flea(x[0]) ? rublos(flea(x[0])) : "")), ll.length) : ""}
+  ${qs.length ? ventana("Misiones", qs.sort((a, b) => hecha(a) - hecha(b) || (a.l || 0) - (b.l || 0)).map((q) => `<p class="lin">${enlaceQ(q)}<span class="tenue">nivel ${q.l || 1} · ${esc(G.t[q.c].n)}</span></p>`).join(""), qs.length) : ""}</div></div>`;
+};
+const PORTADA2 = { es: ["Como jugar", "Misiones", "Balística", "Botín", "Armas", "Llaves e inteligencia", "Refugio", "Scavs", "Provisiones", "Medicamentos", "Habilidades", "Comercio", "Sistema de salud", "Saqueo", "Mochilas", "Modos de juego", "Mapa de Tarkov", "Región de Norvinsk"], ru: ["Как играть в Escape from Tarkov", "Локации", "Баллистика", "Оружие", "Ключи", "Убежище", "Достижения", "Система здоровья", "Торговля", "Дикие", "Сектанты", "Бронежилеты", "Рюкзаки", "Провизия", "Ивенты", "Пасхалки и отсылки", "Тарков"] };
+const PORTADA = [["Aprender", ["Ballistics", "Health system", "Character skills", "Weapon mods", "Looting", "Trading", "Hideout", "Quests", "Story chapters", "Bosses", "Scavs"]], ["Mapas", ["Customs", "Factory", "Ground Zero", "Interchange", "Lighthouse", "Reserve", "Shoreline", "Streets of Tarkov", "The Lab", "Terminal", "The Labyrinth", "Woods"]], ["Equipo", ["Weapons", "Ammunition", "Armor vests", "Headwear", "Chest rigs", "Backpacks", "Medical", "Provisions", "Containers", "Keys & Intel"]]];
+P.wiki = (r) => {
+  if (!r) {
+    despues = () => V.wq && buscaWiki(V.wq);
+    return `<div class="cab"><h1>Wiki</h1></div><p class="intro">La wiki de la comunidad, sin salir de aquí. Las fotos se abren en Fandom, que no las deja enseñar en otras webs. La inglesa es la más completa y al día.</p><form class="filtros" id="ui-fwiki"><input class="campo" type="search" name="q" value="${esc(V.wq ?? "")}" placeholder="Buscar en la wiki" aria-label="Buscar en la wiki"><button class="btn">Buscar</button></form><div id="ui-rwiki"></div>
+    ${PORTADA2[E.idioma] ? ventana(LENGUA[E.idioma], `<div class="chips">${PORTADA2[E.idioma].map((t) => `<a class="btn" href="${rutaW(E.idioma, t)}">${esc(t)}</a>`).join("")}</div>`) : ""}${PORTADA.map(([n, l]) => ventana(n, `<div class="chips">${l.map((t) => `<a class="btn" href="${rutaW("en", t)}">${esc(t)}</a>`).join("")}</div>`)).join("")}<p><a class="btn" href="${esc(FANDOM + (E.idioma === "en" ? "" : "/" + E.idioma))}" target="_blank" rel="noopener">Portada de la wiki</a></p>${pieW("en", "Escape from Tarkov Wiki")}`;
+  }
+  const l = r.match(/^(es|ru)(?::|%3A)/i)?.[1].toLowerCase() || "en", t = tituloW(l === "en" ? r : r.replace(/^..(:|%3A)/i, "")); document.title = t + " · RAIDMAP";
+  despues = async () => {
+    const z = $("wiki"); if (!z) return;
+    try { const p = await leeWiki(l, t); if (!z.isConnected) return; z.innerHTML = `<div class="cab"><h1>${esc(p.titulo)}</h1>${p.otros.map((x) => `<a class="btn" href="${esc(rutaW(x.lang, x.title))}">${LENGUA[x.lang]}</a>`).join("")}</div>`; z.append(p.cuerpo.cloneNode(true)); z.insertAdjacentHTML("beforeend", pieW(l, p.titulo)); } catch (e) { if (z.isConnected) z.innerHTML = `<div class="cab"><h1>${esc(t)}</h1></div>` + falloW(l, t, e); }
+  };
+  return `<p><a class="en" href="#/wiki">Buscar otra página</a></p><div id="ui-wiki"><p class="vacio">Cargando ${esc(t)}…</p></div>`;
+};
+async function buscaWiki(q) {
+  V.wq = q.trim(); const z = $("rwiki"); if (!z) return; if (!V.wq) { z.innerHTML = ""; return; } z.innerHTML = vacio("Buscando…");
+  const ls = [...new Set([E.idioma, "en"])], res = await Promise.all(ls.map((l) => pideWiki(l, { action: "query", list: "search", srsearch: V.wq, srlimit: 20 }).then((d) => d.query.search).catch(() => null)));
+  if (!z.isConnected) return; if (res.every((x) => !x)) { z.innerHTML = vacio(`No he podido buscar en la wiki. <a class="en" target="_blank" rel="noopener" href="${WIKI.en}/wiki/Special:Search?query=${encodeURIComponent(V.wq)}">Buscar en Fandom</a>.`); return; }
+  const f = (l, r) => (r?.length ? ventana(LENGUA[l], r.map((x) => `<p class="lin"><a class="en" href="${esc(rutaW(l, x.title))}">${esc(x.title)}</a></p>`).join("")) : "");
+  z.innerHTML = ls.map((l, i) => f(l, res[i])).join("") || vacio("Nada con ese nombre. La wiki en inglés usa los nombres en inglés.");
+}
+/** En cada misión, solo el apartado de la guía de su página: en ruso si el usuario va en ruso y existe; si no, en inglés. */
+async function guiaWiki(w) {
+  const z = $("guiaw"), t = tituloW(w); if (!z) return;
+  const pon = (h, l = "en") => { if (z.isConnected) { z.hidden = false; z.innerHTML = `<h2>Guía de la wiki <small>${l === "ru" ? "en ruso" : "en inglés"}</small></h2><div class="dentro">${h}</div>`; } };
+  const parte = (p) => { const c = document.createElement("div"); c.className = "textow"; let va = false; for (const n of p.cuerpo.children) { if (n.tagName === "H2") { va = /guide|walkthrough|location|gallery|map|note|выполнение|прохождение|гайд|важно|примечани/i.test(n.textContent); continue; } if (va) c.append(n.cloneNode(true)); } return c.textContent.trim() ? c : null; };
+  pon(vacio("Cargando la guía…"));
+  try {
+    let l = "en", p = await leeWiki("en", t), c = parte(p), tt = t; const o = p.otros.find((x) => x.lang === E.idioma);
+    if (o) try { const p2 = await leeWiki(o.lang, o.title), c2 = parte(p2); if (c2) { l = o.lang; p = p2; c = c2; tt = o.title; } } catch { /* se queda la inglesa */ }
+    pon((c ? "" : vacio("Esta misión no tiene guía en la wiki.")) + `<p><a class="btn" href="${esc(rutaW(l, tt))}">Leer la página entera</a></p>` + pieW(l, tt), l); if (c && z.isConnected) z.querySelector(".dentro").prepend(c);
+  } catch (e) { pon(falloW("en", t, e)); }
+}
+
+/* ── Navegación de la guía ── */
+const CONPROG = new Set(["logros", "prestigio", "habilidades", "calculadoras"]), LIBRE = new Set(["", "wiki", "menu"]);
+const guiaAbierta = () => document.body.classList.contains("guia");
+const lista20 = () => `<ul class="menu">${MENU.map((m) => (m ? `<li><a href="#/${m[0]}" ${m[0] === (PADRE[rutaG.split("/")[0]] ?? rutaG.split("/")[0]) ? 'aria-current="page"' : ""}>${m[1]}</a></li>` : "<li class='sep'></li>")).join("")}</ul>`;
+P.menu = () => `<div class="cab"><h1>RAIDMAP</h1><select class="idioma" data-idioma aria-label="Idioma / Language / Язык">${Object.entries(LENGUA).map(([k, n]) => `<option value="${k}" ${k === E.idioma ? "selected" : ""}>${n}</option>`).join("")}</select></div>${lista20()}${CREDITO}`;
+const CREDITO = `<p class="nota credito">Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
+const alturas = {};
+async function pintaGuia(arriba) {
+  const yo = ++turnoG, c = $("gcuerpo"), [pag, ...resto] = rutaG.split("/"), arg = resto.join("/");
+  document.body.classList.add("guia"); $("panel").classList.remove("abierto"); document.title = "RAIDMAP";
+  $("gmenu").innerHTML = lista20(); pintaBarra(); pintaSeg();
+  const f = P[pag]; if (!f) { c.innerHTML = `<div class="cab"><h1>Esa página no existe</h1></div>` + vacio('<a class="en" href="#/">Volver al inicio</a>'); return; }
+  const espera = setTimeout(() => { if (yo === turnoG) c.innerHTML = vacio("Cargando…"); }, 180);
+  try {
+    if (!LIBRE.has(pag)) await cargaGuia();
+    if (CONPROG.has(pag)) await cargaProg();
+    if (yo !== turnoG) return;
+    despues = null; const r = await f(arg); if (yo !== turnoG) return;
+    c.innerHTML = r.lista ? `${r.h}<div id="ui-glista">${r.lista()}</div>` : r; c.dataset.pag = pag; c.lista = r.lista;
+    pintaSeg(); if (arriba !== undefined) $("guia").querySelector(".gdcha").scrollTop = arriba; $("gcuerpo").querySelector(".pest [aria-current=true]")?.scrollIntoView({ inline: "center", block: "nearest" }); despues?.(); late();
+  } catch (e) { console.error(e); if (yo === turnoG) c.innerHTML = vacio('No se han podido cargar los datos. Comprueba la conexión. <button class="en" data-act="reintenta">Reintentar</button>'); }
+  finally { clearTimeout(espera); }
+}
+const soloLista = () => { const l = $("glista"); if (l) l.innerHTML = $("gcuerpo").lista(); };
+/** Repinta sin mover el scroll ni cerrar los desplegables. */
+const repinta = () => { const l = $("gcuerpo"), a = [...l.querySelectorAll("details")].map((d) => d.open); pintaGuia().then(() => l.querySelectorAll("details").forEach((d, i) => (d.open = a[i] ?? d.open))); };
+function pintaBarra() {
+  const g = guiaAbierta(), m = E.mapa && IDX.maps.find((x) => x.variants.some((v) => v.id === E.mapa)), p = PADRE[rutaG.split("/")[0]] ?? rutaG.split("/")[0], atajo = [["objetos", "Objetos", "caja"], ["misiones", "Misiones", "bandera"], ["pendientes", "Necesito", "bolsa"], ["comerciantes", "Comercio", "maleta"]];
+  $("gtabs").innerHTML = g ? `${m ? `<button data-act="almapa">${ico("mapa")}<span>${esc(m.name)}</span></button>` : `<a href="#/">${ico("mapa")}<span>Mapas</span></a>`}${atajo.map(([r, n, i]) => `<a href="#/${r}" aria-current="${r === p}">${ico(i)}<span>${n}</span></a>`).join("")}` : "";
+}
+function alMapa(id, luego) { alturas[rutaG] = $("guia").querySelector(".gdcha").scrollTop; history.pushState(null, "", `#${id}/${E.modo}/${E.bando}`); return abre(id).then(luego); }
+function lee(mueve) {
+  if (rutaG || guiaAbierta()) alturas[rutaG] = $("guia").querySelector(".gdcha").scrollTop;
+  if (location.hash.startsWith("#/")) { rutaG = location.hash.slice(2); return pintaGuia(mueve ? alturas[rutaG] || 0 : 0); }
+  const m = leeHash(); if (m) return abre(m);
+  rutaG = ""; return pintaGuia(0);
+}
+let pulsado = false;
+
+/* Buscador de toda la guía */
+let hallazgosG = [];
+async function buscaG(q) {
+  const r = $("gres"), p = plano(q.trim()); if (p.length < 2) { r.hidden = true; return; }
+  try { await cargaGuia(); } catch { return; } if (plano($("gq").value.trim()) !== p) return;
+  const w = p.split(/\s+/), ok = (s) => w.every((x) => s.includes(x)), out = [];
+  const pon = (h, n, s, img, v) => out.push({ h, n, s, img, v: v + (plano(n).startsWith(p) ? 3 : 0) + (plano(n) === p ? 5 : 0) - n.length / 200 });
+  for (const m of IDX.maps) if (ok(plano(m.name + " " + m.slug))) pon("#" + m.slug + "/" + E.modo + "/" + E.bando, m.name, "Mapa", `assets/mapas/${m.slug}.webp`, 9);
+  for (const m of MENU) if (m && ok(plano(m[1]))) pon("#/" + m[0], m[1], "Sección", "", 6);
+  G.t.forEach((t) => ok(plano(t.n + " " + t.s)) && pon("#/comerciante/" + t.s, t.n, "Comerciante", t.img, 6));
+  G.jefes.forEach((b) => !b.z.every((z) => z.con) && ok(plano(b.n + " " + (b.en || ""))) && pon("#/jefe/" + b.i, b.n, "Jefe", b.img, 6));
+  for (const x of G.q) if (ok(plano(x.n + " " + x.en))) pon("#/mision/" + x.s, x.n, `Misión de ${G.t[x.c].n}`, G.t[x.c].img, 3);
+  for (const o of G.o) if (ok(o.bus)) pon(enlaceO(o), o.n, `${o.c}${vale(o.i) ? " · " + rublos(vale(o.i)) : ""}`, foto2(o), (o.preset ? 0 : 2) + (plano(o.c) === p ? 7 : 0));
+  hallazgosG = out.sort((a, b) => b.v - a.v).slice(0, 24);
+  r.innerHTML = `<div class="lista">${hallazgosG.map((x) => `<a class="fila" href="${x.h}">${x.img ? `<img class="obj" src="${x.img}" alt="" ${SINFOTO}>` : `<span class="ic">${ico("capas")}</span>`}<span class="n">${esc(x.n)}</span><span class="s">${esc(x.s)}</span></a>`).join("")}<a class="fila" href="#/wiki" data-pone="wq" data-v="${esc(q.trim())}"><span class="ic">${ico("lupa")}</span><span class="n">Buscar «${esc(q.trim())}» en la wiki</span></a></div>`; r.hidden = false;
+}
+
+/** Botones de la guía. Devuelve true si el clic era suyo. */
+function clicG(b, d) {
+  if (d.act === "almapa") alMapa(E.mapa);
+  else if (d.act === "reintenta") pintaGuia();
+  else if (d.fv) { V[d.fv] = d.v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); soloLista(); }
+  else if (d.ord) { const [t, k] = d.ord.split(":"), s = V["t:" + t]; if (s.k === k) s.d ^= 1; else { s.k = k; s.d = ["n", "m", "c", "o", "e", "r", "cal"].includes(k) ? 0 : 1; } s.n = 60; $("glista") ? soloLista() : repinta(); }
+  else if (d.mas) { V["t:" + d.mas].n += 120; $("glista") ? soloLista() : repinta(); }
+  else if (d.hecha) { marcaHecha(d.hecha); repinta(); }
+  else if (d.sigueg) { const s = siguiendo(); s.has(d.sigueg) ? s.delete(d.sigueg) : s.add(d.sigueg); E.sigo[E.modo] = [...s]; guarda(); repinta(); }
+  else if (d.tengo) { const t = perfil().tengo; t[d.tengo] = Math.max(0, (t[d.tengo] || 0) + +d.mas1); if (!t[d.tengo]) delete t[d.tengo]; guarda(); soloLista(); }
+  else if (d.hn) { perfil().h[d.hn] = +d.v; guarda(); repinta(); }
+  else if (d.refu) { if (confirm(tr(`¿Poner todo el refugio a cero en ${MODOS[E.modo]}?`))) { perfil().h = {}; guarda(); repinta(); } }
+  else if (d.lt) { perfil().lt[d.lt] = +d.v; guarda(); repinta(); }
+  else if (d.logro) { const p = perfil(), s = new Set(p.logros); s.has(d.logro) ? s.delete(d.logro) : s.add(d.logro); p.logros = [...s]; guarda(); repinta(); }
+  else if (d.copia) copia(d.copia);
+  else if (d.ver) alMapa(d.en, () => {
+    const i = OBJ.findIndex((o) => o[0] === d.id), o = G.porId?.get(d.id);
+    if (d.ver === "obj") enfoca(o.n, (m) => m.t === "loot" && m.items?.includes(i)); else if (d.ver === "llave") enfoca(o.n, (m) => m.llave === i);
+    else if (d.ver === "q") enfoca(G.q.find((q) => q.id === d.id).n, (m) => m.q?.id === d.id); else enfoca(G.jefes.find((x) => x.s === d.id).n, (m) => m.l === "boss:" + d.id);
+  });
+  else return false;
+  return true;
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href^='#']"); if (!e.target.closest("#ui-gbusca") || a) $("gres").hidden = true;
+  if (!a) return; if (a.dataset.pone) V[a.dataset.pone] = a.dataset.v; pulsado = true; if (a.closest("#ui-gres")) $("gq").value = "";
+  if (a.getAttribute("href") === location.hash || (a.getAttribute("href") === "#/" && !location.hash)) { pulsado = false; pintaGuia(0); }
+});
+document.addEventListener("submit", (e) => { if (e.target.id === "ui-fwiki") { e.preventDefault(); buscaWiki(e.target.q.value); } });
+document.addEventListener("input", (e) => {
+  const d = e.target.dataset; if (e.target.id === "ui-gq") buscaG(e.target.value);
+  else if (d.f) { V[d.f] = e.target.type === "checkbox" ? e.target.checked : e.target.value; for (const k in V) if (k.startsWith("t:")) V[k].n = 60; soloLista(); }
+  else if (d.cal) { V[d.cal] = Math.max(1, +e.target.value || 1); const n = document.createElement("div"); n.innerHTML = $("gcuerpo").lista(); const s = "#ui-glista .datos2,#ui-glista .fsel span", a = document.querySelectorAll(s); n.querySelectorAll(".datos2,.fsel span").forEach((x, i) => (a[i].innerHTML = x.innerHTML)); }
+  else if (d.pf) { const p = perfil(); p[d.pf] = d.pf === "nivel" ? Math.min(79, Math.max(1, +e.target.value || 1)) : e.target.value; guarda(); }
+});
+/* Dato del punto bajo el cursor en el gráfico de munición */
+document.addEventListener("pointerover", (e) => { const a = e.target.closest?.("[data-pun]"), o = document.querySelector(".graf.mun output"); if (!o) return; o.hidden = !a; if (a) { o.textContent = a.dataset.pun; const c = a.querySelector("circle"), v = c.ownerSVGElement.viewBox.baseVal; o.style.left = Math.min(80, Math.max(18, (c.cx.baseVal.value / v.width) * 100)) + "%"; o.style.top = `calc(${(c.cy.baseVal.value / v.height) * 100}% - 42px)`; } });
+
+/* ── Idiomas ───────────────────────────────
+   La interfaz se escribe en español y se traduce al pintarla, con idiomas/en.json y ru.json.
+   En las claves, «#» es un número y «*» cualquier texto; los nombres del juego ya vienen
+   traducidos en data/<idioma>. */
+let LEX = null, COMODIN = []; const traducidas = new Map(), pendientesT = new Set();
+function tr(s) {
+  if (!LEX) return s;
+  const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/), q = m[2].replace(/[ \n\t]+/g, " "); if (!q || !/\p{L}/u.test(q)) return s;
+  let r = traducidas.get(q);
+  if (r === undefined) {
+    r = LEX[q]; const ns = [];
+    if (r === undefined) { const k = q.replace(/\d+(?:[.,\u00a0\u202f]\d+)*/g, (n) => (ns.push(n), "#")); if (ns.length && LEX[k] !== undefined) { let i = 0; r = LEX[k].replace(/#/g, () => ns[i++] ?? ""); } }
+    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
+    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
+    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
+    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
+    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
+    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
+    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
+    if (r === undefined && q.length < 400) for (const [re, v] of COMODIN) { const x = q.match(re); if (x) { let i = 1; r = v.replace(/[*#]/g, () => tr(x[i++] ?? "")); break; } }
+    if (r === undefined) { r = null; pendientesT.add(q); }
+    traducidas.set(q, r);
+  }
+  return r === null ? s : m[1] + r + m[3];
+}
+const ATRIB = ["title", "placeholder", "aria-label", "alt"], puestas = new WeakMap();
+function traduce(n) {
+  if (n.nodeType === 3) { if (puestas.get(n) === n.data) return; const t = tr(n.data); if (t !== n.data) n.data = t; puestas.set(n, t); return; }
+  if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName) || n.classList.contains("textow")) return;
+  for (const a of ATRIB) if (n.hasAttribute(a)) { const v = n.getAttribute(a), t = tr(v); if (t !== v) n.setAttribute(a, t); }
+  for (const h of n.childNodes) traduce(h);
+}
+async function ponIdioma() {
+  if (E.idioma === "es") return;
+  try { LEX = await fetch(`idiomas/${E.idioma}.json`).then((r) => r.json()); } catch { return; }
+  COMODIN = Object.entries(LEX).filter(([k]) => k.includes("*")).sort((a, b) => b[0].length - a[0].length).map(([k, v]) => [new RegExp("^" + k.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "(.+?)").replace(/#/g, "([\\d.,\\u00a0\\u202f]+)") + "$"), v]);
+  traduce(document.body);
+  new MutationObserver((l) => { for (const x of l) if (x.type === "childList") x.addedNodes.forEach(traduce); else if (x.type === "attributes") { const v = x.target.getAttribute(x.attributeName); if (v) { const t = tr(v); if (t !== v) x.target.setAttribute(x.attributeName, t); } } else traduce(x.target); }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATRIB });
+}
 
 /* ── Carga ───────────────────────────────────────────────── */
 async function abre(id) {
@@ -1022,7 +1826,7 @@ async function abre(id) {
   if (MAPA && !mismo) { T.yo = null; E.fin = 0; }
   D = datos; MAPA = m; DEF = v; GEO = m.geo; PRECIO = OBJ.precios[E.modo]; E.mapa = v.id; T.sel = null; T.foco = null; T.sigo = siguiendo();
   $("ficha").hidden = true; $("foco").hidden = true;
-  if ($("selector").open) $("selector").close();
+  document.body.classList.remove("guia"); rutaG = ""; turnoG++; pintaBarra();
   construye(); guarda(); history.replaceState(null, "", `#${v.id}/${E.modo}/${E.bando}`);
   pintaSeg(); pintaPre(); pintaCuerpo(!mismo);
   if (mismoPlano) { pintaPlantas(); lienzo.pinta(); } else creaMapa();
@@ -1034,9 +1838,10 @@ function leeHash() { const [m, modo, bando] = location.hash.slice(1).split("/");
 const refresca = () => { guarda(); lienzo.pinta(); pintaPre(); };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button,label"); if (!e.target.closest("#ui-busca")) $("res").hidden = true; if (!b) return; const d = b.dataset;
-  if (d.modo || d.bando) { if (d.modo) E.modo = d.modo; else E.bando = d.bando; guarda(); if ($("selector").open) { pintaSeg(); pintaSelector(); if (!MAPA) return; } const abierto = $("selector").open; abre(E.mapa).then(() => { if (abierto) abreSelector(); }); }
+  if (d.modo || d.bando) { if (d.modo) E.modo = d.modo; else E.bando = d.bando; guarda(); if (guiaAbierta()) repinta(); else abre(E.mapa); }
+  else if (clicG(b, d)) return;
   else if (d.var) abre(d.var);
-  else if (d.abre) { if (MAPA?.slug === d.abre) $("selector").close(); else abre(d.abre); }
+  else if (d.abre) alMapa(MAPA?.slug === d.abre ? E.mapa : d.abre);
   else if (d.ir) abre(d.ir);
   else if (d.tab) { const p = $("panel"), movil = innerWidth <= 860; if (movil && p.classList.contains("abierto") && E.tab === d.tab) p.classList.remove("abierto"); else { E.tab = d.tab; p.classList.add("abierto"); selecciona(null); } guarda(); pintaSeg(); pintaCuerpo(true); }
   else if (d.pre) { E.preset = d.pre; E.capas = {}; sinFoco(); refresca(); pintaCuerpo(); }
@@ -1053,13 +1858,13 @@ document.addEventListener("click", (e) => {
   else if (d.cont) { for (const l of capas) if (l.g === "Contenedores") E.capas[l.id] = d.cont === "1"; refresca(); pintaCuerpo(); }
   else if (d.rel) reloj(d.rel === "ini" ? "ini" : +d.rel);
   else if (d.act) accion(d.act);
-  else if (b.id === "ui-mapa" || b.matches("#ui-movil .m")) abreSelector();
+  else if (b.id === "ui-mapa" || b.matches("#ui-movil .m")) location.hash = "#/";
   else if (b.matches("#ui-movil .r")) { E.tab = "raid"; $("panel").classList.add("abierto"); pintaSeg(); pintaCuerpo(true); }
   else if (b.id === "ui-asa") $("panel").classList.remove("abierto");
   else if (b.closest("#ui-foco")) sinFoco();
 });
 function accion(a) {
-  if (a === "menu") return abreSelector();
+  if (a === "menu") { location.hash = matchMedia("(max-width:860px)").matches ? "#/menu" : "#/"; return; }
   if (a === "yo") { T.colocar = !T.colocar; $("lienzo").classList.toggle("colocar", T.colocar); $("panel").classList.remove("abierto"); pintaCtl(); if (T.colocar) avisa("Toca el mapa donde estás."); }
   else if (a === "borrayo") { T.yo = null; pintaCuerpo(); lienzo.pinta(); }
   else if (a === "vigia") vigila();
@@ -1077,23 +1882,27 @@ document.addEventListener("input", (e) => {
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") elige(0); if (e.key === "Escape") { $("res").hidden = true; e.target.blur(); } });
 $("q").addEventListener("focus", (e) => busca(e.target.value));
 document.addEventListener("keydown", (e) => {
-  if (!map || $("selector").open || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.nodeName) && e.target.type !== "checkbox") return;
+  if (e.key === "/" && guiaAbierta() && !/INPUT|SELECT/.test(e.target.nodeName)) { e.preventDefault(); $("gq").focus(); }
+  if (!map || guiaAbierta() || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.nodeName) && e.target.type !== "checkbox") return;
   const k = e.key.toLowerCase(), pre = Object.keys(PRESETS)[+k - 1];
   if (pre) { E.preset = pre; E.capas = {}; sinFoco(); refresca(); pintaCuerpo(); }
-  else if (k === "/") { e.preventDefault(); $("q").focus(); } else if (k === "m") abreSelector(); else if (k === "p") accion("yo"); else if (k === "v" && GEO.svgPath && GEO.tilePath) accion("estilo"); else if (k === "0") encuadra();
+  else if (k === "/") { e.preventDefault(); $("q").focus(); } else if (k === "m") location.hash = "#/"; else if (k === "p") accion("yo"); else if (k === "v" && GEO.svgPath && GEO.tilePath) accion("estilo"); else if (k === "0") encuadra();
   else if (k === "escape") { if (T.colocar) accion("yo"); else if (T.sel) selecciona(null); else sinFoco(); }
   else if (k === "pageup" || k === "pagedown") { e.preventDefault(); const l = [...document.querySelectorAll("[data-planta]")].map((b) => +b.dataset.planta), i = l.indexOf(T.planta) + (k === "pageup" ? -1 : 1); if (l[i] !== undefined) cambiaPlanta(l[i]); }
 });
-$("selector").addEventListener("cancel", (e) => { if (!MAPA) e.preventDefault(); });
-addEventListener("hashchange", () => { const m = leeHash(); if (m) abre(m); });
+$("gq").addEventListener("keydown", (e) => { if (e.key === "Enter") $("gres").querySelector("a")?.click(); if (e.key === "Escape") { $("gres").hidden = true; e.target.blur(); } });
+$("gq").addEventListener("focus", (e) => buscaG(e.target.value));
+document.addEventListener("change", (e) => { if (e.target.matches("[data-idioma]")) { E.idioma = e.target.value; guarda(); location.reload(); } });
+addEventListener("hashchange", () => { lee(!pulsado); pulsado = false; });
 new ResizeObserver(() => map?.invalidateSize({ animate: false })).observe($("lienzo"));
 
 (async () => {
   document.querySelector("#ui-foco button").innerHTML = ico("cerrar"); $("busca").insertAdjacentHTML("afterbegin", ico("lupa"));
   try { const [i, o] = await Promise.all([json("data/index.json"), json("data/items.json")]); IDX = i; OBJ = o.items; OBJ.precios = o.prices; }
   catch { document.body.innerHTML = '<p style="padding:24px">No se han podido cargar los datos. Recarga la página; si la has abierto como archivo, súbela a un servidor o usa GitHub Pages.</p>'; return; }
-  const h = leeHash(); await document.fonts?.load("700 15px Bender").catch(() => {});
-  if (h || E.mapa) await abre(h || E.mapa); else abreSelector();
+  await document.fonts?.load("700 15px Bender").catch(() => {});
+  document.querySelectorAll("[data-idioma]").forEach((x) => (x.value = E.idioma)); document.querySelector("#ui-barramenu .mv").innerHTML = ico("capas"); $("gbusca").insertAdjacentHTML("afterbegin", ico("lupa"));
+  await ponIdioma(); await lee();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
 })();
 </script>

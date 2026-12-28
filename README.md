@@ -58,6 +58,6 @@ node scripts/build-data.mjs
 
 - Datos, geometría y teselas: [tarkov.dev](https://tarkov.dev) ([código MIT](https://github.com/the-hideout/tarkov-dev)).
 - Planos SVG: [Shebuka / tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), con los colores cambiados. Las miniaturas de `assets/mapas/` derivan de ellos y llevan la misma licencia. **No permite uso comercial ni usarlos en trampas.**
-- [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Sofia Sans (OFL).
+- [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Bender de Jovanny Lemonad (OFL).
 
 Proyecto de fans sin relación con Battlestate Games. Escape from Tarkov es una marca de Battlestate Games.

@@ -5,196 +5,243 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RAIDMAP</title>
 <meta name="description" content="Mapas interactivos de Escape from Tarkov para usar en plena raid: salidas, jefes, loot, llaves y misiones según modo de juego y bando.">
-<meta name="theme-color" content="#0f1d1b">
+<meta name="theme-color" content="#10110f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preload" href="assets/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/bender-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/leaflet.css">
 <style>
-@font-face{font-family:"Sofia Sans Condensed";src:url(assets/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-@font-face{font-family:"Sofia Sans";src:url(assets/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:Bender;src:url(assets/bender-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Bender;src:url(assets/bender-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   color-scheme:dark;
-  --suelo:#0a1413;--panel:#0f1d1b;--panel2:#172a27;--linea:#28413d;--tinta:#eaf0ea;--tenue:#9db2ac;
-  --coral:#ff6247;--pmc:#4fe08d;--scav:#ff9d3b;--ambos:#46d3e6;--transito:#d08bff;--oro:#f3cf57;--mision:#fff36b;
-  --cond:"Sofia Sans Condensed","Arial Narrow",sans-serif;--texto:"Sofia Sans",system-ui,sans-serif;
+  --suelo:#080908;--panel:#10110f;--panel2:#1c1d1a;--linea:#3a3b36;--filo:#5e5f57;--tinta:#d6d3c1;--tenue:#99978a;
+  --coral:#dc5540;--pmc:#a3cf52;--scav:#e0963f;--ambos:#7dbdcb;--transito:#b99ad6;--oro:#dcb950;--mision:#ece07a;
+  --cond:Bender,"Arial Narrow",sans-serif;--texto:Bender,system-ui,sans-serif;
+  --placa:#c9c6b4;--chapa:linear-gradient(#2c2d29,#1b1c19);--rejilla:repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 4px);
 }
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;border-radius:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--suelo);color:var(--tinta);font:16px/1.4 var(--texto);display:grid;grid-template-columns:360px 1fr}
+body{background:var(--suelo);color:var(--tinta);font:16px/1.35 var(--texto);display:grid;grid-template:minmax(0,1fr) 46px/376px 1fr}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
-:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
-svg.i{width:1.25em;height:1.25em;fill:currentColor;flex:none;display:block}
-h2{font:750 19px/1.1 var(--cond);margin:22px 0 8px;display:flex;align-items:baseline;gap:8px}
-h2 small{font:500 14px var(--texto);color:var(--tenue);margin-left:auto}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:1px}
+svg.i{width:1.2em;height:1.2em;fill:currentColor;flex:none;display:block}
+/* Cabecera de sección: la tira gris del equipo */
+h2{font:700 15px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;margin:18px -14px 8px;padding:0 14px;min-height:30px;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#2b2c28,#191a17);border-block:1px solid #000;box-shadow:inset 0 1px #ffffff12}
+h2 small{font:400 14px var(--texto);text-transform:none;letter-spacing:0;color:var(--tenue);margin-left:auto}
 p{margin:6px 0}a{color:inherit}
 .nota{color:var(--tenue);font-size:14px;line-height:1.35}
 [hidden]{display:none!important}
 
 /* ── Panel ─────────────────────────────── */
-#ui-panel{background:var(--panel);display:flex;flex-direction:column;height:100dvh;z-index:20;border-right:1px solid var(--linea)}
-#ui-cabeza{padding:14px 16px 12px;display:grid;gap:10px}
-#ui-mapa{display:flex;align-items:center;gap:8px;font:850 38px/.95 var(--cond);letter-spacing:-.01em;min-height:44px}
-#ui-mapa svg{width:28px;height:28px;color:var(--tenue);transition:transform .15s}
-#ui-mapa:hover svg{color:var(--tinta);transform:translateY(2px)}
-.seg{display:flex;background:var(--suelo);border-radius:9px;padding:3px}
-.seg button{flex:1;text-align:center;min-height:38px;border-radius:7px;font:650 17px var(--cond);color:var(--tenue);padding:0 6px;white-space:nowrap}
-.seg button:hover{color:var(--tinta)}
-.seg button[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
-.dos{display:grid;grid-template-columns:1.45fr 1fr;gap:8px}
-#ui-tabs{display:flex;border-block:1px solid var(--linea)}
-#ui-tabs button{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font:650 17px var(--cond);color:var(--tenue);box-shadow:inset 0 0 0 var(--coral)}
-#ui-tabs button:hover{color:var(--tinta)}
-#ui-tabs button[aria-selected=true]{color:var(--tinta);box-shadow:inset 0 -3px var(--coral)}
-#ui-cuerpo{overflow-y:auto;flex:1;padding:0 16px 24px;scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
-#ui-cuerpo>section>h2:first-child{margin-top:16px}
+#ui-panel{grid-area:1/1;background:var(--panel) url(assets/textura.webp);display:flex;flex-direction:column;min-height:0;z-index:20;border-right:1px solid #000;box-shadow:1px 0 var(--linea)}
+#ui-cabeza{padding:12px 14px;display:grid;gap:10px}
+#ui-mapa{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 30px/1 var(--cond);text-transform:uppercase;min-height:44px}
+#ui-mapa small{font:400 14px var(--cond);text-transform:none;color:var(--tenue);display:flex;align-items:center;gap:4px;white-space:nowrap}
+#ui-mapa:hover{color:#fff}#ui-mapa:hover small{color:var(--tinta)}
+.seg{display:flex;border:1px solid var(--linea);background:#0a0b0a}
+.seg button{flex:1;text-align:center;min-height:36px;font:700 16px var(--cond);color:var(--tenue);padding:0 6px;white-space:nowrap;border-left:1px solid var(--linea)}
+.seg button:first-child{border-left:0}
+.seg button:hover{color:var(--tinta);background:var(--panel2)}
+.seg button[aria-pressed=true]{background:var(--placa);color:#0b0b0a}
+.dos{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
+#ui-cuerpo{overflow-y:auto;flex:1;padding:0 14px 24px;border-top:1px solid #000;scrollbar-width:thin;scrollbar-color:var(--filo) #0a0b0a}
+#ui-cuerpo>section>h2:first-child{margin-top:0}
 #ui-asa{display:none}
 
-/* Reloj */
-#ui-reloj{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 0 12px;border-bottom:1px solid var(--linea)}
-#ui-tiempo{font:800 54px/.9 var(--cond);font-variant-numeric:tabular-nums}
+/* Barra inferior, como la del menú del juego */
+#ui-barramenu{grid-area:2/1/3/3;z-index:21;display:flex;align-items:stretch;background:linear-gradient(#22231f,#0d0e0c);border-top:1px solid var(--filo);box-shadow:0 -1px #000}
+#ui-barramenu button{display:flex;align-items:center;gap:8px;padding:0 18px;font:700 16px var(--cond);text-transform:uppercase;color:var(--tenue);border-right:1px solid #000;box-shadow:1px 0 #ffffff14;white-space:nowrap}
+#ui-barramenu button:hover{color:var(--tinta);background:#ffffff0d}
+#ui-barramenu button[aria-selected=true]{background:var(--placa);color:#0b0b0a}
+#ui-tabs{display:flex}
+#ui-version{margin-left:auto;align-self:center;padding:0 14px;color:var(--tenue);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Reloj y salidas, como el aviso de extracción (doble O) */
+#ui-reloj{margin:0 -14px;padding:0 14px 12px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:#0009}
+#ui-reloj .cinta{grid-column:1/-1;margin:0 -14px;padding:0 14px;min-height:30px;display:flex;align-items:center;font:700 15px/1 var(--cond);text-transform:uppercase;letter-spacing:.03em;background:linear-gradient(90deg,var(--bando),transparent);color:#0b0b0a}
+#ui-tiempo{font:700 52px/1 var(--cond);font-variant-numeric:tabular-nums}
 #ui-tiempo.corto{color:var(--coral)}
-#ui-reloj .botones{display:flex;gap:6px}
-.btn{min-height:44px;min-width:44px;padding:0 13px;border-radius:9px;background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;gap:7px;font:650 17px var(--cond)}
-.btn:hover{background:var(--linea)}
-.btn.fuerte{background:var(--coral);color:#230600}.btn.fuerte:hover{background:#ff7d66}
-.btn[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
+#ui-reloj .botones{display:flex;gap:4px}
+.btn{min-height:42px;min-width:42px;padding:0 12px;background:var(--chapa);border:1px solid #54554d;box-shadow:inset 0 1px #ffffff14,0 0 0 1px #000;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:700 15px var(--cond);text-align:center}
+.btn:hover,.btn[aria-pressed=true]{background:var(--placa);border-color:var(--placa);color:#0b0b0a}
+.btn.fuerte{border-color:var(--placa);text-transform:uppercase;font-size:17px;padding:0 16px}
 #ui-horas{grid-column:1/-1;color:var(--tenue);font-size:14px;font-variant-numeric:tabular-nums}
-#ui-horas b{color:var(--tinta);font-weight:600}
-#ui-barra{grid-column:1/-1;height:5px;border-radius:3px;background:var(--suelo);overflow:hidden}
-#ui-barra i{display:block;height:100%;background:var(--tinta);width:100%}
+#ui-horas b{color:var(--tinta)}
+#ui-barra{grid-column:1/-1;height:4px;background:#2a2b27}
+#ui-barra i{display:block;height:100%;background:var(--placa);width:100%}
 
 /* Listas */
-.lista{display:grid;gap:2px;margin:0 -8px}
-.fila{display:grid;grid-template-columns:26px 1fr auto;gap:2px 9px;align-items:center;padding:7px 8px;border-radius:9px;width:100%;min-height:44px}
-.fila:hover{background:var(--panel2)}
-.fila .n{font-weight:600;line-height:1.2}.fila .s{grid-column:2/-1;color:var(--tenue);font-size:14px;line-height:1.3}
-.fila .v{font:700 17px var(--cond);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;white-space:nowrap}
-.fila .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:var(--suelo);background:var(--c,var(--tinta))}
+.lista{display:grid;gap:1px;margin:0 -14px}
+.fila{display:grid;grid-template-columns:26px 1fr auto;gap:2px 10px;align-items:center;padding:6px 14px;width:100%;min-height:42px;background:#ffffff06}
+button.fila:hover,label.fila:hover{background:#ffffff17}
+.fila .n{line-height:1.2}.fila .s{grid-column:2/-1;color:var(--tenue);font-size:14px;line-height:1.3}
+.fila .v{font:700 16px var(--cond);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.fila .ic{width:26px;height:26px;display:grid;place-items:center;color:#0b0b0a;background:var(--c,var(--tinta))}
 .fila .ic svg{width:18px;height:18px}
-.fila img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--panel2);box-shadow:0 0 0 2px var(--coral)}
-.fila img.obj{border-radius:5px;box-shadow:none;object-fit:contain}
-.flecha{display:inline-block;transition:transform .2s}
-.capa{grid-template-columns:26px 1fr auto 40px;cursor:pointer}
+.fila img{width:26px;height:26px;object-fit:cover;background:#000;outline:1px solid var(--filo)}
+.fila img.obj{width:42px;height:42px;object-fit:contain;background:var(--f,#1a1b1a) var(--rejilla)}
+.fila:has(img.obj){grid-template-columns:42px 1fr auto}
+.fila.jefe{grid-template-columns:46px 1fr auto;align-items:start;padding-block:7px}
+.fila.jefe img,.fila.jefe .ic{width:46px;height:46px;grid-row:1/3;outline:1px solid var(--coral)}
+.fila.jefe .n{font-weight:700;text-transform:uppercase}.fila.jefe .v{color:var(--coral);font-size:18px}
+.fila.exfil{grid-template-columns:auto 1fr auto;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 5%,transparent))}
+.fila.exfil:hover{background:color-mix(in srgb,var(--c) 34%,transparent)}
+.fila.exfil .ex{font:700 14px/22px var(--cond);background:var(--c);color:#0b0b0a;padding:0 6px;min-width:68px;text-align:center;white-space:nowrap}
+.flecha{display:inline-block;margin-left:4px;transition:transform .2s;width:0;height:0;border:5px solid transparent;border-top:0;border-bottom:12px solid currentColor}
+.capa{grid-template-columns:26px 1fr auto 24px;cursor:pointer}
 .capa input{position:absolute;opacity:0;pointer-events:none}
-.capa .sw{width:40px;height:24px;border-radius:12px;background:var(--suelo);box-shadow:inset 0 0 0 1px var(--linea);position:relative}
-.capa .sw::after{content:"";position:absolute;inset:4px auto 4px 4px;width:16px;border-radius:50%;background:var(--tenue);transition:left .12s}
-.capa :checked~.sw{background:var(--tinta)}.capa :checked~.sw::after{left:20px;background:var(--suelo)}
+.capa .sw{width:22px;height:22px;border:1px solid var(--filo);background:#000;display:grid;place-items:center}
+.capa :checked~.sw::after{content:"";width:6px;height:12px;border:solid var(--tinta);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
 .capa :focus-visible~.sw{outline:2px solid var(--tinta);outline-offset:2px}
-.capa .v{color:var(--tenue)}
-.capa:has(input:not(:checked)) .ic,.capa:has(input:not(:checked)) img{opacity:.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:40px;padding:0 11px 0 8px;border-radius:9px;background:var(--panel2);display:inline-flex;align-items:center;gap:6px;font:600 16px var(--cond);color:var(--tenue)}
-.chip svg{color:var(--c)}.chip:hover{color:var(--tinta)}
-.chip[aria-pressed=true]{background:var(--linea);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--c,var(--tinta))}
-.chip b{font-weight:500;color:var(--tenue)}
-.campo{width:100%;min-height:44px;border-radius:9px;background:var(--suelo);border:1px solid var(--linea);padding:0 12px}
-input[type=range]{width:100%;accent-color:var(--oro);height:30px}
-.mis{border-radius:9px}.mis[open]{background:var(--panel2);margin-block:4px}
-.mis summary{list-style:none;display:grid;grid-template-columns:44px 1fr auto;align-items:center;min-height:48px;cursor:pointer;padding-right:10px;border-radius:9px}
-.mis summary::-webkit-details-marker{display:none}.mis summary:hover{background:var(--panel2)}
-.mis .sigue{width:44px;height:48px;display:grid;place-items:center;color:var(--linea)}
-.mis .sigue:hover{color:var(--tenue)}.mis .sigue[aria-pressed=true]{color:var(--mision)}
-.mis .cont{padding:0 12px 12px 44px;font-size:15px}.mis ul{margin:0 0 10px;padding-left:16px}.mis li{margin:5px 0}
-.enlace{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:3px;min-height:32px}
-#ui-pie{color:var(--tenue);font-size:13px;margin-top:28px;border-top:1px solid var(--linea);padding-top:12px}
+.capa .v{color:var(--tenue);font-weight:400}
+.capa:has(input:not(:checked)) .ic,.capa:has(input:not(:checked)) img{opacity:.4}.capa:has(input:not(:checked)) .n{color:var(--tenue)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.par .btn{flex:1 1 0;padding:0 6px;white-space:nowrap}
+.chip{min-height:38px;padding:0 10px 0 8px;background:#0a0b0a;border:1px solid var(--linea);display:inline-flex;align-items:center;gap:6px;font:400 15px var(--cond);color:var(--tenue)}
+.chip svg{color:var(--c);opacity:.6}.chip:hover{color:var(--tinta);border-color:var(--filo)}
+.chip[aria-pressed=true]{background:#2a2b27;color:var(--tinta);border-color:var(--c,var(--tinta))}.chip[aria-pressed=true] svg{opacity:1}
+.chip b{font-weight:400;color:var(--tenue)}
+.campo{width:100%;min-height:42px;background:#000;border:1px solid var(--linea);padding:0 12px}
+input:focus{outline:0;border-color:var(--placa)!important}
+::placeholder{color:var(--tenue);opacity:1}
+input[type=range]{width:100%;accent-color:var(--placa);height:30px}
+.mis{background:#ffffff06;margin:0 -14px 1px}.mis[open]{background:#ffffff0f}
+.mis summary{list-style:none;display:grid;grid-template-columns:46px 1fr auto;align-items:center;min-height:50px;cursor:pointer;padding-right:14px}
+.mis summary::-webkit-details-marker{display:none}.mis summary:hover{background:#ffffff14}
+.mis .sigue{width:46px;height:50px;display:grid;place-items:center;color:var(--filo)}
+.mis .sigue:hover{color:var(--tinta)}.mis .sigue[aria-pressed=true]{color:var(--mision)}
+.mis .cont{padding:4px 14px 12px 46px;font-size:15px}.mis ul{margin:0 0 10px;padding-left:16px;list-style:square}.mis li{margin:5px 0}
+.enlace{display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:3px;min-height:30px}
+#ui-pie{color:var(--tenue);font-size:13px;margin-top:20px;border-top:1px solid var(--linea);padding-top:12px}
+
+/* Casillas de inventario */
+.celdas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:8px}
+.celda{position:relative;aspect-ratio:1;background:var(--f) var(--rejilla);display:grid;place-items:center;overflow:hidden}
+.celda:hover{box-shadow:inset 0 0 0 1px var(--placa);background-color:color-mix(in srgb,var(--f) 80%,#fff)}
+.celda img{width:100%;height:100%;object-fit:contain}
+.celda i,.celda b{position:absolute;right:4px;font:400 13px/1.1 var(--cond);text-shadow:0 0 3px #000,0 1px 2px #000;max-width:calc(100% - 8px);overflow:hidden;white-space:nowrap}
+.celda i{top:4px}.celda b{bottom:4px;font-weight:700}
 
 /* ── Mapa ──────────────────────────────── */
-#ui-zona{position:relative;height:100dvh;overflow:hidden;background:var(--suelo)}
-#ui-lienzo{position:absolute;inset:0;background:var(--suelo);font:inherit;z-index:0}
+#ui-zona{grid-area:1/2;position:relative;overflow:hidden;background:var(--suelo)}
+#ui-lienzo{position:absolute;inset:0;background:var(--suelo) url(assets/textura.webp);font:inherit;z-index:0}
 #ui-lienzo.colocar{cursor:crosshair}
 #ui-lienzo canvas{pointer-events:none}
 #ui-arriba{position:absolute;inset:12px 12px auto 12px;z-index:5;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
 #ui-arriba>*{pointer-events:auto}
 #ui-busca{position:relative;flex:0 1 340px}
-#ui-busca input{width:100%;height:46px;border-radius:11px;border:1px solid var(--linea);background:var(--panel);padding:0 40px 0 42px}
-#ui-busca>svg{position:absolute;left:12px;top:13px;color:var(--tenue)}
-#ui-busca kbd{position:absolute;right:11px;top:12px;font:600 14px/22px var(--texto);color:var(--tenue);border:1px solid var(--linea);border-radius:5px;padding:0 7px}
+#ui-busca input{width:100%;height:42px;border:1px solid var(--filo);background:#0b0c0bf2;padding:0 40px 0 40px}
+#ui-busca>svg{position:absolute;left:12px;top:12px;color:var(--tenue)}
+#ui-busca kbd{position:absolute;right:10px;top:10px;font:400 14px/20px var(--texto);color:var(--tenue);border:1px solid var(--linea);padding:0 7px}
 #ui-busca input:focus~kbd{display:none}
-#ui-res{position:absolute;top:52px;left:0;right:0;background:var(--panel);border:1px solid var(--linea);border-radius:11px;padding:6px 14px;max-height:min(60dvh,460px);overflow:auto}
-#ui-pre{display:flex;gap:4px;background:var(--panel);border:1px solid var(--linea);border-radius:11px;padding:3px}
-#ui-pre button{min-height:38px;padding:0 12px;border-radius:8px;font:650 17px var(--cond);color:var(--tenue);white-space:nowrap}
-#ui-pre button:hover{color:var(--tinta)}#ui-pre button[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
-#ui-foco{position:absolute;top:68px;left:12px;z-index:4;background:var(--tinta);color:var(--suelo);border-radius:10px;display:flex;align-items:center;gap:8px;font-weight:600;padding-left:14px;max-width:calc(100% - 90px)}
-#ui-foco button{width:44px;height:44px;display:grid;place-items:center}
-#ui-der{position:absolute;right:12px;top:72px;bottom:12px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#ui-res{position:absolute;top:42px;left:0;right:0;background:#0f100ef7;border:1px solid var(--filo);border-top:0;padding:0 14px;max-height:min(60dvh,460px);overflow:auto;scrollbar-width:thin}
+#ui-pre{display:flex;background:#0b0c0bf2;border:1px solid var(--filo)}
+#ui-pre button{min-height:40px;padding:0 14px;font:700 15px var(--cond);color:var(--tenue);white-space:nowrap;border-left:1px solid var(--linea)}
+#ui-pre button:first-child{border-left:0}
+#ui-pre button:hover{color:var(--tinta);background:var(--panel2)}#ui-pre button[aria-pressed=true]{background:var(--placa);color:#0b0b0a}
+#ui-foco{position:absolute;top:62px;left:12px;z-index:4;background:var(--placa);color:#0b0b0a;display:flex;align-items:center;gap:6px;font-weight:700;padding-left:12px;max-width:calc(100% - 90px)}
+#ui-foco button{width:42px;height:40px;display:grid;place-items:center}
+#ui-der{position:absolute;right:12px;top:12px;bottom:12px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 #ui-der>*{pointer-events:auto}
-.pila{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--linea);border-radius:11px;padding:3px;overflow:auto;scrollbar-width:none}
-.pila button{min-height:40px;min-width:42px;padding:0 11px;border-radius:8px;font:650 16px var(--cond);color:var(--tenue);display:flex;align-items:center;justify-content:center;flex:none}
-.pila button:hover{color:var(--tinta)}.pila button[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
+.pila{position:relative;display:flex;flex-direction:column;background:#0b0c0bf2;border:1px solid var(--filo);overflow:auto;scrollbar-width:none}
+.pila button{min-height:38px;min-width:42px;padding:0 12px;font:700 15px var(--cond);color:var(--tenue);display:flex;align-items:center;justify-content:center;flex:none;border-top:1px solid var(--linea)}
+.pila button:first-child{border-top:0}
+.pila button:hover{color:var(--tinta);background:var(--panel2)}.pila button[aria-pressed=true]{background:var(--placa);color:#0b0b0a}
 #ui-ctl{margin-top:auto;flex:none}
-#ui-aviso{position:absolute;left:50%;top:72px;transform:translateX(-50%);background:var(--tinta);color:var(--suelo);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:min(92%,460px);text-align:center}
-#ui-globo{position:absolute;z-index:6;pointer-events:none;background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:4px 9px;font-size:14px;font-weight:600;max-width:260px}
-#ui-ficha{position:absolute;left:12px;bottom:12px;width:min(370px,calc(100% - 90px));max-height:min(56%,480px);overflow:auto;background:var(--panel);border:1px solid var(--linea);border-radius:13px;z-index:7;padding:14px 16px 16px;box-shadow:0 12px 40px #0009;scrollbar-width:thin}
-#ui-ficha h3{font:750 23px/1.05 var(--cond);margin:0 40px 4px 0}
-#ui-ficha .x{position:absolute;right:6px;top:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--tenue)}
-#ui-ficha .tipo{color:var(--tenue);font-size:14px;margin:0 40px 2px 0}
-#ui-ficha .datos{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}
-#ui-ficha .datos div{font:750 21px/1 var(--cond)}#ui-ficha .datos small{display:block;font:500 13px/1.3 var(--texto);color:var(--tenue)}
-#ui-ficha .otros{border-top:1px solid var(--linea);margin-top:12px;padding-top:10px}
+#ui-aviso{position:absolute;left:50%;top:72px;transform:translateX(-50%);background:#0b0c0bf5;border:1px solid var(--placa);padding:11px 18px;z-index:9;max-width:min(92%,460px);text-align:center}
+#ui-globo{position:absolute;z-index:6;pointer-events:none;background:#0b0c0bf5;border:1px solid var(--filo);padding:4px 9px;font-size:14px;max-width:260px}
+/* Ficha: ventana de «Inspeccionar» */
+#ui-ficha{position:absolute;left:12px;bottom:12px;width:min(384px,calc(100% - 90px));max-height:min(60%,520px);overflow:auto;background:var(--panel) url(assets/textura.webp);border:1px solid var(--filo);z-index:7;padding:0 14px 14px;box-shadow:0 0 0 1px #000,0 10px 30px #000c;scrollbar-width:thin;scrollbar-color:var(--filo) #0a0b0a}
+#ui-ficha h3{position:sticky;top:0;z-index:2;font:700 17px/1.15 var(--cond);margin:0 -14px;padding:10px 52px 9px 14px;background:linear-gradient(#34352f,#22231f);border-bottom:1px solid #000}
+#ui-ficha .x{position:sticky;float:right;top:0;z-index:3;width:44px;height:38px;margin:0 -14px 0 0;display:grid;place-items:center;color:var(--tenue)}
+#ui-ficha .x:hover{background:#8a2419;color:#fff}
+#ui-ficha .tipo{font-size:15px;margin:10px 0 2px}
+#ui-ficha .datos{margin:8px 0;border:1px solid #000;background:#0006}
+#ui-ficha .datos div{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:30px;padding:3px 10px;font-weight:700;border-top:1px solid #ffffff0f}
+#ui-ficha .datos div:first-child{border-top:0}
+#ui-ficha .datos small{order:-1;font:400 15px/1.2 var(--texto);color:var(--tenue)}#ui-ficha .datos small::first-letter{text-transform:uppercase}
+#ui-ficha .otros{margin-top:12px}
 #ui-movil{display:none}
 
 /* Plano: paleta propia sobre las clases del SVG de Shebuka */
-.plano .land{fill:#23403b}.plano .trees{fill:#1a322d}.plano .water{fill:#2c5f7c}.plano .cement{fill:#7c8984}
-.plano .tarmac{fill:#56645f}.plano .gravel{fill:#6f6350}.plano .rock{fill:#5f6b5e}.plano .wood{fill:#6b4a2a}
-.plano .building{fill:#0c1514;stroke:#8fa39c;stroke-width:.35}.plano .floor{fill:#8a9690}.plano .locked{fill:#33433f}
-.plano .map_border{fill:none;stroke:#0a1413;stroke-width:2}.plano .fence{fill:none;stroke:#a9bdb4;stroke-width:.7;opacity:.6}
-.plano .road_tarmac{fill:none;stroke:#77857f}.plano .road_gravel{fill:none;stroke:#7d6c50}
+.plano .land{fill:#3b3d33}.plano .trees{fill:#2b3026}.plano .water{fill:#34505f}.plano .cement{fill:#7d7b70}
+.plano .tarmac{fill:#55544d}.plano .gravel{fill:#665b48}.plano .rock{fill:#5b594f}.plano .wood{fill:#61482f}
+.plano .building{fill:#0d0d0c;stroke:#979483;stroke-width:.35}.plano .floor{fill:#8f8c7f}.plano .locked{fill:#3b3a34}
+.plano .map_border{fill:none;stroke:#080908;stroke-width:2}.plano .fence{fill:none;stroke:#b5b19f;stroke-width:.7;opacity:.5}
+.plano .road_tarmac{fill:none;stroke:#73716a}.plano .road_gravel{fill:none;stroke:#73654c}
 .plano .road_small{stroke-width:5}.plano .road_medium{stroke-width:8}.plano .road_large{stroke-width:12}
-.plano .railroad{fill:none;stroke:#b3694c;stroke-dasharray:6;stroke-width:3}
-.plano .powerline{fill:none;stroke:#cdb65a;stroke-width:1.4;stroke-dasharray:6,6;opacity:.6}
+.plano .railroad{fill:none;stroke:#8f6148;stroke-dasharray:6;stroke-width:3}
+.plano .powerline{fill:none;stroke:#a8965a;stroke-width:1.4;stroke-dasharray:6,6;opacity:.5}
 .plano .danger,.plano .danger_small,.plano .task{display:none}
-.plano .stairs{fill:#e9ddb0}.plano .wall{fill:none;stroke:#000;stroke-width:.2}.plano .structure{fill:#3c4a46}
-.plano .misc{fill:#7c8984}.plano .chopper{fill:#0c1514}.plano .plane{fill:#dfe7e1}
+.plano .stairs{fill:#d8cba0}.plano .wall{fill:none;stroke:#000;stroke-width:.2}.plano .structure{fill:#403f39}
+.plano .misc{fill:#7d7b70}.plano .chopper{fill:#0d0d0c}.plano .plane{fill:#d6d3c1}
 .plano .fuera{display:none}.plano .apagado{opacity:.48}
 .leaflet-tile-pane .apagado{opacity:.45!important}
 
-/* ── Selector de mapa ──────────────────── */
-#ui-selector{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:var(--suelo);color:var(--tinta);overflow:auto}
-#ui-selector .marco{max-width:1320px;margin:auto;padding:clamp(18px,3vw,40px) max(16px,4vw) 60px}
-#ui-selector header{display:grid;grid-template-columns:1fr minmax(280px,430px);gap:16px 32px;align-items:end;margin-bottom:22px}
-#ui-selector h1{font:900 clamp(44px,7vw,84px)/.85 var(--cond);margin:0;letter-spacing:-.02em}
-#ui-selector header p{margin:12px 0 0;color:var(--tenue);max-width:52ch}
-#ui-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.mapa{position:relative;aspect-ratio:16/10;border-radius:13px;overflow:hidden;background:var(--panel2) center/cover;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
-.mapa::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a141300 25%,#0a1413e8 82%);z-index:-1}
-.mapa:hover,.mapa:focus-visible{outline:3px solid var(--tinta);outline-offset:0}
-.mapa .t{padding:12px 14px}
-.mapa strong{font:850 30px/.95 var(--cond);display:block}
-.mapa span{font-size:14px;color:#c9d6d0;display:block;margin-top:4px}
-.mapa .jefes{color:var(--tinta)}
-.mapa em{position:absolute;top:10px;left:10px;font:650 15px var(--cond);background:var(--coral);color:#230600;border-radius:7px;padding:4px 9px}
+/* ── Menú principal ────────────────────── */
+#ui-selector{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:radial-gradient(120% 90% at 65% 35%,transparent 30%,#000c),#10110f url(assets/textura.webp);color:var(--tinta);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--filo) #0a0b0a}
+#ui-selector .marco{display:grid;grid-template-columns:300px 1fr;gap:0 40px;max-width:1500px;min-height:100%;margin:auto;padding:36px 36px 24px}
+#ui-selector header{position:sticky;top:36px;align-self:start;display:grid;gap:26px}
+#ui-selector .marco:focus{outline:0}
+#ui-selector .lados{display:grid;gap:22px}
+#ui-selector h1{font:700 52px/1 var(--cond);margin:0;letter-spacing:.02em}
+#ui-selector header p{margin:8px 0 0;color:var(--tenue);max-width:34ch}
+#ui-selector h2{background:none;border:0;box-shadow:none;margin:0 0 6px;padding:0;min-height:0;font-weight:400;color:var(--tenue);text-transform:none;letter-spacing:0;font-size:16px}
+#ui-selector .seg{flex-direction:column;border:0;background:none}
+#ui-selector .seg button{flex:none;text-align:left;border:0;font-size:27px;min-height:44px;padding:0 14px;text-transform:uppercase;color:var(--tenue)}
+#ui-selector .seg button:hover{color:var(--tinta);background:#ffffff0d}
+#ui-selector .seg button[aria-pressed=true]{color:#0b0b0a;background:linear-gradient(90deg,var(--placa) 55%,#c9c6b400)}
+#ui-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;align-content:start}
+.mapa{position:relative;display:flex;flex-direction:column;background:#0b0c0b;border:1px solid var(--linea)}
+.mapa .foto{aspect-ratio:16/9;background:#0b0c0b center/cover;filter:saturate(.75);opacity:.8;border-bottom:1px solid #000}
+.mapa:hover,.mapa:focus-visible{outline:1px solid var(--placa);outline-offset:0;border-color:var(--placa)}
+.mapa:hover .foto,.mapa:focus-visible .foto{opacity:1;filter:none}
+.mapa .t{display:flex;flex-direction:column;flex:1}
+.mapa strong{font:700 18px/1.1 var(--cond);text-transform:uppercase;padding:9px 10px;background:linear-gradient(#2b2c28,#1d1e1b)}
+.mapa:hover strong,.mapa:focus-visible strong{background:var(--placa);color:#0b0b0a}
+.mapa span{font-size:14px;color:var(--tenue);padding:7px 10px 0;line-height:1.3}
+.mapa .jefes{color:var(--tinta);padding:3px 10px 10px}
+.mapa em{position:absolute;top:0;left:0;font:700 14px/24px var(--cond);background:#8a2419;color:#fff;padding:0 8px}
 
 /* ── Móvil ─────────────────────────────── */
 @media(max-width:860px){
+  :root{--pie:calc(58px + env(safe-area-inset-bottom))}
   body{display:block}
-  #ui-zona{position:fixed;inset:0 0 calc(58px + env(safe-area-inset-bottom));height:auto}
-  #ui-panel{position:fixed;inset:auto 0 0;height:auto;max-height:78dvh;border:0;border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom);flex-direction:column-reverse}
-  #ui-cabeza,#ui-cuerpo{display:none}
-  #ui-panel.abierto #ui-cuerpo{display:block}
-  #ui-panel.abierto{border-radius:16px 16px 0 0}
-  #ui-asa{display:none}
-  #ui-panel.abierto #ui-asa{display:grid;place-items:center;min-height:30px;width:100%;order:9}
-  #ui-asa i{width:44px;height:5px;border-radius:3px;background:var(--linea)}
-  #ui-tabs{flex:none;border-bottom:0}#ui-tabs button{flex-direction:column;gap:1px;min-height:58px;font-size:14px}
-  #ui-movil{display:flex;align-items:center;gap:10px;position:absolute;inset:10px 10px auto;z-index:6;height:50px;background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:0 6px 0 14px}
-  #ui-movil .m{flex:1;display:flex;align-items:center;gap:8px;min-height:48px}
-  #ui-movil strong{font:850 23px/1 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #ui-movil .modo{color:var(--tenue);font:600 15px var(--cond);white-space:nowrap}
-  #ui-movil .r{font:800 23px var(--cond);font-variant-numeric:tabular-nums;padding:0 8px}
+  #ui-zona{position:fixed;inset:0 0 var(--pie)}
+  #ui-barramenu{position:fixed;inset:auto 0 0;height:var(--pie);padding-bottom:env(safe-area-inset-bottom)}
+  #ui-barramenu [data-act=menu],#ui-version{display:none}
+  #ui-tabs{flex:1}#ui-barramenu #ui-tabs button{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:0;font-size:13px}
+  #ui-panel:not(.abierto)+#ui-barramenu [aria-selected=true]{background:none;color:var(--tenue)}
+  #ui-panel{position:fixed;inset:auto 0 var(--pie);max-height:min(72dvh,calc(100dvh - 130px));border:0;border-top:1px solid var(--placa);box-shadow:0 -1px #000,0 -14px 30px #000a;display:none}
+  #ui-panel.abierto{display:flex}
+  #ui-cabeza{display:none}
+  #ui-asa{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;width:100%;font:700 15px var(--cond);background:var(--chapa);border-top:1px solid var(--linea);color:var(--tenue)}
+  #ui-movil{display:flex;align-items:center;gap:10px;position:absolute;inset:0 0 auto;z-index:6;height:50px;background:linear-gradient(#22231f,#10110f);border-bottom:1px solid var(--filo);padding:0 4px 0 12px}
+  #ui-movil .m{flex:1;display:flex;align-items:center;gap:10px;min-height:48px}
+  #ui-movil strong{font:700 20px/1 var(--cond);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ui-movil .modo{color:var(--tenue);font:400 14px var(--cond);white-space:nowrap}
+  #ui-movil .r{font:700 22px var(--cond);font-variant-numeric:tabular-nums;padding:0 8px}
   #ui-movil .r.corto{color:var(--coral)}
-  #ui-arriba{top:68px;left:10px;right:10px;flex-direction:column}
+  #ui-arriba{top:58px;left:8px;right:8px;flex-direction:column;gap:6px}
   #ui-busca{width:100%;flex:none}#ui-busca kbd{display:none}
-  #ui-pre{max-width:100%;overflow-x:auto;scrollbar-width:none}#ui-pre button{min-height:38px;padding:0 11px}
-  #ui-foco{top:172px;left:10px}#ui-aviso{top:172px}
-  #ui-der{top:172px;left:10px;right:10px;bottom:10px}
+  #ui-pre{width:100%}#ui-pre button{flex:1;text-align:center;min-height:38px;padding:0 4px}
+  #ui-foco{top:154px;left:8px}#ui-aviso{top:154px}
+  #ui-der{top:154px;left:8px;right:8px;bottom:8px}
   #ui-plantas{position:absolute;left:0;bottom:0;max-height:min(210px,55%)}
-  #ui-ficha{left:0;right:0;bottom:0;width:100%;max-height:52%;border-radius:16px 16px 0 0;border-width:1px 0 0}
-  #ui-selector header{grid-template-columns:1fr}
+  #ui-ficha{left:0;right:0;bottom:0;width:100%;max-height:52%;border-width:1px 0 0;border-color:var(--placa)}
+  #ui-selector .marco{display:block;padding:18px 12px 24px}
+  #ui-selector header{position:static;gap:14px;margin-bottom:16px}
+  #ui-selector h1{font-size:40px}#ui-selector header p{max-width:none;margin-top:4px}
+  #ui-selector h2{display:none}
+  #ui-selector .seg{flex-direction:row;border:1px solid var(--linea);background:#0a0b0a}
+  #ui-selector .seg button{flex:1;text-align:center;font-size:18px;padding:0 4px;border-left:1px solid var(--linea)}#ui-selector .seg button:first-child{border-left:0}
+  #ui-selector .seg button[aria-pressed=true]{background:var(--placa)}
+  #ui-selector .lados{gap:8px}
   #ui-rejilla{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
-  .mapa{aspect-ratio:1}.mapa .t{padding:10px}.mapa strong{font-size:23px}.mapa span{font-size:13px;line-height:1.25}
+  .mapa strong{font-size:16px;padding:8px}.mapa span{font-size:13px;padding:6px 8px 0}.mapa .jefes{padding:2px 8px 8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -210,10 +257,15 @@ input[type=range]{width:100%;accent-color:var(--oro);height:30px}
     </div>
     <div class="seg" id="ui-variante" role="group" aria-label="Versión del mapa"></div>
   </div>
-  <div id="ui-tabs" role="tablist"></div>
   <div id="ui-cuerpo"></div>
-  <button id="ui-asa" aria-label="Cerrar panel"><i></i></button>
+  <button id="ui-asa">Volver al mapa</button>
 </aside>
+
+<nav id="ui-barramenu" aria-label="Menú">
+  <button data-act="menu" title="Elegir mapa (M)">Menú principal</button>
+  <div id="ui-tabs" role="tablist"></div>
+  <div id="ui-version"></div>
+</nav>
 
 <main id="ui-zona">
   <div id="ui-lienzo"></div>
@@ -232,13 +284,13 @@ input[type=range]{width:100%;accent-color:var(--oro);height:30px}
   <div id="ui-ficha" hidden></div>
 </main>
 
-<dialog id="ui-selector" aria-label="Elegir mapa"><div class="marco">
+<dialog id="ui-selector" aria-label="Elegir mapa"><div class="marco" tabindex="-1" autofocus>
   <header>
-    <div><h1>RAIDMAP</h1><p>Elige modo, bando y mapa. Los jefes, las salidas y las misiones cambian con cada combinación.</p></div>
-    <div style="display:grid;gap:8px"><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div><div class="seg" data-seg="bando" role="group" aria-label="Bando"></div></div>
+    <div><h1>RAIDMAP</h1><p>Elige modo, bando y localización.</p></div>
+    <div class="lados"><div><h2>Modo de juego</h2><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div></div><div><h2>Bando</h2><div class="seg" data-seg="bando" role="group" aria-label="Bando"></div></div></div>
   </header>
-  <div id="ui-rejilla"></div>
-  <p class="nota" style="margin-top:20px">Datos de <a href="https://tarkov.dev">tarkov.dev</a>. Proyecto de fans sin relación con Battlestate Games.</p>
+  <div><div id="ui-rejilla"></div>
+  <p class="nota" style="margin-top:16px">Datos de <a href="https://tarkov.dev">tarkov.dev</a>. Proyecto de fans sin relación con Battlestate Games.</p></div>
 </div></dialog>
 
 <script src="assets/leaflet.js"></script>
@@ -309,16 +361,16 @@ const haceRato = (t) => { const m = Math.max(0, (Date.now() - t) / 6e4); return 
 const MODOS = { pvp: "PvP", pve: "PvE", season: "Season" };
 const BANDOS = { pmc: "PMC", scav: "Scav" };
 const CONT = {
-  "safe": ["safe", "#f3cf57"], "bank-safe": ["safe", "#f3cf57"], "cash-register": ["caja", "#f3cf57"], "bank-cash-register": ["caja", "#f3cf57"], "shturmans-stash": ["cofre", "#f3cf57"],
-  "weapon-box": ["arma", "#ff8a73"], "wooden-ammo-box": ["balas", "#ff8a73"], "grenade-box": ["bomba", "#ff8a73"],
-  "pc-block": ["pc", "#7fc4ff"], "toolbox": ["herramientas", "#7fc4ff"], "technical-supply-crate": ["paquete", "#7fc4ff"],
-  "medbag": ["medico", "#ff9fc4"], "medcase": ["medico", "#ff9fc4"], "medical-supply-crate": ["medico", "#ff9fc4"],
-  "ground-cache": ["pala", "#c7e07a"], "buried-barrel-cache": ["barril", "#c7e07a"],
-  "ration-supply-crate": ["comida", "#d3c3a8"], "duffle-bag": ["bolsa", "#d3c3a8"], "jacket": ["ropa", "#d3c3a8"], "drawer": ["cajon", "#d3c3a8"],
-  "plastic-suitcase": ["maleta", "#d3c3a8"], "wooden-crate": ["paquete", "#d3c3a8"],
+  "safe": ["safe", "#dcb950"], "bank-safe": ["safe", "#dcb950"], "cash-register": ["caja", "#dcb950"], "bank-cash-register": ["caja", "#dcb950"], "shturmans-stash": ["cofre", "#dcb950"],
+  "weapon-box": ["arma", "#d98a6a"], "wooden-ammo-box": ["balas", "#d98a6a"], "grenade-box": ["bomba", "#d98a6a"],
+  "pc-block": ["pc", "#8fb4c9"], "toolbox": ["herramientas", "#8fb4c9"], "technical-supply-crate": ["paquete", "#8fb4c9"],
+  "medbag": ["medico", "#cf9aa6"], "medcase": ["medico", "#cf9aa6"], "medical-supply-crate": ["medico", "#cf9aa6"],
+  "ground-cache": ["pala", "#b3bd78"], "buried-barrel-cache": ["barril", "#b3bd78"],
+  "ration-supply-crate": ["comida", "#b8ac92"], "duffle-bag": ["bolsa", "#b8ac92"], "jacket": ["ropa", "#b8ac92"], "drawer": ["cajon", "#b8ac92"],
+  "plastic-suitcase": ["maleta", "#b8ac92"], "wooden-crate": ["paquete", "#b8ac92"],
 };
 const ordenCont = (s) => { const i = Object.keys(CONT).indexOf(s); return i < 0 ? 99 : i; };
-const CONT_CUERPO = ["cuerpo", "#d3c3a8"];
+const CONT_CUERPO = ["cuerpo", "#b8ac92"];
 const PELIGRO = { minefield: "Campo de minas", sniper: "Zona de francotiradores", hazard: "Zona peligrosa" };
 const CERRADURA = { door: "Puerta", container: "Caja con llave", trunk: "Vehículo" };
 const PRESETS = {
@@ -327,7 +379,8 @@ const PRESETS = {
   loot: ["Loot", (l) => /^(loose|c:|lock|salida$|lugares)/.test(l)],
   todo: ["Todo", () => true],
 };
-const nivelValor = (v) => (v >= 150000 ? ["#f3cf57", 3] : v >= 75000 ? ["#c79bff", 2] : v >= 30000 ? ["#6fb7ff", 1] : ["#a9b8b2", 0]);
+const fondo = (v) => ["#1b1c1b", "#1a3543", "#3b2344", "#4d4822"][nivelValor(v)[1]];
+const nivelValor = (v) => (v >= 150000 ? ["#dcb950", 3] : v >= 75000 ? ["#b58ad0", 2] : v >= 30000 ? ["#6fa3c4", 1] : ["#a3a294", 0]);
 
 /* ── Estado ──────────────────────────────────────────────── */
 const guardado = (() => { try { return JSON.parse(localStorage.getItem("raidmap") || "{}"); } catch { return {}; } })();
@@ -445,10 +498,10 @@ function construye() {
 
   // Peligros
   if (D.hazards.length) {
-    const l = capa("minas", "Minas y francotiradores del borde", "Peligros", "mina", "#ff3b30");
+    const l = capa("minas", "Minas y francotiradores del borde", "Peligros", "mina", "#c8402f");
     for (const [tipo, ...z] of D.hazards) pon(l, { t: "peligro", n: PELIGRO[tipo] || PELIGRO.hazard, icono: tipo === "minefield" ? "mina" : tipo === "sniper" ? "mira" : "alerta", prio: 1, ...zona(z) });
   }
-  if (D.mortar.length) { const l = capa("mortero", "Zonas de mortero", "Peligros", "bomba", "#ff8a73"); for (const z of D.mortar) pon(l, { t: "mortero", n: "Zona de mortero", prio: 1, libre: true, ...zona(z) }); }
+  if (D.mortar.length) { const l = capa("mortero", "Zonas de mortero", "Peligros", "bomba", "#d98a6a"); for (const z of D.mortar) pon(l, { t: "mortero", n: "Zona de mortero", prio: 1, libre: true, ...zona(z) }); }
 
   // Misiones
   const lq = capa("quest", "Objetivos de misión", "Misiones", "bandera", COLOR.mision);
@@ -513,7 +566,7 @@ const Lienzo = L.Renderer.extend({
       if (m.t === "rotulo") { this.rotulo(g, m, p, mpp, textos); continue; }
       const r = this[{ salida: "salida", transito: "salida", boss: "boss", punto: "puntito", spawn: "spawn", loot: "loot" }[m.t] || "glifo"](g, m, p, mpp, textos);
       if (r) this.hits.push({ m, x: r.x ?? p.x, y: r.y ?? p.y, r: r.r, aqui });
-      if (m === T.sel) { g.globalAlpha = 1; g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.beginPath(); g.arc(r?.x ?? p.x, r?.y ?? p.y, (r?.r || 8) + 5, 0, TAU); g.stroke(); }
+      if (m === T.sel) { g.globalAlpha = 1; g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.beginPath(); { const q = (r?.r || 8) + 4, X = r?.x ?? p.x, Y = r?.y ?? p.y; g.rect(X - q, Y - q, q * 2, q * 2); } g.stroke(); }
     }
     this.yo(g);
     // rótulos al final, por prioridad y sin pisarse
@@ -547,7 +600,7 @@ const Lienzo = L.Renderer.extend({
     const cerca = mpp < 0.17;
     if (!cerca) { const r = 2.4 + m.nivel * 0.9; g.save(); g.translate(p.x, p.y); g.rotate(Math.PI / 4); g.fillStyle = m.color; g.strokeStyle = COLOR.suelo; g.lineWidth = 1; g.fillRect(-r, -r, r * 2, r * 2); g.strokeRect(-r, -r, r * 2, r * 2); g.restore(); return { r: r + 2 }; }
     const f = m.items.length === 1 && mpp < 0.1 ? foto(objeto(m.items[0]).img) : null, r = mpp < 0.1 ? 11 : 7.5;
-    g.beginPath(); g.roundRect(p.x - r, p.y - r, r * 2, r * 2, 5); g.fillStyle = f ? "#0c1615" : m.color; g.fill(); g.strokeStyle = f ? m.color : COLOR.suelo; g.lineWidth = f ? 2 : 1.5; g.stroke();
+    g.beginPath(); g.rect(p.x - r, p.y - r, r * 2, r * 2); g.fillStyle = f ? "#141513" : m.color; g.fill(); g.strokeStyle = f ? m.color : COLOR.suelo; g.lineWidth = f ? 2 : 1.5; g.stroke();
     if (f) g.drawImage(f, p.x - 9, p.y - 9, 18, 18); else this.dibujo(g, "gema", p.x, p.y, r * 1.45, COLOR.suelo);
     return { r: r + 1 };
   },
@@ -555,24 +608,25 @@ const Lienzo = L.Renderer.extend({
     const grande = m.prio >= 5 || T.foco, umbral = m.t === "peligro" || m.t === "mortero" ? 0.7 : m.prio >= 4 ? 0.4 : 0.2;
     if (!grande && mpp > umbral) { if (m.t === "peligro" || m.t === "mortero") return null; g.fillStyle = m.color; g.strokeStyle = COLOR.suelo; g.lineWidth = 0.8; const r = m.prio >= 4 ? 3 : 2.2; g.fillRect(p.x - r, p.y - r, r * 2, r * 2); g.strokeRect(p.x - r, p.y - r, r * 2, r * 2); return { r: 5 }; }
     const r = mpp > 1 ? 8 : 10;
-    if (m.t === "quest") { this.disco(g, p, r, m.color); } else { g.beginPath(); g.roundRect(p.x - r, p.y - r, r * 2, r * 2, 5); g.fillStyle = m.color; g.fill(); g.strokeStyle = COLOR.suelo; g.lineWidth = 1.5; g.stroke(); }
+    if (m.t === "quest") { this.disco(g, p, r, m.color); } else { g.beginPath(); g.rect(p.x - r, p.y - r, r * 2, r * 2); g.fillStyle = m.color; g.fill(); g.strokeStyle = COLOR.suelo; g.lineWidth = 1.5; g.stroke(); }
     this.dibujo(g, m.icono, p.x, p.y, r * 1.55, COLOR.suelo);
     if (m.rotulo && mpp < 1.4) textos.push({ s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: COLOR.tinta, a: g.globalAlpha });
     return { r: r + 1 };
   },
   salida(g, m, p, mpp, textos) {
-    const r = m.prio >= 7 ? 13 : 9;
-    this.disco(g, p, r, m.color); this.dibujo(g, m.icono, p.x, p.y, r * 1.35, COLOR.suelo);
+    const r = m.prio >= 7 ? 11 : 8;
+    g.fillStyle = m.color; g.strokeStyle = "#000"; g.lineWidth = 2; g.beginPath(); g.rect(p.x - r, p.y - r, r * 2, r * 2); g.stroke(); g.fill();
+    this.dibujo(g, m.icono, p.x, p.y, r * 1.6, "#0b0b0a");
     if (m.prio >= 7 || mpp < 0.8) textos.push({ s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: m.color, a: g.globalAlpha });
     return { r };
   },
   boss(g, m, p, mpp, textos) {
     const r = mpp > 1.3 ? 14 : 18, x = p.x + (m.fan || 0) * r * 1.75, f = m.img && foto(m.img), q = { x, y: p.y };
-    this.disco(g, q, r, "#2b1512", m.color);
-    if (f) { g.save(); g.beginPath(); g.arc(x, p.y, r - 1, 0, TAU); g.clip(); g.drawImage(f, x - r, p.y - r, r * 2, r * 2); g.restore(); } else this.dibujo(g, "craneo", x, p.y, r * 1.3, m.color);
-    g.beginPath(); g.arc(x, p.y, r, 0, TAU); g.lineWidth = 2.5; g.strokeStyle = m.color; g.stroke();
+    g.fillStyle = "#140d0b"; g.fillRect(x - r, p.y - r, r * 2, r * 2);
+    if (f) g.drawImage(f, x - r, p.y - r, r * 2, r * 2); else this.dibujo(g, "craneo", x, p.y, r * 1.3, m.color);
+    g.lineWidth = 3.5; g.strokeStyle = "#000"; g.strokeRect(x - r, p.y - r, r * 2, r * 2); g.lineWidth = 1.5; g.strokeStyle = m.color; g.strokeRect(x - r, p.y - r, r * 2, r * 2);
     const s = pct(m.zona.prob); g.font = `750 13px ${css("--cond")}`; g.textAlign = "center"; g.textBaseline = "middle";
-    const w = g.measureText(s).width + 8; g.fillStyle = m.color; g.beginPath(); g.roundRect(x - w / 2, p.y + r - 6, w, 15, 4); g.fill(); g.fillStyle = "#230600"; g.fillText(s, x, p.y + r + 2);
+    g.fillStyle = m.color; g.beginPath(); g.rect(x - r - 0.75, p.y + r - 7, r * 2 + 1.5, 15); g.fill(); g.fillStyle = "#0b0b0a"; g.fillText(s, x, p.y + r + 1.5);
     return { x, y: p.y, r: r + 2 };
   },
   rotulo(g, m, p, mpp, textos) {
@@ -586,11 +640,11 @@ const Lienzo = L.Renderer.extend({
       if (cajas.some((q) => t.x - w < q[2] && t.x + w > q[0] && t.y - h < q[3] && t.y + h > q[1])) return;
       cajas.push([t.x - w, t.y - h, t.x + w, t.y + h]);
       g.save(); g.globalAlpha = t.a; g.translate(t.x, t.y); g.rotate((t.giro * Math.PI) / 180); g.textAlign = "center"; g.textBaseline = "middle";
-      g.lineWidth = 3.5; g.lineJoin = "round"; g.strokeStyle = "#0a1413cc"; g.strokeText(t.s, 0, 0); g.fillStyle = "#dfe9e3"; g.fillText(t.s, 0, 0); g.restore();
+      g.lineWidth = 3.5; g.lineJoin = "round"; g.strokeStyle = "#080908cc"; g.strokeText(t.s, 0, 0); g.fillStyle = "#d6d3c1"; g.fillText(t.s, 0, 0); g.restore();
       return;
     }
     g.font = `700 15px ${css("--cond")}`; g.textAlign = "left"; g.textBaseline = "middle"; g.globalAlpha = t.a;
-    const w = g.measureText(t.s).width + 10, h = 19, d = t.r + 3;
+    const w = g.measureText(t.s).width + 12, h = 20, d = t.r + 1;
     const sitios = [[t.x + d, t.y - h / 2], [t.x - d - w, t.y - h / 2], [t.x - w / 2, t.y + d], [t.x - w / 2, t.y - d - h]];
     const libre = ([x, y]) => !cajas.some((c) => x < c[2] && x + w > c[0] && y < c[3] && y + h > c[1]);
     // Con el marcador a la vista, el rótulo va entero dentro de la pantalla (corriéndolo si hace falta) o no va.
@@ -599,7 +653,7 @@ const Lienzo = L.Renderer.extend({
     const cabe = sitios.find((q) => (!dentro || (q[0] > v[0] && q[0] + w < v[1])) && libre(q));
     if (!cabe) return;
     const [x, y] = cabe; cajas.push([x, y, x + w, y + h]);
-    g.fillStyle = "#0a1413e0"; g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill(); g.fillStyle = t.color; g.fillText(t.s, x + 5, y + h / 2 + 1);
+    g.fillStyle = "#0b0c0be8"; g.fillRect(x, y, w, h); g.fillStyle = t.color; g.fillRect(x, y + h - 1.5, w, 1.5); g.fillText(t.s, x + 6, y + h / 2);
   },
   yo(g) {
     if (!T.yo) return;
@@ -793,11 +847,12 @@ function avisa(s) { const a = $("aviso"); a.textContent = s; a.hidden = false; c
 function pintaSeg() {
   for (const s of document.querySelectorAll("[data-seg]")) { const k = s.dataset.seg, op = k === "modo" ? MODOS : BANDOS; s.innerHTML = Object.entries(op).map(([v, n]) => `<button data-${k}="${v}" aria-pressed="${E[k] === v}">${n}</button>`).join(""); }
   if (!MAPA) return;
-  $("mapa").innerHTML = `<span>${esc(MAPA.name)}</span>${ico("abajo")}`;
+  $("mapa").innerHTML = `<span>${esc(MAPA.name)}</span><small>Cambiar</small>`;
   const v = $("variante"); v.hidden = MAPA.variants.length < 2;
   v.innerHTML = MAPA.variants.map((x) => `<button data-var="${x.id}" aria-pressed="${x.id === DEF.id}">${esc(x.label)}</button>`).join("");
   document.querySelector("#ui-movil strong").textContent = MAPA.name;
   document.querySelector("#ui-movil .modo").textContent = `${MODOS[E.modo]} · ${BANDOS[E.bando]}`;
+  $("version").innerHTML = `${esc(MAPA.name)} | ${MODOS[E.modo]} | ${BANDOS[E.bando]} | datos ${haceRato(new Date(IDX.built))}`;
   $("tabs").innerHTML = [["raid", "Raid", "salir"], ["loot", "Loot", "gema"], ["mis", "Misiones", "bandera"], ["capas", "Capas", "capas"]].map(([id, n, i]) => `<button role="tab" data-tab="${id}" aria-selected="${E.tab === id}">${ico(i)}${n}</button>`).join("");
 }
 function pintaPre() { const limpio = !Object.keys(E.capas).length; $("pre").innerHTML = Object.entries(PRESETS).map(([k, [n]]) => `<button data-pre="${k}" aria-pressed="${limpio && E.preset === k}">${n}</button>`).join(""); }
@@ -817,28 +872,28 @@ function pintaCtl() {
 }
 
 const etiquetasSalida = (d) => [d.coop && "Coop.: un PMC y un Scav juntos", d.flare && "Pide bengala verde", d.car && "Vehículo, un solo viaje", d.item && (objeto(d.item[0]).id === "5449016a4bdc2d6f028b456f" ? `Cuesta ${d.item[1].toLocaleString("es")} ₽` : `Necesitas ${objeto(d.item[0]).n}${d.item[1] > 1 ? " ×" + d.item[1].toLocaleString("es") : ""}`), d.out && "Fuera del plano según los datos"].filter(Boolean);
-const filaMarca = (m, s, v, icono) => `<button class="fila" data-m="${marcas.indexOf(m)}" style="--c:${m.color}">${icono || `<span class="ic">${ico(m.icono)}</span>`}<span class="n">${esc(m.n)}</span><span class="v">${v || ""}</span>${s ? `<span class="s">${s}</span>` : ""}</button>`;
+const filaMarca = (m, s, v, icono) => `<button class="fila${icono ? " exfil" : ""}" data-m="${marcas.indexOf(m)}" style="--c:${m.color}">${icono || `<span class="ic">${ico(m.icono)}</span>`}<span class="n">${esc(m.n)}</span><span class="v">${v || ""}</span>${s ? `<span class="s">${s}</span>` : ""}</button>`;
 
 function vistaRaid() {
   const cerca = salidasCerca(), tr = marcas.filter((m) => m.t === "transito"), jefes = D.bosses.filter((b) => b.s !== "santa-claus");
   const goons = IDX.goons[E.modo]?.[0];
-  let h = `<div id="ui-reloj"><div id="ui-tiempo"></div><div class="botones"><button class="btn ${E.fin ? "" : "fuerte"}" data-rel="ini">${E.fin ? "Parar" : "Empezar"}</button><button class="btn" data-rel="-1" aria-label="Quitar un minuto">−1</button><button class="btn" data-rel="1" aria-label="Añadir un minuto">+1</button></div><div id="ui-barra"><i></i></div><div id="ui-horas"></div></div>`;
+  let h = `<div id="ui-reloj" style="--bando:var(--${E.bando})"><div class="cinta">${E.fin ? "Busca un punto de extracción" : "Tiempo de raid"}</div><div id="ui-tiempo"></div><div class="botones"><button class="btn ${E.fin ? "" : "fuerte"}" data-rel="ini">${E.fin ? "Parar" : "Empezar"}</button><button class="btn" data-rel="-1" aria-label="Quitar un minuto">–1</button><button class="btn" data-rel="1" aria-label="Añadir un minuto">+1</button></div><div id="ui-barra"><i></i></div><div id="ui-horas"></div></div>`;
   if (E.bando === "scav" && !MAPA.scav) h += `<p style="color:var(--scav);font-weight:600;margin-top:16px">En este mapa solo se juega como PMC.</p>`;
   h += `<h2>Tus salidas <small>${cerca.length + (tr.length ? ` y ${tr.length} ${tr.length === 1 ? "tránsito" : "tránsitos"}` : "")}</small></h2>`;
-  if (!T.yo) h += `<div class="chips"><button class="btn" data-act="yo">${ico("gps")}Marcar dónde estoy</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo capturas" : "Seguir mis capturas"}</button></div>`;
-  else h += `<div class="chips"><button class="btn" data-act="borrayo">${ico("cerrar")}Quitar mi posición</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo" : "Seguir capturas"}</button></div>`;
+  if (!T.yo) h += `<div class="chips par"><button class="btn" data-act="yo">${ico("gps")}Marcar posición</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo" : "Seguir capturas"}</button></div>`;
+  else h += `<div class="chips par"><button class="btn" data-act="borrayo">${ico("cerrar")}Quitar posición</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo" : "Seguir capturas"}</button></div>`;
   h += `<p class="nota">${E.bando === "pmc" ? "Tus salidas dependen de dónde empiezas" : "Como Scav solo tendrás algunas de estas"}: pulsa O dos veces en el juego para ver las que te tocan.</p>`;
-  h += cerca.length ? `<div class="lista">${cerca.map(({ m, d, a }) => filaMarca(m, etiquetasSalida(m.d).map(esc).join(" · "), d === undefined ? "" : `${Math.round(d)} m <span class="flecha" style="transform:rotate(${a.toFixed()}deg)">↑</span>`)).join("")}</div>` : `<p class="nota">tarkov.dev no publica salidas para ${E.bando === "scav" && !MAPA.scav ? "Scav en este mapa." : "esta versión del mapa."}</p>`;
-  if (tr.length) h += `<div class="lista">${tr.map((m) => filaMarca(m)).join("")}</div>`;
+  h += cerca.length ? `<div class="lista">${cerca.map(({ m, d, a }, i) => filaMarca(m, etiquetasSalida(m.d).map(esc).join(" · "), d === undefined ? "" : `${Math.round(d)} m <span class="flecha" style="transform:rotate(${a.toFixed()}deg)"></span>`, `<span class="ex">EXFIL${String(i + 1).padStart(2, "0")}</span>`)).join("")}</div>` : `<p class="nota">tarkov.dev no publica salidas para ${E.bando === "scav" && !MAPA.scav ? "Scav en este mapa." : "esta versión del mapa."}</p>`;
+  if (tr.length) h += `<div class="lista">${tr.map((m) => filaMarca(m, "", "", `<span class="ex">Tránsito</span>`)).join("")}</div>`;
   h += `<h2>Jefes y grupos <small>${MODOS[E.modo]}</small></h2>`;
   if (goons) h += `<p class="nota">Goons vistos por última vez en <b style="color:var(--tinta)">${esc(IDX.maps.find((m) => m.slug === goons.m)?.name)}</b> ${haceRato(goons.t)}.</p>`;
   if (D.aiPmc) h += `<p class="nota">En PvE hay hasta ${D.aiPmc} grupos de PMC de la IA recorriendo el mapa.</p>`;
   h += jefes.length ? `<div class="lista">${jefes.map((b) => {
     const max = Math.max(...b.w.map((w) => w.c)), g = b.w[0].g, t = b.w.length === 1 && b.w[0].t > 60 && b.w[0].t < D.duration * 60 ? b.w[0].t : 0;
     const s = [b.zonas.length ? [...new Set(b.zonas.map((z) => z.n).filter(Boolean))].slice(0, 4).map(esc).join(", ") || `${b.zonas.length} ${b.zonas.length === 1 ? "zona" : "zonas"} en el mapa` : "Sin zona fija", b.w.length > 1 && `${b.w.length} oleadas`, g.length && "con " + g.map((x) => `${x[1] === x[2] ? x[1] : x[1] + "–" + x[2]} ${esc(x[0])}`).join(" y ")].filter(Boolean).join(" · ") + (t ? ` · desde el min ${Math.round(t / 60)}<span data-min="${t / 60}"></span>` : "");
-    return `<button class="fila" data-boss="${b.s}">${b.img ? `<img src="${esc(b.img)}" alt="" loading="lazy">` : `<span class="ic" style="--c:var(--coral)">${ico("craneo")}</span>`}<span class="n">${esc(b.n)}</span><span class="v">${pct(max)}</span><span class="s">${s}</span></button>`;
+    return `<button class="fila jefe" data-boss="${b.s}">${b.img ? `<img src="${esc(b.img)}" alt="" loading="lazy">` : `<span class="ic" style="--c:var(--coral)">${ico("craneo")}</span>`}<span class="n">${esc(b.n)}</span><span class="v">${pct(max)}</span><span class="s">${s}</span></button>`;
   }).join("")}</div>` : `<p class="nota">Ningún jefe en esta versión.</p>`;
-  if (D.access.length) h += `<h2>Para entrar</h2><div class="lista">${D.access.map((i) => { const o = objeto(i); return `<div class="fila"><img class="obj" src="${o.img}" alt=""><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span></div>`; }).join("")}</div>`;
+  if (D.access.length) h += `<h2>Para entrar</h2><div class="lista">${D.access.map((i) => { const o = objeto(i); return `<div class="fila"><img class="obj" style="--f:${fondo(o.precio)}" src="${o.img}" alt=""><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span></div>`; }).join("")}</div>`;
   return h;
 }
 
@@ -856,11 +911,11 @@ function vistaLoot() {
   const llaves = {}; for (const m of marcas) if (m.t === "lock") (llaves[m.llave] ??= []).push(m);
   let h = "";
   if (D.loose.length) h += `<h2>Loot suelto <small><span id="ui-nloot">${n}</span> puntos</small></h2><label class="nota" for="ui-min">Valor medio de lo que puede salir: <b style="color:var(--tinta)" id="ui-vmin">${E.minimo ? "desde " + rublos(E.minimo) : "cualquiera"}</b></label><input type="range" id="ui-min" min="0" max="250000" step="10000" value="${E.minimo}">
-    <p class="nota"><span style="color:#a9b8b2">◆</span> normal <span style="color:#6fb7ff">◆</span> +30k <span style="color:#c79bff">◆</span> +75k <span style="color:#f3cf57">◆</span> +150k. Son sitios donde <em>puede</em> aparecer, no siempre hay algo.</p>`;
+    <p class="nota"><span style="color:#a3a294">◆</span> normal <span style="color:#6fa3c4">◆</span> +30k <span style="color:#b58ad0">◆</span> +75k <span style="color:#dcb950">◆</span> +150k. Son sitios donde <em>puede</em> aparecer, no siempre hay algo.</p>`;
   if (z.length) h += `<h2>Zonas con más valor</h2><div class="lista" id="ui-zloot">${listaZonas(z)}</div>`;
   if (cont.length) h += `<h2>Contenedores <small><button class="enlace" data-cont="1">Todos</button> <button class="enlace" data-cont="0">Ninguno</button></small></h2><div class="chips">${cont.map((l) => `<button class="chip" style="--c:${l.color}" data-capa="${l.id}" aria-pressed="${capaOn(l.id)}">${ico(l.icono)}${esc(l.n)} <b>${l.num}</b></button>`).join("")}</div>`;
   const ll = Object.entries(llaves).map(([i, ms]) => ({ o: objeto(i), i, ms })).sort((a, b) => b.o.precio - a.o.precio);
-  if (ll.length) h += `<h2>Llaves de este mapa <small>${ll.length}</small></h2><div class="lista">${ll.map(({ o, i, ms }) => `<button class="fila" data-llave="${i}"><img class="obj" src="${o.img}" alt="" loading="lazy"><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span>${ms.length > 1 ? `<span class="s">Abre ${ms.length} cerraduras</span>` : ""}</button>`).join("")}</div>`;
+  if (ll.length) h += `<h2>Llaves de este mapa <small>${ll.length}</small></h2><div class="lista">${ll.map(({ o, i, ms }) => `<button class="fila" data-llave="${i}"><img class="obj" style="--f:${fondo(o.precio)}" src="${o.img}" alt="" loading="lazy"><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span>${ms.length > 1 ? `<span class="s">Abre ${ms.length} cerraduras</span>` : ""}</button>`).join("")}</div>`;
   return h || `<p class="nota" style="padding-top:16px">tarkov.dev todavía no publica loot de este mapa.</p>`;
 }
 const listaZonas = (z) => z.map((a, i) => `<button class="fila" data-zloot="${i}" style="--c:var(--oro)"><span class="ic">${ico("gema")}</span><span class="n">${esc(a.n)}</span><span class="v">${a.ms.length} puntos</span><span class="s">Media de ${rublos(a.v / a.ms.length)} por punto</span></button>`).join("");
@@ -909,13 +964,13 @@ function selecciona(m, otros = []) {
   }
   if (m.t === "loot") {
     tipo = "Loot suelto: puede salir"; dato("valor medio", rublos(m.media)); if (m.items.length > 1) dato("lo mejor", rublos(m.max));
-    h = `<div class="lista">${m.items.map((i) => [i, objeto(i)]).sort((a, b) => b[1].precio - a[1].precio).map(([i, o]) => `<button class="fila" data-obj="${i}"><img class="obj" src="${o.img}" alt="" loading="lazy"><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span>${o.celdas > 1 ? `<span class="s">${rublos(o.precio / o.celdas)} por casilla</span>` : ""}</button>`).join("")}</div>`;
+    h = `<div class="celdas">${m.items.map((i) => [i, objeto(i)]).sort((a, b) => b[1].precio - a[1].precio).map(([i, o]) => `<button class="celda" data-obj="${i}" style="--f:${fondo(o.precio)}" title="${esc(o.n)} · ${rublos(o.precio)}${o.celdas > 1 ? ` · ${rublos(o.precio / o.celdas)} por casilla` : ""}"><i>${esc(o.corto)}</i><img src="${o.img}" alt="${esc(o.n)}" loading="lazy"><b>${rublos(o.precio)}</b></button>`).join("")}</div>`;
   }
   if (m.t === "lock") { const o = objeto(m.llave); tipo = (CERRADURA[m.tipo] || "Cerradura") + (m.luz ? " · necesita corriente" : ""); dato("precio de la llave", rublos(o.precio)); h = `<img src="${o.img}" alt="" width="64" height="64"> `; }
   if (m.t === "spawn") h = `<p class="nota">${m.l === "scav" ? "Aquí puede aparecer un Scav de la IA." : "Aquí puede empezar un jugador."}</p>`;
   if (m.t === "quest") { tipo = `Misión de ${esc(m.q.t)}`; h = `<p>${esc(m.o.d)}</p>${m.o.q ? `<p class="nota">Objeto: ${esc(m.o.q)}</p>` : ""}${m.o.k ? `<p class="nota">Llave: ${m.o.k.map((i) => esc(objeto(i).n)).join(", ")}</p>` : ""}<a class="enlace" href="${esc(m.q.w)}" target="_blank" rel="noopener">Fotos y guía en la wiki ${ico("fuera")}</a>`; }
   if (otros.length) h += `<div class="otros"><span class="nota">También aquí</span><div class="lista">${otros.map((o) => filaMarca(o)).join("")}</div></div>`;
-  f.innerHTML = `<button class="x" data-act="cierra" aria-label="Cerrar ficha">${ico("cerrar")}</button><p class="tipo" style="color:${m.color}">${tipo}</p><h3>${esc(m.n)}</h3>${datos.length ? `<div class="datos">${datos.join("")}</div>` : ""}${h}`;
+  f.innerHTML = `<button class="x" data-act="cierra" aria-label="Cerrar ficha">${ico("cerrar")}</button><h3>${esc(m.n)}</h3><p class="tipo" style="color:${m.color}">${tipo}</p>${datos.length ? `<div class="datos">${datos.join("")}</div>` : ""}${h}`;
   f.hidden = false; f.scrollTop = 0;
 }
 
@@ -953,7 +1008,7 @@ function elige(i) {
 /* Selector */
 function pintaSelector() {
   const g = IDX.goons[E.modo]?.[0];
-  $("rejilla").innerHTML = IDX.maps.map((m) => `<button class="mapa" data-abre="${m.slug}" style="background-image:url(assets/mapas/${m.slug}.webp)">${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}<div class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min · ${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores${m.scav ? "" : " · solo PMC"}</span>${m.bosses[E.modo]?.length ? `<span class="jefes">${m.bosses[E.modo].map((b) => `${esc(b[0])} ${pct(b[1])}`).join(", ")}</span>` : ""}</div></button>`).join("");
+  $("rejilla").innerHTML = IDX.maps.map((m) => `<button class="mapa" data-abre="${m.slug}"><div class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></div>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}<div class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min · ${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores${m.scav ? "" : " · solo PMC"}</span>${m.bosses[E.modo]?.length ? `<span class="jefes">${m.bosses[E.modo].map((b) => `${esc(b[0])} ${pct(b[1])}`).join(", ")}</span>` : ""}</div></button>`).join("");
 }
 const abreSelector = () => { pintaSelector(); pintaSeg(); if (!$("selector").open) $("selector").showModal(); };
 
@@ -1004,6 +1059,7 @@ document.addEventListener("click", (e) => {
   else if (b.closest("#ui-foco")) sinFoco();
 });
 function accion(a) {
+  if (a === "menu") return abreSelector();
   if (a === "yo") { T.colocar = !T.colocar; $("lienzo").classList.toggle("colocar", T.colocar); $("panel").classList.remove("abierto"); pintaCtl(); if (T.colocar) avisa("Toca el mapa donde estás."); }
   else if (a === "borrayo") { T.yo = null; pintaCuerpo(); lienzo.pinta(); }
   else if (a === "vigia") vigila();
@@ -1036,7 +1092,7 @@ new ResizeObserver(() => map?.invalidateSize({ animate: false })).observe($("lie
   document.querySelector("#ui-foco button").innerHTML = ico("cerrar"); $("busca").insertAdjacentHTML("afterbegin", ico("lupa"));
   try { const [i, o] = await Promise.all([json("data/index.json"), json("data/items.json")]); IDX = i; OBJ = o.items; OBJ.precios = o.prices; }
   catch { document.body.innerHTML = '<p style="padding:24px">No se han podido cargar los datos. Recarga la página; si la has abierto como archivo, súbela a un servidor o usa GitHub Pages.</p>'; return; }
-  const h = leeHash(); await document.fonts?.load("700 15px 'Sofia Sans Condensed'").catch(() => {});
+  const h = leeHash(); await document.fonts?.load("700 15px Bender").catch(() => {});
   if (h || E.mapa) await abre(h || E.mapa); else abreSelector();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
 })();

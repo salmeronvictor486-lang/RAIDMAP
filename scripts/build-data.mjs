@@ -386,8 +386,8 @@ async function genera(LANG, planos, OUT) {
         files.push([`${mode.id}/${v}.json`, out]);
         if (vi === 0) (summary[def.slug] ??= {})[mode.id] = bosses
           .filter((b) => b.s !== "santa-claus")
-          .map((b) => [b.n, Math.max(...b.w.map((w) => w.c)), ["knight", "partisan", "cultist-priest"].includes(b.s) || b.s.startsWith("untar") ? 1 : 0])
-          .sort((a, b) => a[2] - b[2] || b[1] - a[1]).slice(0, 3).map((b) => b.slice(0, 2)); // primero los propios del mapa
+          .map((b) => [b.n, Math.max(...b.w.map((w) => w.c)), ["knight", "partisan", "cultist-priest"].includes(b.s) || b.s.startsWith("untar") ? 1 : 0, b.s, b.img])
+          .sort((a, b) => a[2] - b[2] || b[1] - a[1]).slice(0, 3).map(([n, c, , s, img]) => [n, c, s, img]); // primero los propios del mapa
       }
       if (!index.maps.some((m) => m.slug === def.slug)) {
         index.maps.push({

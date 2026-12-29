@@ -91,6 +91,6 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 - Planos SVG: [Shebuka / tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), con los colores cambiados. Las imágenes de `assets/mapas/` y `assets/planos/` derivan de ellos y llevan la misma licencia. **No permite uso comercial ni usarlos en trampas.**
 - Texto de la wiki: [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com), de sus autores, [CC BY-SA](https://www.fandom.com/licensing). Se lee al momento por su API y no se copia aquí.
 - Las maquetas de `assets/3d/` y las portadas de `assets/mapas/` derivan de esos planos y comparten su licencia CC BY-NC-SA 4.0.
-- [three.js](https://threejs.org) (MIT), [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Bender de Jovanny Lemonad (OFL).
+- [three.js](https://threejs.org) (MIT), [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Onest y Sofia Sans Extra Condensed (OFL, `assets/fuentes.LICENSE.txt`).
 
 Proyecto de fans sin relación con Battlestate Games. Escape from Tarkov es una marca de Battlestate Games.

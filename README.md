@@ -6,7 +6,9 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 
 - **14 mapas**, con Factory de noche, Ground Zero 21+ y The Lab a oscuras como variantes.
 - **Maqueta 3D** de los 14 mapas: relieve, edificios, plantas interiores, bosque y agua, con los mismos marcadores a su altura, de tarde o de noche. El motor solo se descarga al pulsar «3D».
-- **Fotos del sitio** al pasar el ratón por una salida, un tránsito, una puerta con llave, un objetivo de misión, un interruptor o un contenedor (en el móvil, al pulsarlo). Se amplían y llevan su autor. De momento cubren el 89 % de las salidas y tránsitos, el 95 % de las puertas, el 84 % de los objetivos y el 46 % de los interruptores: el resto no tiene foto en la wiki.
+- **Fotos del sitio** al pasar el ratón por una salida, un tránsito, una puerta con llave, un objetivo de misión, un interruptor o un contenedor (en el móvil, al pulsarlo). Se amplían y llevan su autor. De momento cubren el 90 % de las salidas y tránsitos, el 95 % de las puertas, el 84 % de los objetivos y el 46 % de los interruptores: el resto no tiene foto en la wiki.
+- **Vista aérea donde no hay foto**: puestos de francotirador, inicios, loot, jefes, armas fijas… enseñan un recorte de la imagen de satélite centrado en el punto (o del plano en Streets, Lighthouse y End of the Line, que no tienen satélite), siempre rotulado como tal. La ficha añade las fotos que haya a menos de 45 m, con su distancia.
+- **Panel y mapa conectados**: al señalar una fila se resalta su marcador y al revés; también se pueden señalar y pulsar los rótulos. Desde la ficha se pasa al punto siguiente y se copia un enlace directo.
 - **End of the Line**, con un plano propio de la planta principal calcado del que hay en el juego.
 - **Salidas de tu bando**, con lo que piden (dinero, bengala, cooperativa, objeto) y la distancia si marcas dónde estás.
 - **Jefes** con su probabilidad en cada zona, escoltas y oleadas, según el modo.
@@ -90,6 +92,8 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 - El loot suelto indica dónde **puede** salir algo, no la probabilidad: tarkov.dev no la publica.
 - La maqueta 3D es aproximada: el relieve se calcula con la altura de los puntos de tarkov.dev, la altura de los edificios sin puntos dentro está estimada, y árboles y ventanas son decorativos.
 - End of the Line solo tiene plano de la planta principal: tarkov.dev aún no publica el suyo, y cuando lo haga la web lo usará solo. Las puertas están puestas a ojo sobre el plano del juego.
+- La wiki no tiene fotos de los puestos de francotirador, solo mapas marcados. Los puntos salen de las zonas de aparición de tarkov.dev.
+- Las vistas aéreas se piden a tarkov.dev al momento: sin conexión se ve el plano en su lugar.
 - Las fotos no se actualizan solas: si la wiki añade alguna, hay que repetir `scripts/fotos.py`. Sus pies están en inglés.
 - La traducción de misiones y objetos es la de tarkov.dev; lo que no está traducido sale en inglés.
 - La wiki en español es corta y está poco al día; por eso las guías salen en inglés, o en ruso si usas la web en ruso.

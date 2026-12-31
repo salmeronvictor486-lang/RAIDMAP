@@ -1,4 +1,4 @@
-"""Fotos de la wiki para cada salida, tránsito, puerta con llave, misión, interruptor y contenedor.
+"""Fotos de la wiki para cada salida, tránsito, puerta con llave, misión, interruptor, contenedor, parada del BTR y arma fija.
 
 Baja una copia pequeña (640 px) de las capturas de https://escapefromtarkov.fandom.com, que publica su contenido con
 licencia CC BY-NC-SA, y apunta el título y el autor de cada una para citarlos en la web. Se guardan aquí porque Fandom no
@@ -89,6 +89,13 @@ def galerias(t):
 
 # ── Nombres que no coinciden solos
 ALIAS = {("lighthouse", "Passage to Shoreline"): "Path to Shoreline"}
+# Salidas cuya foto está en otra página, y sitios sueltos (paradas del BTR y armas fijas) por sus coordenadas x, z
+SALIDAS = {("customs", "Sniper Roadblock"): ["Sniper Roadblock.png"]}
+SITIOS = {"streets-of-tarkov": [(-146.5, 402.8, "Route Deviation Rodina Cinema.png"), (-225.3, 236.3, "Route Deviation Tram.png"), (-125, 72, "Route Deviation Pinewood Hotel.png"), (126.2, 35.5, "Route Deviation Old Scav Checkpoint.png"), (207.3, 248.8, "Route Deviation Collapsed Crane.png"), (-4, 202.9, "Route Deviation City Center.png")],
+    "woods": [(-94.3, -389.3, "Discombobulate Spot 3.png"), (402.9, 231.1, "Killer Argument Spawn 2.png")],
+    "ground-zero": [(57.2, 128.3, "Shooting Cans Utyos.png"), (98.6, 277.3, "Shooting Cans AGS.png")]}
+# Fotos que no son de un sitio, sino de la cosa: la web lo dice al enseñarlas
+COSAS = {"minefield": "DangerMinesSignLighthouse.png", "sniper": "DangerSniperSignCustoms.png", "btr:woods": "BTR Woods.png", "btr:streets-of-tarkov": "BTR Streets.png", "AGS-30": "AGS30.png"}
 CAJAS = {"bank-cash-register": "Bank cash register.png", "bank-safe": "Bank safe.png", "buried-barrel-cache": "Buried Barrel Cache.png", "cash-register": "Register.png", "civilian-body": "Dead Civilian Loot Container.png", "shturmans-stash": "ShturmanCrate.png", "dead-scav": "DeadScav.png", "drawer": "Drawers.png", "grenade-box": "GrenadeCrate.png", "ground-cache": "Groundcache.png", "jacket": "Jackets.png", "lab-technician-body": "Lab technician body Loot Container.png", "medbag": "Med Bag.png", "medcase": "Med Case.png", "medical-supply-crate": "MedicalSupplyCrate.png", "pc-block": "Pc Block.png", "plastic-suitcase": "Plastic suitcase.png", "pmc-body": "DeadPMC-Container.png", "ration-supply-crate": "RationSupplyCrate.png", "safe": "Safe Container.png", "scav-body": "Scav Body Loot Container.png", "duffle-bag": "DuffleBag.png", "technical-supply-crate": "TechSupplyCrate.png", "toolbox": "Toolbox.png", "weapon-box": "Weapon Box 5x2.png", "wooden-ammo-box": "AmmoBox Container.png", "wooden-crate": "WoodenCrate.png"}
 PALANCAS = {("customs", "ZB-013 Power Switch"): ["ZB013 Switch.png"], ("interchange", "Mall Main Power Switch"): ["Power switch.png", "InterchangePowerStation.png"], ("interchange", "Alarms Switch"): ["Inter alarm terminal 2.png"], ("interchange", "Non-Kiba Alarms Switch"): ["Inter alarm terminal.png"], ("interchange", "Object 14 Container Switch"): ["Object-14 lever.png"], ("reserve", "Bunker Hermetic Door Power Switch"): ["BunkerHermeticDoorExtractTrigger.png"], ("reserve", "D-2 Power Switch"): ["D2 Switch.png"], ("the-labyrinth", "Alarm Switch"): ["Labyrinth Alarm Button.png"],
     ("the-lab", "Cargo Elevator Power Button"): ["LabsCargoElevatorExtractTrigger.png"], ("the-lab", "Main Elevator Power Button"): ["LabsMainElevatorExtractTrigger.png"], ("the-lab", "Med Elevator Power Button"): ["LabsElevatorOfTheMedicaBlockExtractTrigger.png"], ("the-lab", "Hangar Gate Switch"): ["LabsHangarGateExtractTrigger.png"], ("the-lab", "Parking Gate Switch"): ["LabsParkingGateExtractTrigger.png"], ("the-lab", "Sewage Conduit Pump Button"): ["LabsSewageConduitExtractTrigger.png"]}
@@ -119,7 +126,7 @@ def main():
     SAL, tot = {}, collections.Counter()
     for m in IDX["maps"]:
         slug, t = m["slug"], W.get(m["wiki"].replace("_", " "), "")
-        r, vistas = {"s": {}, "l": {}, "q": {}, "b": {}}, set()
+        r, vistas = {"s": {}, "l": {}, "q": {}, "b": {}, "p": {f"{x},{z}": [[f, ""]] for x, z, f in SITIOS.get(slug, [])}}, set()
         SAL[slug] = r
         tab = {"": collections.OrderedDict(), "t": collections.OrderedDict()}
         for k, s in (("", "Extraction"), ("t", "Transits")):
@@ -134,6 +141,7 @@ def main():
                 else:
                     q = norm(ALIAS.get((slug, k), k))
                     fs = tab[""].get(q) or [f for y, l in tab[""].items() if y and (y in q or q in y) for f in l]
+                fs = fs or SALIDAS.get((slug, k), [])
                 if k in vistas:
                     continue
                 vistas.add(k)
@@ -166,6 +174,7 @@ def main():
             for x in d.get("switches") or []:
                 if (slug, x[3]) in PALANCAS:
                     r["b"][x[3]] = [[f, ""] for f in PALANCAS[slug, x[3]]]
+    CAJAS.update(COSAS)
     SAL["cajas"] = {k: [[f, ""]] for k, f in CAJAS.items()}
     todas = {f for r in SAL.values() for g in r.values() if isinstance(g, dict) for l in g.values() for x in (l if isinstance(l, list) else [y for z in l.values() for y in z]) for f in [x[0]]} | set(CAJAS.values())
     info = {t[5:]: p["imageinfo"][0] for t, p in lotes(["File:" + f for f in todas], prop="imageinfo", iiprop="url|user|size", iiurlwidth=640).items() if p.get("imageinfo")}
@@ -207,7 +216,7 @@ def main():
         if slug == "cajas":
             r = {"c": {k: pon(l) for k, l in r.items()}}
         else:
-            r = {"s": {k: pon(l) for k, l in r["s"].items()}, "l": {k: pon(l) for k, l in r["l"].items()}, "b": {k: pon(l) for k, l in r["b"].items()}, "q": {k: {i: pon(l) for i, l in os_.items() if l} for k, os_ in r["q"].items() if any(os_.values())}}
+            r = {"s": {k: pon(l) for k, l in r["s"].items()}, "l": {k: pon(l) for k, l in r["l"].items()}, "b": {k: pon(l) for k, l in r["b"].items()}, "p": {k: pon(l) for k, l in r["p"].items()}, "q": {k: {i: pon(l) for i, l in os_.items() if l} for k, os_ in r["q"].items() if any(os_.values())}}
             r["l"] = {k: v for k, v in r["l"].items() if v}
         json.dump({"f": F, **r}, open(os.path.join(SALE, slug + ".json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(dict(sorted(NOMBRES.items())), open(os.path.join(SALE, "nombres.json"), "w"), ensure_ascii=False, separators=(",", ":"))

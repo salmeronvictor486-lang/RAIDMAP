@@ -201,7 +201,10 @@ function buildSpawns(map, geo, hasAiPmc) {
     const cat = (c) => s.categories.includes(c);
     const side = (c) => s.sides.includes(c);
     if (hasAiPmc && cat("botpmc") && !cat("bot")) continue;
-    if (cat("sniper")) out.sniper.push(p3(s.position));
+    // Casi todos los francotiradores Scav vienen sin la categoría «sniper»: se reconocen por su zona.
+    // El de la montaña de Woods es el único punto de ZoneHighRocks reservado a la IA.
+    const puesto = /snip/i.test(s.zoneName || "") || (s.zoneName === "ZoneHighRocks" && String(s.categories) === "bot");
+    if (cat("sniper") || (puesto && side("scav") && cat("bot") && !cat("boss"))) out.sniper.push(p3(s.position));
     else if (cat("player") && (side("pmc") || side("all"))) out.pmc.push(p3(s.position));
     else if (side("scav") && (cat("bot") || cat("all") || cat("player"))) {
       // último valor: bit 1 = puede empezar un jugador Scav, bit 2 = aparece un Scav de la IA

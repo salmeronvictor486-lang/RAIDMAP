@@ -199,6 +199,15 @@ input[type=range]{width:100%;accent-color:var(--luz);height:32px}
 #ui-ficha .datos small{font:400 13px/1.3 var(--texto);color:var(--tenue)}#ui-ficha .datos small::first-letter{text-transform:uppercase}
 #ui-ficha>img{background:var(--panel2);border-radius:10px}
 #ui-ficha .otros{margin-top:14px}
+#ui-ficha h4{font:600 14px/1.3 var(--texto);margin:16px 0 0}#ui-ficha .rollo{margin:8px -18px 10px;padding:0 18px}
+#ui-ficha .cara{float:left;width:52px;height:52px;border-radius:50%;object-fit:cover;margin:16px 12px 0 0}
+#ui-ficha .cer{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:14px;color:var(--tenue);clear:left}#ui-ficha .cer svg{width:16px;height:16px;flex:none}
+#ui-ficha .pasos{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--tenue)}#ui-ficha .pasos>button:not(.btn){width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--panel2);color:var(--tinta)}#ui-ficha .pasos>button:not(.btn):hover{background:var(--alto)}#ui-ficha .pasos>button:first-child:not(.btn) svg{transform:rotate(180deg)}#ui-ficha .pasos .btn{margin-left:auto}
+.af{flex:0 0 148px;display:grid;gap:4px}.af .foto{flex:none;width:148px}.af small{font-size:13px;color:var(--tenue)}
+.aer{position:relative;display:block;aspect-ratio:16/9;background:var(--hondo);overflow:hidden}.aer canvas{display:block;width:100%;height:100%}.aer i{position:absolute;left:8px;top:8px;font:600 12px/22px var(--texto);background:#0c0f11cc;color:#fff;padding:0 9px;border-radius:7px}.aer[data-aer=foto] .a2,.aer[data-aer=plano] .a1{display:none}
+.aerb{display:block;width:100%;padding:0;margin:10px 0;border-radius:10px;overflow:hidden;cursor:zoom-in}.aerb:focus-visible{outline:2px solid var(--luz);outline-offset:2px}
+.fila.exfil .cf .aer{width:100%;height:100%;aspect-ratio:auto}.fila.exfil .cf .aer i{display:none}
+.fila.mira{background:var(--panel2);box-shadow:inset 3px 0 0 var(--c,var(--luz))}
 #ui-movil{display:none}
 
 /* Plano: paleta propia sobre las clases del SVG de Shebuka */
@@ -519,6 +528,7 @@ const ICONOS = {
   foto: "M4 5h4l2-2h4l2 2h4v15H4zM12 8a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 10a2.5 2.5 0 110 5 2.5 2.5 0 010-5z",
   lupa: "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",
   bus: "M18,11H6V6H18M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M4,16C4,16.88 4.39,17.67 5,18.22V20A1,1 0 0,0 6,21H7A1,1 0 0,0 8,20V19H16V20A1,1 0 0,0 17,21H18A1,1 0 0,0 19,20V18.22C19.61,17.67 20,16.88 20,16V6C20,2.5 16.42,2 12,2C7.58,2 4,2.5 4,6V16Z",
+  enlace: "M10.6 13.4a1 1 0 01-1.4 0 5 5 0 010-7l3.5-3.6a5 5 0 017.1 7.1l-1.5 1.5a7 7 0 00-.4-2.4l.5-.5a3 3 0 00-4.3-4.3l-3.5 3.6a3 3 0 000 4.2 1 1 0 010 1.4m2.8-2.8a1 1 0 011.4 0 5 5 0 010 7l-3.5 3.6a5 5 0 01-7.1-7.1l1.5-1.5a7 7 0 00.4 2.4l-.5.5a3 3 0 004.3 4.3l3.5-3.6a3 3 0 000-4.2 1 1 0 010-1.4z",
   chincheta: "M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z",
   capas: "M12 0L3 7L4.63 8.27L12 14L19.36 8.27L21 7L12 0M19.37 10.73L12 16.47L4.62 10.74L3 12L12 19L21 12L19.37 10.73M19.37 15.73L12 21.47L4.62 15.74L3 17L12 24L21 17L19.37 15.73Z",
   gps: "M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z",
@@ -606,8 +616,74 @@ function fotosM(m) {
   if (m.t === "lock") return conAutor(FOT, FOT.l?.[objeto(m.llave).id]);
   if (m.t === "quest") return conAutor(FOT, FOT.q?.[m.q.id]?.[m.o.i]);
   if (m.l === "switch") return conAutor(FOT, FOT.b?.[m.en]);
+  if (m.l === "btr" || m.l === "gun") { const k = Object.keys(FOT.p || {}).find((k) => { const [x, z] = k.split(","); return Math.hypot(x - m.x, z - m.z) < 5; }); return k ? conAutor(FOT, FOT.p[k]) : []; }
   return m.l?.startsWith("c:") ? conAutor(CAJ, CAJ.c?.[m.l.slice(2)]) : [];
 }
+/** Fotos de la cosa, no del sitio: el cartel de las minas, el BTR… */
+const fotosCosa = (m) => conAutor(CAJ, CAJ.c?.[m.t === "peligro" ? m.tipo : m.l === "btr" ? "btr:" + MAPA.slug : m.l === "gun" ? m.n : ""]);
+const PIECOSA = { minefield: "El cartel que avisa de las minas", sniper: "El cartel que avisa del francotirador", btr: "Así es el BTR", gun: "Así es el arma" };
+/** Las fotos de otros sitios que hay a pocos metros, de más cerca a más lejos */
+function alrededor(m, radio = 45) {
+  const ya = new Set(), out = [], alto = m.y ?? 0;
+  const ms = marcas.filter((x) => x !== m && ["salida", "transito", "lock", "quest", "glifo"].includes(x.t) && !x.l.startsWith("c:") && Math.abs((x.y ?? alto) - alto) < 25).map((x) => [Math.hypot(x.x - m.x, x.z - m.z), x]).filter((x) => x[0] < radio).sort((a, b) => a[0] - b[0]);
+  for (const [d, x] of ms) for (const f of fotosM(x)) { if (ya.has(f.id) || /marked on|\bmap\b|location on/i.test(f.pie + " " + f.f)) continue; ya.add(f.id); out.push({ ...f, d, pie: f.pie || x.n }); break; }
+  return out.slice(0, 6);
+}
+const cercaDe = (m) => { let d = 110, n = ""; if (m.t !== "rotulo") for (const r of GEO.labels) { const q = Math.hypot(r.position[0] - m.x, r.position[1] - m.z); if (q < d) { d = q; n = r.text; } } return n.replace(/\s+/g, " ").trim(); };
+
+/* ── Vista aérea ─────────────────────────────────────────────
+   Donde no hay foto, un recorte de la imagen de satélite de tarkov.dev (o del plano, si ese mapa no la tiene)
+   centrado en el punto. Son las mismas teselas del mapa: no se guarda nada en el repositorio. */
+const teselas = new Map();
+function imagen(u) {
+  let p = teselas.get(u); if (p) return p;
+  p = new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; }); teselas.set(u, p);
+  if (teselas.size > 260) teselas.delete(teselas.keys().next().value); return p;
+}
+let planoImg = {};
+/** El plano de una planta como imagen suelta, con los colores de la web */
+function planoSuelto(i) {
+  if (!svgRaiz) return null;
+  return (planoImg[i] ??= (() => {
+    const c = svgRaiz.cloneNode(true), f = GEO.floors[i], v = c.viewBox.baseVal, k = 2600 / Math.max(v.width, v.height); c.removeAttribute("style"); c.removeAttribute("class");
+    for (const g of grupos(c)) { const b = esGrupo(g, GEO.svgLayer), e = f?.svg && esGrupo(g, f.svg); if (!b && !e) g.remove(); else g.setAttribute("class", f?.svg && b ? "apagado" : ""); }
+    c.setAttribute("width", v.width * k); c.setAttribute("height", v.height * k); c.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    const css2 = [...document.styleSheets].flatMap((h) => { try { return [...h.cssRules]; } catch { return []; } }).filter((x) => x.selectorText?.startsWith(".plano ")).map((x) => x.cssText.replaceAll(".plano ", "")).join("");
+    const e = document.createElementNS("http://www.w3.org/2000/svg", "style"); e.textContent = css2; c.prepend(e);
+    const u = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml" })); return imagen(u).then((x) => { URL.revokeObjectURL(u); return x; });
+  })());
+}
+const metrosDe = (m) => { const [a, b] = GEO.bounds, lado = Math.min(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])), base = Math.max(26, Math.min(GEO.tilePath ? 64 : 96, lado / 3)); if (!m.poli?.length || m.t === "mortero") return base; const l = (i) => Math.max(...m.poli.map((p) => p[i])) - Math.min(...m.poli.map((p) => p[i])); return Math.min(240, Math.max(base, l(0) * 1.35, l(1) * 2.2)); };
+function aerea(c, m) {
+  const k = Math.min(2, devicePixelRatio || 1), w = (c.width = Math.round((c.clientWidth || 300) * k)), h = (c.height = Math.round((c.clientHeight || 169) * k)), g = c.getContext("2d"), geo = GEO, yo = (c.vez = (c.vez || 0) + 1);
+  const metros = metrosDe(m), t0 = Math.abs(GEO.transform[0]), Z = Math.max(1, Math.min(GEO.maxZoom, Math.ceil(Math.log2(w / metros / t0)))), e = w / (metros * t0 * 2 ** Z), C = crs(GEO), pt = (x, z) => { const p = C.latLngToPoint(L.latLng(z, x), Z); return [p.x, p.y]; }, [cx, cy] = pt(m.x, m.z), a = (x, z) => { const p = pt(x, z); return [(p[0] - cx) * e + w / 2, (p[1] - cy) * e + h / 2]; };
+  const i = m.libre || m.base ? -1 : m.pl[0] ?? -1, T0 = GEO.tileSize || 256, capasT = GEO.tilePath ? [GEO.tilePath, ...(i >= 0 && GEO.floors[i].tile ? [GEO.floors[i].tile] : [])] : [], lista = [];
+  let plan = null; const [[x1, z1], [x2, z2]] = GEO.svgBounds || GEO.bounds;
+  const pinta = () => {
+    if (c.vez !== yo) return;
+    g.globalAlpha = 1; g.fillStyle = "#14191c"; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = "high";
+    if (plan) { const p = a(x1, z1), q = a(x2, z2), W = Math.abs(p[0] - q[0]), H = Math.abs(p[1] - q[1]), f = Math.min(W / plan.width, H / plan.height), X = Math.min(p[0], q[0]) + (W - plan.width * f) / 2, Y = Math.min(p[1], q[1]) + (H - plan.height * f) / 2; g.drawImage(plan, X, Y, plan.width * f, plan.height * f); }
+    for (const n of lista) if (n.img) g.drawImage(n.img, n.x, n.y, T0 * e + 0.6, T0 * e + 0.6);
+    const s = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.62); s.addColorStop(0, "#0c0f1100"); s.addColorStop(1, "#0c0f11a0"); g.fillStyle = s; g.fillRect(0, 0, w, h);
+    if (m.poli?.length > 2) { g.beginPath(); m.poli.forEach((q, j) => g[j ? "lineTo" : "moveTo"](...a(q[0], q[1]))); g.closePath(); g.fillStyle = m.color; g.globalAlpha = 0.16; g.fill(); g.globalAlpha = 0.95; g.strokeStyle = m.color; g.lineWidth = 1.6 * k; g.stroke(); }
+    g.globalAlpha = 1; const punto = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.lineWidth = 1.5 * k; g.strokeStyle = "#0a0d0f"; g.fillStyle = m.color; g.fill(); g.stroke(); };
+    if (m.zona) for (const q of m.zona.p) punto(...a(q[0], q[2]), 3 * k);
+    if (m.t !== "boss") { const r = Math.min(13 * k, h * 0.15); for (const [col, an] of [["#0a0d0fcc", 5], [m.color, 2.4]]) { g.strokeStyle = col; g.lineWidth = an * k; g.beginPath(); g.arc(w / 2, h / 2, r, 0, TAU); for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(w / 2 + u * r, h / 2 + v * r); g.lineTo(w / 2 + u * r * 1.5, h / 2 + v * r * 1.5); } g.stroke(); } punto(w / 2, h / 2, 2.6 * k); }
+    if (w > 180 * k) { const paso = [5, 10, 20, 50, 100].findLast((x) => x < metros / 3.5) || 5, l = (paso / metros) * w, x = w - 12 * k - l, y = h - 11 * k; g.fillStyle = "#0c0f11c0"; caja2(g, x - 7 * k, y - 20 * k, l + 14 * k, 26 * k, 7 * k); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1.6 * k; g.beginPath(); g.moveTo(x, y - 4 * k); g.lineTo(x, y); g.lineTo(x + l, y); g.lineTo(x + l, y - 4 * k); g.stroke(); g.font = `600 ${11 * k}px ${css("--rot")}`; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#fff"; g.fillText(paso + " m", x + l / 2, y - 5 * k); }
+  };
+  pinta(); let cola = 0; const repinta1 = () => (cola ||= requestAnimationFrame(() => { cola = 0; if (geo === GEO) pinta(); }));
+  planoSuelto(GEO.floors[i]?.svg ? i : -1)?.then((x) => { plan = x; repinta1(); }); // debajo de todo: asoma donde la imagen aérea no llega
+  let faltan = 0, bien = 0;
+  for (const u of capasT) for (let x = Math.floor((cx - w / 2 / e) / T0); x <= (cx + w / 2 / e) / T0; x++) for (let y = Math.floor((cy - h / 2 / e) / T0); y <= (cy + h / 2 / e) / T0; y++) {
+    if (x < 0 || y < 0) continue; const n = { x: (x * T0 - cx) * e + w / 2, y: (y * T0 - cy) * e + h / 2 }; lista.push(n); faltan++;
+    imagen(u.replace("{z}", Z).replace("{x}", x).replace("{y}", y)).then((q) => { if (q) { n.img = q; bien++; repinta1(); } if (!--faltan && !bien) c.closest("[data-aer]")?.setAttribute("data-aer", "plano"); });
+  }
+}
+/** Fuera de un plano propio no hay nada que enseñar */
+const hayAerea = (m) => (GEO.propio ? dentro(GEO.vista, m.z, m.x) : !!(GEO.tilePath || GEO.svgPath));
+/** Hueco para la vista aérea; `pintaAereas` la dibuja cuando ya está en la página. */
+const hueco = (m, cl = "") => `<span class="aer ${cl}" data-aer="${GEO.tilePath ? "foto" : "plano"}"><canvas data-am="${marcas.indexOf(m)}"></canvas><i class="a1">Vista aérea</i><i class="a2">Recorte del plano</i></span>`;
+function pintaAereas(z) { for (const c of z.querySelectorAll("canvas[data-am]")) { const m = marcas[+c.dataset.am]; if (m && map) aerea(c, m); } }
 const fotosQ = (q) => [...new Map(q.o.flatMap((o) => conAutor(FOT, FOT.q?.[q.id]?.[o.i])).map((x) => [x.id, x])).values()];
 const srcF = (x) => `assets/fotos/${x.id}.webp`;
 const botonF = (x, n) => `<button class="foto${x.osc ? " osc" : ""}" data-foto="${x.id}" data-pie="${esc(x.pie || n || "")}" data-fich="${esc(x.f)}" data-autor="${esc(x.autor)}" aria-label="Ampliar la foto"><img src="${srcF(x)}" alt="${esc(x.pie || n || "")}" loading="lazy"></button>`;
@@ -620,20 +696,29 @@ function pintaFoto(paso = 0) {
   const n = VIS.l.length; VIS.i = (VIS.i + paso + n) % n; const x = VIS.l[VIS.i];
   $("visor").innerHTML = `<button class="cierra" data-vis="0" aria-label="Cerrar">${ico("cerrar")}</button><img src="assets/fotos/${x.foto}.webp" alt="${esc(x.pie)}" class="${x.osc ? "osc" : ""}"><div class="bajo">${n > 1 ? `<button class="ant" data-vis="-1" aria-label="Foto anterior">${ico("pasa")}</button>` : ""}<p>${esc(x.pie)}<small><span>Foto de</span> ${esc(x.autor)} · <a class="en" href="${WIKI.en}/wiki/File:${encodeURIComponent(x.fich)}" target="_blank" rel="noopener">verla en grande en la wiki</a>${n > 1 ? ` · ${VIS.i + 1}/${n}` : ""}</small></p>${n > 1 ? `<button data-vis="1" aria-label="Foto siguiente">${ico("pasa")}</button>` : ""}</div>`;
 }
+/** Resalta a la vez el marcador y su fila del panel */
+function mira(m = null) {
+  if (T.mira === m) return; T.mira = m; lienzo?.pinta();
+  for (const x of document.querySelectorAll("#ui-cuerpo .mira")) x.classList.remove("mira");
+  if (m) document.querySelector(m.t === "boss" || m.t === "punto" ? `#ui-cuerpo [data-boss="${m.d.s}"]` : m.t === "lock" ? `#ui-cuerpo [data-llave="${m.llave}"]` : `#ui-cuerpo [data-m="${marcas.indexOf(m)}"]`)?.classList.add("mira");
+}
 /** Lo que se ve al pasar por encima de un marcador, en el plano, en la maqueta y en las listas. */
 function globo(m, x, y, w, h) {
-  const g = $("globo"); if (!m) { g.hidden = true; g.m = null; return; }
+  const g = $("globo"); mira(m); if (!m) { g.hidden = true; g.m = null; return; }
   if (g.m !== m) {
-    g.m = m; const f = fotosM(m), cosa = m.l?.startsWith("c:"); let s = [], extra = "", cab = "";
+    g.m = m; const ff = fotosM(m), sig = !ff.length && m.t === "peligro" ? fotosCosa(m) : [], f = ff.length ? ff : sig, cosa = m.l?.startsWith("c:") || sig.length, sin = !f.length && m.t !== "mortero" && hayAerea(m); let s = [], extra = "", cab = "";
     if (m.t === "salida") s = [`<span>${TIPOSAL[m.d.f]}</span>`, ...etiquetasSalida(m.d).map((x) => `<small>${esc(x)}</small>`)];
     else if (m.t === "transito") s = ["<span>Tránsito</span>"];
     else if (m.t === "boss" || m.t === "punto") { s = [`<span>${pct(m.zona.prob)}</span>`, m.zona.n && `<small>${esc(m.zona.n)}</small>`]; cab = m.d.img && `<img src="${esc(m.d.img)}" alt="">`; }
     else if (m.t === "lock") { const o = objeto(m.llave); s = [`<small>${rublos(o.precio)}</small>`]; if (!f.length) cab = `<img class="obj" src="${o.img}" alt="">`; }
     else if (m.t === "quest") s = [`<small>${esc(m.o.d)}</small>`];
     else if (m.t === "loot") extra = `<div class="go">${m.items.map((i) => objeto(i)).sort((a, b) => b.precio - a.precio).slice(0, 5).map((o) => `<span style="--f:${fondo(o.precio)}"><img src="${o.img}" alt="">${rublos(o.precio)}</span>`).join("")}</div>`;
+    else if (m.t === "peligro" && sig.length) s = [`<small>${PIECOSA[m.tipo]}</small>`];
+    if (!["salida", "transito", "quest", "peligro", "mortero"].includes(m.t) && !m.zona?.n) { const n = cercaDe(m); if (n) s.push(`<small>${esc("Cerca de " + n)}</small>`); }
     const p = `<p style="--c:${m.color}"><b>${esc(m.t === "boss" || m.t === "punto" ? m.d.n : m.n)}</b>${s.filter(Boolean).join("")}</p>`;
-    g.className = f.length ? (cosa ? "con cosa" : "con") : "";
-    g.innerHTML = (f.length ? `<div class="gf${f[0].osc ? " osc" : ""}"><img src="${srcF(f[0])}" alt="">${f.length > 1 ? `<i>${f.length} fotos</i>` : ""}</div>` : "") + (cab ? `<div class="gj">${cab}${p}</div>` : p) + extra;
+    g.className = f.length ? (cosa ? "con cosa" : "con") : sin ? "con" : "";
+    g.innerHTML = (sin ? hueco(m) : "") + (f.length ? `<div class="gf${f[0].osc ? " osc" : ""}"><img src="${srcF(f[0])}" alt="">${f.length > 1 ? `<i>${f.length} fotos</i>` : ""}</div>` : "") + (cab ? `<div class="gj">${cab}${p}</div>` : p) + extra;
+    g.hidden = false; pintaAereas(g);
   }
   g.hidden = false; const a = g.offsetWidth, b = g.offsetHeight;
   g.style.left = (x + 18 + a > w - 8 ? Math.max(8, x - 18 - a) : x + 18) + "px"; g.style.top = Math.max(8, Math.min(y + 14, h - b - 8)) + "px";
@@ -657,7 +742,8 @@ function calculaPlantas(m) {
   const hr = GEO.heightRange || [-1e6, 1e6];
   m.base = (!tapada && !!enPlanta([{ height: hr }], m)) || !m.pl.length;
 }
-const visibleAqui = (m) => m.libre || (T.planta < 0 ? m.base : m.pl.includes(T.planta));
+const visibleAqui = (m) => m.libre || m.l === "sniper" || // desde un tejado te alcanza estés en la planta que estés
+  (T.planta < 0 ? m.base : m.pl.includes(T.planta));
 const nombrePlanta = (i) => (i < 0 ? GEO.baseName || "Planta base" : GEO.floors[i].n);
 
 /* ── Construcción de marcadores ──────────────────────────── */
@@ -671,7 +757,7 @@ function envolvente(pts) {
 }
 
 function construye() {
-  marcas = []; capas = [];
+  marcas = []; capas = []; T.mira = null;
   const capa = (id, n, g, icono, color, extra = {}) => { capas.push({ id, n, g, icono, color, num: 0, ...extra }); return capas.at(-1); };
   const pon = (l, m) => { m.l = l.id; m.color ??= l.color; m.icono ??= l.icono; if (!m.sub) l.num++; calculaPlantas(m); marcas.push(m); };
   const zona = (z) => ({ x: z[0], y: z[1], z: z[2], top: z[3], bot: z[4], poli: z[5] });
@@ -715,10 +801,10 @@ function construye() {
   for (const g of Object.values(zonas)) g.forEach((m, i) => (m.fan = i - (g.length - 1) / 2));
 
   const puntos = (id, n, g, icono, color, lista, t, prio, extra) => { if (!lista.length) return; const l = capa(id, n, g, icono, color); for (const p of lista) pon(l, { t, n, x: p[0], y: p[1], z: p[2], prio, ...(extra?.(p) || {}) }); };
-  puntos("sniper", "Francotiradores Scav", "Enemigos", "mira", COLOR.coral, D.spawns.sniper, "glifo", 6);
+  puntos("sniper", "Francotiradores Scav", "Enemigos", "mira", COLOR.coral, D.spawns.sniper, "glifo", 6, () => ({ n: "Francotirador Scav" }));
   puntos("pmc", pmc ? "Inicio de PMC" : "Inicio de PMC (enemigos)", "Enemigos", "persona", COLOR.pmc, D.spawns.pmc, "spawn", 2);
   if (!pmc) puntos("inicio", "Tu posible inicio (Scav)", "Enemigos", "persona", COLOR.ambos, D.spawns.scav.filter((s) => s[3] & 1), "spawn", 2);
-  puntos("scav", "Scavs de la IA", "Enemigos", "persona", COLOR.scav, D.spawns.scav.filter((s) => s[3] & 2), "spawn", 1);
+  puntos("scav", "Scavs de la IA", "Enemigos", "persona", COLOR.scav, D.spawns.scav.filter((s) => s[3] & 2), "spawn", 1, () => ({ n: "Scav de la IA" }));
 
   // Loot
   if (D.loose.length) {
@@ -740,7 +826,7 @@ function construye() {
   // Peligros
   if (D.hazards.length) {
     const l = capa("minas", "Minas y francotiradores del borde", "Peligros", "mina", "#c8402f");
-    for (const [tipo, ...z] of D.hazards) pon(l, { t: "peligro", n: PELIGRO[tipo] || PELIGRO.hazard, icono: tipo === "minefield" ? "mina" : tipo === "sniper" ? "mira" : "alerta", prio: 1, ...zona(z) });
+    for (const [tipo, ...z] of D.hazards) pon(l, { t: "peligro", tipo, n: PELIGRO[tipo] || PELIGRO.hazard, icono: tipo === "minefield" ? "mina" : tipo === "sniper" ? "mira" : "alerta", prio: 1, ...zona(z) });
   }
   if (D.mortar.length) { const l = capa("mortero", "Zonas de mortero", "Peligros", "bomba", "#d98a6a"); for (const z of D.mortar) pon(l, { t: "mortero", n: "Zona de mortero", prio: 1, libre: true, ...zona(z) }); }
 
@@ -796,17 +882,18 @@ const Lienzo = L.Renderer.extend({
     const mpp = 1 / (Math.abs(GEO.transform[0]) * 2 ** this._map.getZoom());
     if (GEO.grid) this.rejilla(g);
     const soloTop = E.preset === "esencial" && !T.foco && mpp > 0.5; // alejado, «Esencial» enseña solo el mejor loot
-    const vis = marcas.filter((m) => seVe(m) && !(soloTop && m.t === "loot" && m.nivel < 2)).sort((a, b2) => a.prio - b2.prio);
+    const vis = marcas.filter((m) => m === T.mira || m === T.sel || (seVe(m) && !(soloTop && m.t === "loot" && m.nivel < 2))).sort((a, b2) => a.prio - b2.prio);
     { const a = this._map.containerPointToLayerPoint([4, 0]), z = this._map.containerPointToLayerPoint([this._map.getSize().x - 4, 0]); this.vista = [a.x, z.x]; }
     this.hits = []; const cajas = [], textos = [];
     for (const m of vis) {
       const p = this.pt(m.x, m.z), aqui = visibleAqui(m);
-      if (m.poli && (["peligro", "mortero"].includes(m.t) || m === T.sel || (m.t === "quest" && mpp < 1.2) || (m.t === "boss" && (m === T.sel || T.foco)))) this.zona(g, m, aqui);
+      if (m.poli && (["peligro", "mortero"].includes(m.t) || m === T.sel || m === T.mira || (m.t === "quest" && mpp < 1.2) || (m.t === "boss" && (m === T.sel || T.foco)))) this.zona(g, m, aqui);
       if (!b.contains(p)) continue;
       g.globalAlpha = aqui ? 1 : m.prio >= 7 ? 0.62 : 0.28;
       if (m.t === "rotulo") { this.rotulo(g, m, p, mpp, textos); continue; }
       const r = this[{ salida: "salida", transito: "salida", boss: "boss", punto: "puntito", spawn: "spawn", loot: "loot" }[m.t] || "glifo"](g, m, p, mpp, textos);
       if (r) this.hits.push({ m, x: r.x ?? p.x, y: r.y ?? p.y, r: r.r, aqui });
+      if (m === T.mira && m !== T.sel) this.aro(g, m, r?.x ?? p.x, r?.y ?? p.y, r?.r || 8);
       if (m === T.sel) { g.globalAlpha = 1; g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.beginPath(); { const q = (r?.r || 8) + 4, X = r?.x ?? p.x, Y = r?.y ?? p.y; g.rect(X - q, Y - q, q * 2, q * 2); } g.stroke(); }
     }
     this.yo(g);
@@ -828,6 +915,7 @@ const Lienzo = L.Renderer.extend({
     g.globalAlpha = (aqui ? 1 : 0.3) * (m.t === "mortero" ? 0.06 : m.icono === "alerta" ? 0.07 : m.t === "peligro" ? 0.2 : 0.16); g.fillStyle = m.color; g.fill();
     g.globalAlpha = aqui ? 0.75 : 0.25; g.strokeStyle = m.color; g.lineWidth = 1.3; g.setLineDash(m.t === "mortero" ? [7, 6] : []); g.stroke(); g.setLineDash([]);
   },
+  aro(g, m, x, y, r) { g.globalAlpha = 0.28; g.fillStyle = m.color; g.beginPath(); g.arc(x, y, r + 11, 0, TAU); g.fill(); g.globalAlpha = 1; g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 6, 0, TAU); g.stroke(); },
   disco(g, p, r, color, borde = COLOR.suelo) { g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.fillStyle = color; g.fill(); g.lineWidth = 1.5; g.strokeStyle = borde; g.stroke(); },
   dibujo(g, n, x, y, t, color) { g.save(); g.translate(x - t / 2, y - t / 2); g.scale(t / 24, t / 24); g.fillStyle = color; g.fill(trazo(n)); g.restore(); },
   puntito(g, m, p) { const r = 2.6; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.fillStyle = m.color; g.fill(); return { r: 4 }; },
@@ -851,14 +939,14 @@ const Lienzo = L.Renderer.extend({
     const r = mpp > 1 ? 8 : 10;
     if (m.t === "quest") { this.disco(g, p, r, m.color); } else { g.beginPath(); g.rect(p.x - r, p.y - r, r * 2, r * 2); g.fillStyle = m.color; g.fill(); g.strokeStyle = COLOR.suelo; g.lineWidth = 1.5; g.stroke(); }
     this.dibujo(g, m.icono, p.x, p.y, r * 1.55, COLOR.suelo);
-    if (m.rotulo && mpp < 1.4) textos.push({ s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: COLOR.tinta, a: g.globalAlpha });
+    if (m.rotulo && mpp < 1.4) textos.push({ m, s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: COLOR.tinta, a: g.globalAlpha });
     return { r: r + 1 };
   },
   salida(g, m, p, mpp, textos) {
     const r = m.prio >= 7 ? 11 : 8;
     g.fillStyle = m.color; g.strokeStyle = "#0a0d0fd0"; g.lineWidth = 3; caja2(g, p.x - r, p.y - r, r * 2, r * 2, r * 0.5); g.stroke(); g.fill();
     this.dibujo(g, m.icono, p.x, p.y, r * 1.6, "#0c0f11");
-    if (m.prio >= 7 || mpp < 0.8) textos.push({ s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: m.color, a: g.globalAlpha });
+    if (m.prio >= 7 || mpp < 0.8) textos.push({ m, s: m.n, x: p.x, y: p.y, r, prio: m.prio, color: m.color, a: g.globalAlpha });
     return { r };
   },
   boss(g, m, p, mpp, textos) {
@@ -893,7 +981,7 @@ const Lienzo = L.Renderer.extend({
     if (dentro) sitios.push([xc, t.y + d], [xc, t.y - d - h]);
     const cabe = sitios.find((q) => (!dentro || (q[0] > v[0] && q[0] + w < v[1])) && libre(q));
     if (!cabe) return;
-    const [x, y] = cabe; cajas.push([x, y, x + w, y + h]);
+    const [x, y] = cabe; cajas.push([x, y, x + w, y + h]); if (t.m) this.hits.push({ m: t.m, x, y, w, h, r: 0, aqui: true });
     g.fillStyle = "#12171aeb"; caja2(g, x, y, w, h, 6); g.fill(); g.fillStyle = t.color; g.fillText(t.s, x + 7, y + h / 2 + 0.5);
   },
   yo(g) {
@@ -910,9 +998,10 @@ const Lienzo = L.Renderer.extend({
     this.disco(g, p, 9, "#fff"); this.disco(g, p, 4.5, COLOR.coral, COLOR.coral);
   },
   busca(pt, radio) {
-    const sal = (h) => h.d <= 0 && (h.m.t === "salida" || h.m.t === "transito"); // lo pegado a una salida no la tapa, aunque sea de otra planta
-    return (this.hits || []).map((h) => ({ ...h, d: Math.hypot(h.x - pt.x, h.y - pt.y) - h.r })).filter((h) => h.d < radio)
-      .sort((a, b) => sal(b) - sal(a) || (sal(a) && a.d - b.d) || (b.aqui - a.aqui) || (b.m.prio - a.m.prio) || (a.d - b.d));
+    const sal = (h) => h.d <= 0 && !h.w && (h.m.t === "salida" || h.m.t === "transito" || h.m.l === "sniper"); // lo pegado a una salida no la tapa, aunque sea de otra planta
+    const foto1 = (h) => +!!fotosM(h.m).length, ya = new Set(); // con dos salidas en el mismo punto gana la que tiene foto
+    return (this.hits || []).map((h) => ({ ...h, d: h.w ? (pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h ? 0 : 1e3) : Math.hypot(h.x - pt.x, h.y - pt.y) - h.r })).filter((h) => h.d < radio)
+      .sort((a, b) => sal(b) - sal(a) || (sal(a) && (Math.round(a.d) - Math.round(b.d) || foto1(b) - foto1(a) || a.d - b.d)) || (b.aqui - a.aqui) || (b.m.prio - a.m.prio) || (a.d - b.d)).filter((h) => !ya.has(h.m) && ya.add(h.m));
   },
 });
 
@@ -947,6 +1036,7 @@ async function ponPlano() {
   if (GEO.svgPath && !svgRaiz) {
     try { svgRaiz = await cargaSvg(); } catch { if (yo === turno && quiere) avisa("No se ha podido descargar el plano. Los marcadores siguen funcionando."); }
     if (yo !== turno || base) return;
+    pintaAereas($("cuerpo")); pintaAereas($("ficha"));
   }
   if (quiere && svgRaiz) {
     base = L.svgOverlay(svgRaiz, limites(GEO.svgBounds || GEO.bounds), { className: "plano", interactive: false }).addTo(map);
@@ -978,7 +1068,7 @@ function ponPlanta() {
 function cambiaPlanta(i) { if (i === T.planta) return; T.planta = i; ponPlanta(); T3?.ponPlanta(); if (GEO.propio && i >= 0) avisa("De esta planta aún no hay plano: verás solo sus marcadores."); }
 
 function creaMapa() {
-  map?.remove(); base = extra = svgRaiz = null; T.planta = -1;
+  map?.remove(); base = extra = svgRaiz = null; planoImg = {}; T.planta = -1;
   const b = limites(GEO.bounds);
   map = L.map($("lienzo"), { crs: crs(GEO), zoomControl: false, attributionControl: false, zoomSnap: 0.1, zoomDelta: 0.8, wheelPxPerZoomLevel: 110, minZoom: 0, maxZoom: Math.max(GEO.maxZoom, 6) + 1.5, maxBounds: b.pad(0.6), maxBoundsViscosity: 0.6 });
   encuadra(false);
@@ -1001,12 +1091,15 @@ function creaMapa() {
 function encuadra(anim = true) {
   if (T3 && anim) return T3.encuadra();
   const movil = innerWidth <= 860, op = movil ? { paddingTopLeft: [8, 170], paddingBottomRight: [8, 12] } : { paddingTopLeft: [90, 70], paddingBottomRight: [130, 20] };
-  map.fitBounds(limites(GEO.vista || GEO.svgBounds || GEO.bounds), { ...op, animate: anim });
+  const b = limites(GEO.vista || GEO.svgBounds || GEO.bounds); if (GEO.vista) for (const m of marcas) if (m.t === "salida" || m.t === "transito") b.extend([m.z, m.x]);
+  map.fitBounds(b, { ...op, animate: anim });
 }
 function vuelaA(m, cerca = 0.35) {
   if (T3) return T3.vuelaA(m, cerca);
   const z = Math.min(map.getMaxZoom(), Math.log2(1 / (cerca * Math.abs(GEO.transform[0]))));
-  map.flyTo([m.z, m.x], Math.max(map.getZoom(), z), { duration: 0.6 });
+  const zz = Math.max(map.getZoom(), z); let c = L.latLng(m.z, m.x);
+  if (innerWidth <= 860 && !$("ficha").hidden) c = map.unproject(map.project(c, zz).add([0, ($("ficha").offsetHeight - 130) / 2]), zz); // en el móvil la ficha tapa la mitad de abajo
+  map.flyTo(c, zz, { duration: 0.6 });
 }
 function vuelaATodos(ms) {
   if (!ms.length) return;
@@ -1118,10 +1211,12 @@ function pintaCtl() {
 }
 
 const etiquetasSalida = (d) => [d.coop && "Coop.: un PMC y un Scav juntos", d.flare && "Pide bengala verde", d.car && "Vehículo, un solo viaje", d.item && (objeto(d.item[0]).id === "5449016a4bdc2d6f028b456f" ? `Cuesta ${d.item[1].toLocaleString(E.idioma)} ₽` : `Necesitas ${objeto(d.item[0]).n}${d.item[1] > 1 ? " ×" + d.item[1].toLocaleString(E.idioma) : ""}`), d.out && "Fuera del plano según los datos"].filter(Boolean);
-const filaMarca = (m, s, v, icono) => `<button class="fila${icono ? " exfil" : ""}" data-m="${marcas.indexOf(m)}" style="--c:${m.color}">${icono || `<span class="ic">${ico(m.icono)}</span>`}<span class="n">${esc(m.n)}</span><span class="v">${v || ""}</span>${s ? `<span class="s">${s}</span>` : ""}</button>`;
+const filaMarca = (m, s, v, icono, n = m.n) => `<button class="fila${icono ? " exfil" : ""}" data-m="${marcas.indexOf(m)}" style="--c:${m.color}">${icono || `<span class="ic">${ico(m.icono)}</span>`}<span class="n">${esc(n || m.n)}</span><span class="v">${v || ""}</span>${s ? `<span class="s">${s}</span>` : ""}</button>`;
 
 const TIPOSAL = { pmc: "Salida de PMC", scav: "Salida de Scav", shared: "Salida de PMC y Scav" };
-const placa = (m, t) => { const f = fotosM(m)[0]; return f ? `<span class="ex cf${f.osc ? " osc" : ""}"><img src="${srcF(f)}" alt="" loading="lazy"><b>${t}</b></span>` : `<span class="ex">${t}</span>`; };
+const placa = (m, t) => { const f = fotosM(m)[0]; return f ? `<span class="ex cf${f.osc ? " osc" : ""}"><img src="${srcF(f)}" alt="" loading="lazy"><b>${t}</b></span>` : hayAerea(m) ? `<span class="ex cf">${hueco(m)}<b>${t}</b></span>` : `<span class="ex">${t}</span>`; };
+/** Puestos de francotirador, juntando los que están a pocos metros */
+function puestos() { const l = []; for (const m of marcas) if (m.l === "sniper") { const p = l.find((x) => Math.hypot(x[0].x - m.x, x[0].z - m.z) < 25); p ? p.push(m) : l.push([m]); } return l; }
 function vistaRaid() {
   const cerca = salidasCerca(), tr = marcas.filter((m) => m.t === "transito"), jefes = D.bosses.filter((b) => b.s !== "santa-claus");
   const goons = IDX.goons[E.modo]?.[0];
@@ -1141,6 +1236,7 @@ function vistaRaid() {
     const s = [b.zonas.length ? [...new Set(b.zonas.map((z) => z.n).filter(Boolean))].slice(0, 4).map(esc).join(", ") || `${b.zonas.length} ${b.zonas.length === 1 ? "zona" : "zonas"} en el mapa` : "Sin zona fija", b.w.length > 1 && `${b.w.length} oleadas`, g.length && "con " + g.map((x) => `${x[1] === x[2] ? x[1] : x[1] + "–" + x[2]} ${esc(x[0])}`).join(" y ")].filter(Boolean).join(" · ") + (t ? ` · desde el min ${Math.round(t / 60)}<span data-min="${t / 60}"></span>` : "");
     return `<button class="fila jefe" data-boss="${b.s}">${b.img ? `<img src="${esc(b.img)}" alt="" loading="lazy">` : `<span class="ic" style="--c:var(--coral)">${ico("craneo")}</span>`}<span class="n">${esc(b.n)}</span><span class="v">${pct(max)}</span><span class="s">${s}</span></button>`;
   }).join("")}</div>` : `<p class="nota">Ningún jefe en esta versión.</p>`;
+  const pu = puestos(); if (pu.length) h += `<h2>Francotiradores Scav <small>${pu.length} ${pu.length === 1 ? "puesto" : "puestos"}</small></h2><div class="lista">${pu.map((g, i) => { const n = cercaDe(g[0]); return filaMarca(g[0], g.length > 1 ? `${g.length} puntos posibles` : "", "", placa(g[0], String(i + 1)), n && "Cerca de " + n); }).join("")}</div>`;
   if (D.access.length) h += `<h2>Para entrar</h2><div class="lista">${D.access.map((i) => { const o = objeto(i); return `<div class="fila"><img class="obj" style="--f:${fondo(o.precio)}" src="${o.img}" alt=""><span class="n">${esc(o.n)}</span><span class="v">${rublos(o.precio)}</span></div>`; }).join("")}</div>`;
   return h;
 }
@@ -1191,7 +1287,7 @@ function pintaCuerpo(arriba) {
   if (!D) return;
   const c = $("cuerpo"), y = c.scrollTop;
   c.innerHTML = `<section>${{ raid: vistaRaid, loot: vistaLoot, mis: vistaMis, capas: vistaCapas }[E.tab]()}</section>`;
-  c.scrollTop = arriba ? 0 : y; tic();
+  c.scrollTop = arriba ? 0 : y; tic(); pintaAereas(c);
 }
 
 /* Ficha del marcador */
@@ -1215,11 +1311,16 @@ function selecciona(m, otros = []) {
     h = `<div class="celdas">${m.items.map((i) => [i, objeto(i)]).sort((a, b) => b[1].precio - a[1].precio).map(([i, o]) => `<button class="celda" data-obj="${i}" style="--f:${fondo(o.precio)}" title="${esc(o.n)} · ${rublos(o.precio)}${o.celdas > 1 ? ` · ${rublos(o.precio / o.celdas)} por casilla` : ""}"><i>${esc(o.corto)}</i><img src="${o.img}" alt="${esc(o.n)}" loading="lazy"><b>${rublos(o.precio)}</b></button>`).join("")}</div>`;
   }
   if (m.t === "lock") { const o = objeto(m.llave); tipo = (CERRADURA[m.tipo] || "Cerradura") + (m.luz ? " · necesita corriente" : ""); dato("precio de la llave", rublos(o.precio)); h = `<img src="${o.img}" alt="" width="64" height="64"> `; }
+  if (m.l === "sniper") { tipo = "Puesto de francotirador"; h = `<p class="nota">Desde aquí vigila un Scav de la IA con rifle de precisión. Si cruzas por delante, hazlo a cubierto y sin pararte.</p>`; }
+  if (m.t === "peligro" && m.tipo) tipo = "Zona peligrosa";
   if (m.t === "spawn") h = `<p class="nota">${m.l === "scav" ? "Aquí puede aparecer un Scav de la IA." : "Aquí puede empezar un jugador."}</p>`;
   if (m.t === "quest") { tipo = `Misión de ${esc(m.q.t)}`; h = `<p>${esc(m.o.d)}</p>${m.o.q ? `<p class="nota">Objeto: ${esc(m.o.q)}</p>` : ""}${m.o.k ? `<p class="nota">Llave: ${m.o.k.map((i) => esc(objeto(i).n)).join(", ")}</p>` : ""}<a class="enlace" href="${esc(m.q.w)}" target="_blank" rel="noopener">Guía en la wiki ${ico("fuera")}</a>`; }
-  const fs = fotosM(m); if (otros.length) h += `<div class="otros"><span class="nota">También aquí</span><div class="lista">${otros.map((o) => filaMarca(o)).join("")}</div></div>`;
-  f.innerHTML = `<button class="x" data-act="cierra" aria-label="Cerrar ficha">${ico("cerrar")}</button><h3>${esc(m.n)}</h3><p class="tipo" style="color:${m.color}">${tipo}</p>${fs.length ? `<div class="tira" data-galeria>${fs.slice(0, 7).map((x) => botonF(x, m.n)).join("")}</div>` : ""}${datos.length ? `<div class="datos">${datos.join("")}</div>` : ""}${h}`;
-  f.hidden = false; f.scrollTop = 0;
+  const fs = fotosM(m), fc = fs.length ? [] : fotosCosa(m).map((x) => ({ ...x, pie: PIECOSA[m.tipo || m.l] })), al = fs.length && !m.l.startsWith("c:") ? [] : alrededor(m), cd = m.zona?.n || m.t === "salida" || m.t === "transito" ? "" : cercaDe(m), hm = marcas.filter((x) => x.l === m.l && x.t === m.t), im = hm.indexOf(m);
+  const ver = hayAerea(m) && (!fs.length || m.l.startsWith("c:")) ? `<button class="aerb" data-act="cerca" aria-label="Acercarse a este punto en el mapa">${hueco(m)}</button>` : "";
+  if (al.length) h += `<h4>Fotos de los alrededores</h4><div class="rollo" data-galeria>${al.map((x) => `<span class="af">${botonF(x)}<small>a ${Math.round(x.d)} m</small></span>`).join("")}</div>`;
+  if (otros.length) h += `<div class="otros"><span class="nota">También aquí</span><div class="lista">${otros.map((o) => filaMarca(o)).join("")}</div></div>`;
+  f.innerHTML = `<button class="x" data-act="cierra" aria-label="Cerrar ficha">${ico("cerrar")}</button>${(m.t === "boss" || m.t === "punto") && m.d.img ? `<img class="cara" src="${esc(m.d.img)}" alt="">` : ""}<h3>${esc(m.n)}</h3><p class="tipo" style="color:${m.color}">${tipo}</p>${cd ? `<p class="cer">${ico("chincheta")}${esc("Cerca de " + cd)}</p>` : ""}${ver}${fc.length ? `<div class="tira" data-galeria>${fc.map((x) => botonF(x)).join("")}</div><p class="pief">${fc[0].pie}</p>` : ""}${fs.length ? `<div class="tira" data-galeria>${fs.slice(0, 7).map((x) => botonF(x, m.n)).join("")}</div>` : ""}${datos.length ? `<div class="datos">${datos.join("")}</div>` : ""}${h}<div class="pasos">${hm.length > 1 ? `<button data-paso="-1" aria-label="Anterior">${ico("pasa")}</button><span>${im + 1} de ${hm.length}</span><button data-paso="1" aria-label="Siguiente">${ico("pasa")}</button>` : ""}<button class="btn" data-act="enlace">${ico("enlace")}Copiar enlace</button></div>`;
+  f.hidden = false; f.scrollTop = 0; pintaAereas(f);
 }
 
 function enfoca(n, test) {
@@ -1804,10 +1905,11 @@ P.mapa = (s) => {
     const l = d ? [...d.extracts, ...d.transits].map((x) => [x, fotosSalida(F, x)]) : [];
     if (l.length) z.innerHTML = ventana("Salidas", `<div class="mural">${l.sort((a, b) => !!b[1].length - !!a[1].length).map(([x, f]) => { f.forEach((y) => ya.add(y.id)); return `<figure data-galeria>${f.map((y, i) => (i ? botonF(y, x.n).replace('class="foto', 'hidden class="foto') : botonF(y, x.n))).join("")}<figcaption><b>${esc(x.n)}</b>${[`<span>${TIPOSAL[x.f] || "Tránsito"}</span>`, ...etiquetasSalida(x).map((y) => `<span>${esc(y)}</span>`)].join(" · ")}</figcaption></figure>`; }).join("")}</div>`, l.length);
     if (m.wiki) fotosW(tituloW(m.wiki), ya);
+    if (d?.spawns.sniper.length) planosEn("planos", "Francotiradores Scav", [s], (d) => d.spawns.sniper.map((p, i) => [String(i + 1), [[p[0], p[2]]]]));
   };
   return `<div class="ficha"><div class="izq"><section class="vent"><h2>${esc(m.name)}</h2><img class="ancha" src="assets/mapas/${m.slug}.webp" alt=""><div class="dentro">${datos([["Duración", m.duration + " min"], ["Jugadores", esc(m.players)], ["Scav jugador", m.scav ? "Sí" : "No"]])}<button class="btn ancho fuerte" data-abre="${m.slug}">Abrir el mapa</button>${m.wiki ? `<a class="btn ancho" href="#/wiki/${esc(m.wiki)}">Leer en la wiki</a>` : ""}</div></section></div>
   <div class="dcha">${js.length ? ventana("Jefes", `<div class="caras">${js.map(([b, c]) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${pct(c)}</span></a>`).join("")}</div>`) : ""}
-  <div id="ui-salidas"></div><div id="ui-fotosw"></div>
+  <div id="ui-salidas"></div><div id="ui-planos"></div><div id="ui-fotosw"></div>
   ${ll.length ? ventana("Llaves", celdas(ll.map((i) => [+i]), (x) => celda(x[0], 0, flea(x[0]) ? rublos(flea(x[0])) : "")), ll.length) : ""}
   ${qs.length ? ventana("Misiones", qs.sort((a, b) => hecha(a) - hecha(b) || (a.l || 0) - (b.l || 0)).map((q) => `<p class="lin">${enlaceQ(q)}<span class="tenue">nivel ${q.l || 1} · ${esc(G.t[q.c].n)}</span></p>`).join(""), qs.length) : ""}</div></div>`;
 };
@@ -2011,11 +2113,11 @@ const Lienzo3 = Lienzo.extend({
     const lejos = v.mpp(v.ctl.target), soloTop = E.preset === "esencial" && !T.foco && lejos > 0.5;
     this.vista = [4, w - 4]; this.hits = []; const cajas = [], textos = [], vis = [];
     for (const m of marcas) {
-      if (!seVe(m) || (soloTop && m.t === "loot" && m.nivel < 2)) continue;
+      if (m !== T.mira && m !== T.sel && (!seVe(m) || (soloTop && m.t === "loot" && m.nivel < 2))) continue;
       const p = v.marca(m); if (p.ok) vis.push([m, p]);
     }
     vis.sort((a, b) => a[0].prio - b[0].prio || b[1].d - a[1].d);
-    for (const [m] of vis) if (m.poli && (["peligro", "mortero"].includes(m.t) || m === T.sel || (m.t === "quest" && lejos < 1.2) || (m.t === "boss" && T.foco))) this.zona(g, m, visibleAqui(m));
+    for (const [m] of vis) if (m.poli && (["peligro", "mortero"].includes(m.t) || m === T.sel || m === T.mira || (m.t === "quest" && lejos < 1.2) || (m.t === "boss" && T.foco))) this.zona(g, m, visibleAqui(m));
     for (const [m, p] of vis) {
       if (p.x < -40 || p.x > w + 40 || p.y < -40 || p.y > h + 60) continue;
       const aqui = visibleAqui(m), alto = ["salida", "transito", "boss"].includes(m.t);
@@ -2026,6 +2128,7 @@ const Lienzo3 = Lienzo.extend({
       }
       const r = this[{ salida: "salida", transito: "salida", boss: "boss", punto: "puntito", spawn: "spawn", loot: "loot" }[m.t] || "glifo"](g, m, p, p.mpp, textos);
       if (r) this.hits.push({ m, x: r.x ?? p.x, y: r.y ?? p.y, r: r.r, aqui });
+      if (m === T.mira && m !== T.sel) this.aro(g, m, r?.x ?? p.x, r?.y ?? p.y, r?.r || 8);
       if (m === T.sel) { const q = (r?.r || 8) + 4, X = r?.x ?? p.x, Y = r?.y ?? p.y; g.globalAlpha = 1; g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.strokeRect(X - q, Y - q, q * 2, q * 2); }
     }
     this.yo(g);
@@ -2372,10 +2475,12 @@ async function abre(id) {
   construye(); guarda(); history.replaceState(null, "", `#${v.id}/${E.modo}/${E.bando}`);
   pintaSeg(); pintaPre(); pintaCuerpo(!mismo);
   if (mismoPlano) { pintaPlantas(); lienzo.pinta(); } else { if (T3) { turno3++; T3.quita(); T3 = null; } creaMapa(); }
+  pintaAereas($("cuerpo"));
   if (E.tres && !T3) pon3();
   pintaCtl();
+  if (T.sitio) { const [l, x, z] = T.sitio, q = marcas.filter((k) => k.l === l && k.t !== "punto").map((k) => [Math.hypot(k.x - x, k.z - z), k]).sort((a, b) => a[0] - b[0])[0]; T.sitio = null; if (q?.[0] < 15) { selecciona(q[1]); if (!T3 && !E.tres) vuelaA(q[1], 0.3); } }
 }
-function leeHash() { const [m, modo, bando] = location.hash.slice(1).split("/"); if (MODOS[modo]) E.modo = modo; if (BANDOS[bando]) E.bando = bando; return m; }
+function leeHash() { const [m, modo, bando, sitio] = location.hash.slice(1).split("/"); T.sitio = sitio ? decodeURIComponent(sitio).split(",") : null; if (MODOS[modo]) E.modo = modo; if (BANDOS[bando]) E.bando = bando; return m; }
 
 /* ── Eventos ─────────────────────────────────────────────── */
 const refresca = () => { guarda(); lienzo.pinta(); pintaPre(); };
@@ -2391,6 +2496,7 @@ document.addEventListener("click", (e) => {
   else if (d.tab) { const p = $("panel"), movil = innerWidth <= 860; if (movil && p.classList.contains("abierto") && E.tab === d.tab) p.classList.remove("abierto"); else { E.tab = d.tab; p.classList.add("abierto"); selecciona(null); } guarda(); pintaSeg(); pintaCuerpo(true); }
   else if (d.pre) { E.preset = d.pre; E.capas = {}; sinFoco(); refresca(); pintaCuerpo(); }
   else if (d.planta) cambiaPlanta(+d.planta);
+  else if (d.paso) { const l = marcas.filter((x) => x.l === T.sel.l && x.t === T.sel.t), m = l[(l.indexOf(T.sel) + +d.paso + l.length) % l.length]; selecciona(m); vuelaA(m, 0.35); }
   else if (d.m) { const m = marcas[+d.m]; sinFoco(); selecciona(m); vuelaA(m, 0.6); }
   else if (d.boss) { const x = D.bosses.find((q) => q.s === d.boss); if (x.zonas.length) enfoca(x.n, (m) => m.d === x); else avisa(`${x.n} no tiene zona fija: puede aparecer en cualquier parte.`); }
   else if (d.zloot) { const z = zonasLoot()[+d.zloot]; const s = new Set(z.ms); enfoca(z.n, (m) => s.has(m)); }
@@ -2423,6 +2529,12 @@ function accion(a) {
   else if (T3 && a === "arboles") { E.sinArboles = !E.sinArboles; guarda(); T3.ponPlanta(); pintaCtl(); }
   else if (T3 && a === "separa") { E.despiece = !E.despiece; guarda(); T3.ponPlanta(); T3.encuadra(); pintaCtl(); }
   else if (a === "cierra") selecciona(null);
+  else if (a === "cerca" && T.sel) vuelaA(T.sel, 0.07);
+  else if (a === "enlace" && T.sel) {
+    const m = T.sel, u = `${location.href.split("#")[0]}#${DEF.id}/${E.modo}/${E.bando}/${[m.l, m.x, m.z].join(",")}`;
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: `${m.n} · ${MAPA.name}`, url: u }).catch(() => {});
+    else navigator.clipboard?.writeText(u).then(() => avisa("Enlace copiado: abre el mapa en este punto."), () => avisa("No he podido copiar el enlace."));
+  }
   else if (a === "todasmis") { E.todasMis = !E.todasMis; if (E.todasMis) E.capas.quest = true; refresca(); pintaCuerpo(); }
 }
 document.addEventListener("change", (e) => { const c = e.target.dataset?.capa; if (c) { E.capas[c] = e.target.checked; refresca(); } });
@@ -2435,8 +2547,8 @@ $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") elige(0); if 
 $("q").addEventListener("focus", (e) => busca(e.target.value));
 /* Pasar por encima de una fila del panel enseña lo mismo que pasar por su marcador */
 $("cuerpo").addEventListener("mouseover", (e) => {
-  const f = e.target.closest("[data-m],[data-llave]"); if (!f || matchMedia("(hover:none)").matches || innerWidth <= 860) return globo();
-  const m = f.dataset.m ? marcas[+f.dataset.m] : marcas.find((x) => x.llave === +f.dataset.llave), z = $("zona").getBoundingClientRect(); globo(m, -6, f.getBoundingClientRect().top - z.top - 14, z.width, z.height);
+  const f = e.target.closest("[data-m],[data-llave],[data-boss]"); if (!f || matchMedia("(hover:none)").matches || innerWidth <= 860) return globo();
+  const m = f.dataset.m ? marcas[+f.dataset.m] : f.dataset.boss ? marcas.find((x) => x.t === "boss" && x.d.s === f.dataset.boss) : marcas.find((x) => x.llave === +f.dataset.llave); if (!m) return globo(); const z = $("zona").getBoundingClientRect(); globo(m, -6, f.getBoundingClientRect().top - z.top - 14, z.width, z.height);
 });
 $("cuerpo").addEventListener("mouseleave", () => globo());
 { const v = $("visor"); let x0 = null;

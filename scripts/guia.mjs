@@ -122,10 +122,10 @@ export class Guia {
       });
       return sin0({
         id: q.id, n: tasks.t(q.name), en: tasks.en(q.name), s: q.normalizedName, c: idT.get(q.trader), l: q.minPlayerLevel ?? 0, m: q.map ? mapa(q.map) : null, w: q.wikiLink?.split("/wiki/")[1], x: q.experience, img: q.taskImageLink ? 1 : 0,
-        kp: q.kappaRequired ? 1 : 0, lk: q.lightkeeperRequired ? 1 : 0, fc: q.factionName !== "Any" ? q.factionName : null, rst: q.restartable ? 1 : 0, esp: q.availableDelaySecondsMin || 0,
+        kp: q.kappaRequired ? 1 : 0, lk: q.lightkeeperRequired ? 1 : 0, av: q.otherRequirements?.some((r) => /dialogue|globalVariable/.test(r.type)) ? 1 : 0, fc: q.factionName !== "Any" ? q.factionName : null, rst: q.restartable ? 1 : 0, esp: q.availableDelaySecondsMin || 0,
         pre: q.taskRequirements.map((r) => [idQ.get(r.task), r.status.join()]).filter((r) => r[0] >= 0), rc: (q.traderRequirements ?? []).map((r) => [idT.get(r.trader), r.requirementType, r.value, r.compareMethod]),
         o, fallo: (q.failConditions ?? []).map((f) => tasks.t(f.description)).filter((s) => s && !/^[0-9a-f]{24}/.test(s)), ini: premio(q.startRewards), fin: premio(q.finishRewards),
-      }, "img", "kp", "lk", "rst", "esp");
+      }, "img", "kp", "lk", "av", "rst", "esp");
     })]);
 
     // Jefes y demás enemigos

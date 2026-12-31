@@ -227,7 +227,7 @@ input[type=range]{width:100%;accent-color:var(--luz);height:32px}
 
 /* ── Portada ───────────────────────────── */
 #ui-gcuerpo[data-pag=""]{max-width:none;padding:0}
-.heroe{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;min-height:min(600px,calc(100dvh - 330px));padding:32px 40px 30px;overflow:hidden}
+.heroe{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;min-height:clamp(400px,calc(100dvh - 404px),620px);padding:32px 40px 30px;overflow:hidden}
 .heroe .cuadro{position:absolute;inset:0;z-index:-1;-webkit-mask:linear-gradient(90deg,#0000 22%,#000 52%),linear-gradient(#0000,#000 12% 72%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 22%,#000 52%),linear-gradient(#0000,#000 12% 72%,#0000);mask-composite:intersect}
 .heroe .cuadro img{position:absolute;left:22%;top:50%;width:84%;height:auto;transform:translateY(-50%);animation:entra3 .45s}
 .heroe .titulo{font-size:clamp(76px,11vw,176px);line-height:.82;margin-bottom:18px;text-shadow:0 2px 30px #0f1316b0}
@@ -269,15 +269,17 @@ body.guia #ui-guia{display:grid}
 #ui-gmenu a{padding:0 13px;font-weight:550;line-height:68px;text-decoration:none;color:var(--tenue);position:relative;white-space:nowrap}
 #ui-gmenu a:hover{color:var(--tinta)}#ui-gmenu a[aria-current]{color:var(--tinta)}
 #ui-gmenu a[aria-current]::after{content:"";position:absolute;inset:auto 13px 14px;height:3px;border-radius:3px;background:var(--luz)}
-#ui-gsub{display:flex;gap:4px;padding:4px 40px 0;overflow-x:auto;scrollbar-width:none}
-#ui-gsub a{flex:none;padding:0 14px;line-height:36px;border-radius:18px;text-decoration:none;color:var(--tenue);font-weight:500;font-size:14.5px}
-#ui-gsub a:hover{color:var(--tinta)}#ui-gsub a[aria-current]{background:var(--panel2);color:var(--tinta)}
+#ui-gsub{display:flex;gap:22px;padding:0 40px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--linea)}
+#ui-gsub a{flex:none;line-height:44px;text-decoration:none;color:var(--tenue);font-weight:500;font-size:14.5px;border-bottom:2px solid transparent}
+#ui-gsub a:hover{color:var(--tinta)}#ui-gsub a[aria-current]{color:var(--tinta);border-color:var(--luz)}
 #ui-gbusca{position:relative;flex:0 1 290px}
 #ui-gbusca input{width:100%;height:42px;border:1px solid transparent;border-radius:10px;background:var(--panel2);padding:0 12px 0 40px}
 #ui-gbusca>svg{position:absolute;left:12px;top:12px;color:var(--tenue)}
 #ui-gres{position:absolute;top:48px;right:0;width:max(100%,420px);border-radius:var(--r);padding:8px 18px;max-height:min(70dvh,560px);overflow:auto}
 #ui-gres .fila{text-decoration:none;grid-template-columns:44px 1fr auto}#ui-gres .fila .ic{width:44px;height:44px;background:var(--alto);color:var(--tinta)}
 #ui-gres .n,#ui-gres .s{grid-column:2/-1}#ui-gres img,#ui-gres .ic{grid-row:1/3}
+#ui-gres .fila.ya{background:var(--alto)}#ui-gres h3{font:600 13.5px/1.3 var(--texto);color:var(--tenue);margin:8px 10px 6px}
+#ui-gbusca kbd{position:absolute;right:10px;top:10px;font:500 13px/22px var(--texto);color:var(--tenue);background:var(--alto);border-radius:6px;padding:0 8px;pointer-events:none}#ui-gbusca input:focus~kbd,#ui-gbusca input:not(:placeholder-shown)~kbd{display:none}
 #ui-gcab .seg{flex:none}#ui-gcab .seg button{min-height:36px;padding:0 13px;flex:0 0 auto}
 .idioma{height:42px;background:var(--panel2);border:1px solid transparent;border-radius:10px;padding:0 8px;font-weight:550;flex:none}
 #ui-gcuerpo{padding:26px 40px 72px;max-width:1520px}
@@ -294,7 +296,24 @@ body.guia #ui-guia{display:grid}
 .vent>.dentro{padding:12px 20px 20px}
 .vent h3{font:600 14px/1.3 var(--texto);color:var(--tenue);margin:18px 0 8px}.vent h3:first-child{margin-top:0}
 .ficha{display:grid;grid-template-columns:minmax(290px,380px) minmax(0,1fr);gap:16px;align-items:start}
-.izq>.vent>h2:first-child{font:800 38px/.95 var(--cond);padding-top:20px;padding-bottom:14px}
+/* Cabecera e índice de las fichas */
+.cabf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:20px}.cabf>div:first-child{flex:1 1 420px}
+.cabf p{margin:8px 0 0}.cabf .acc{display:flex;flex-wrap:wrap;gap:8px}.cabf .acc .i{width:18px;height:18px}.cabf .acc [aria-pressed=true] .i{color:var(--luz)}
+.ruta{display:flex;flex-wrap:wrap;font-size:14px;color:var(--tenue);margin-bottom:10px}.ruta a{text-decoration:none;padding:4px 0}.ruta a:hover{color:var(--tinta)}.ruta a::after{content:"/";margin:0 9px;color:var(--filo)}.ruta a:last-child::after{content:none}
+#ui-indp{position:sticky;top:0;z-index:5;display:flex;gap:22px;margin:0 -40px 18px;padding:0 40px;overflow-x:auto;scrollbar-width:none;background:var(--suelo);border-bottom:1px solid var(--linea)}
+#ui-indp button{flex:none;line-height:46px;font-weight:500;font-size:14.5px;color:var(--tenue);border-bottom:2px solid transparent}#ui-indp button:hover{color:var(--tinta)}#ui-indp [aria-current=true]{color:var(--tinta);border-color:var(--luz)}
+.dcha .vent{scroll-margin-top:62px}.izq.fija{position:sticky;top:64px}.izq .vent{margin-bottom:0}
+/* Preparar la raid y lo que pasa ahora */
+.tablon{border-top:1px solid var(--linea);margin-top:32px;padding-top:26px}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 40px}.tres .lista .fila{grid-template-columns:48px 1fr;padding:5px 0;border-radius:0}.tres .lista .fila+.fila{border-top:1px solid var(--linea)}.tres .lista img{width:48px;height:48px;grid-row:1/3;object-fit:contain;border-radius:var(--r2)}.tres .lista :is(.n,.s){grid-column:2}
+.tres h3{font:600 14px/1.3 var(--texto);color:var(--tenue);margin:0 0 10px}.tres h3 small{font:inherit;color:var(--luz);margin-left:4px}
+.tres .qn{justify-content:flex-start}.tres .qn a{margin-right:auto}.tres .qn .sigue{margin:0}.tres .qn b{font-weight:550}
+.tres .lista .fila{text-decoration:none}.tres .vacio{padding-top:0}
+.tunivel{display:flex;align-items:center;gap:10px;color:var(--tenue)}.tunivel .campo{width:76px;min-height:42px;text-align:center;color:var(--tinta);font-weight:600}
+.mapa .t .cq{color:var(--luz);font-weight:600}.mapa .cq:empty{display:none}
+.solom{display:none!important}
+.limpia{min-height:44px;padding:0 6px;color:var(--luz);font-weight:550}.limpia:hover{text-decoration:underline;text-underline-offset:3px}
+.caras.chicas{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.caras.chicas strong{font-size:21px;padding:10px 12px 3px}.caras.chicas .carta>span{padding:0 12px;color:#ff8a76;font-weight:600}
 .insp .gran{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--f) 80%,#fff),var(--f) 70%);display:grid;place-items:center;height:250px}
 .insp .gran img{max-width:86%;max-height:210px;object-fit:contain;filter:drop-shadow(0 10px 14px #0008)}
 .ancha{display:block;width:100%}.ancha.tope{max-height:360px;object-fit:cover;margin-bottom:16px;border-radius:16px}
@@ -326,6 +345,7 @@ body.guia #ui-guia{display:grid}
 .pest{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
 .pest>*{font-weight:500;font-size:14.5px;line-height:38px;padding:0 15px;border-radius:19px;background:var(--panel);color:var(--tenue);text-decoration:none}.pest>:hover{color:var(--tinta);background:var(--panel2)}.pest>[aria-pressed=true],.pest>[aria-current=true]{background:var(--tinta);color:var(--suelo)}
 .cuenta{color:var(--tenue)}
+@media(min-width:1100px){#ui-glista>.tabla{overflow:visible}#ui-glista>.tabla thead th{position:sticky;top:0;z-index:3;background:var(--suelo)}}
 .tabla table{width:100%;border-collapse:collapse}
 .tabla th{font-weight:500;font-size:13.5px;line-height:1.2;text-align:left;color:var(--tenue);padding:0 12px;height:42px;white-space:nowrap;border-bottom:1px solid var(--linea)}.tabla th button{font:inherit;min-height:42px}.tabla th button:hover{color:var(--tinta)}
 .tabla [aria-sort]{color:var(--tinta)}.tabla [aria-sort] button::after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:var(--luz);transform:translateY(2px)}.tabla [aria-sort=ascending] button::after{transform:translateY(-3px) rotate(180deg)}
@@ -374,7 +394,7 @@ body.guia #ui-guia{display:grid}
 .menu h2{margin:0 0 4px;color:var(--tenue);font-size:14px;font-weight:550}
 .menu a{display:block;font:800 27px/40px var(--cond);text-decoration:none}.menu a:hover,.menu a[aria-current]{color:var(--luz)}
 .credito{margin:32px 0 0}.elige .credito{margin-top:28px}
-@media(min-width:861px) and (max-width:1240px){#ui-gcab{padding:0 24px;gap:8px}#ui-gmenu a{padding:0 9px;font-size:14px}#ui-gmenu a[aria-current]::after{inset-inline:9px}#ui-gbusca{flex-basis:180px}#ui-gcab .seg button{padding:0 8px;font-size:13px}#ui-gcuerpo,.elige{padding-inline:24px}.heroe{padding-inline:24px}#ui-gsub{padding-inline:24px}#ui-rejilla{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:861px) and (max-width:1240px){#ui-gcab{padding:0 24px;gap:8px}#ui-gmenu a{padding:0 9px;font-size:14px}#ui-gmenu a[aria-current]::after{inset-inline:9px}#ui-gbusca{flex-basis:180px}#ui-gcab .seg button{padding:0 8px;font-size:13px}#ui-gcuerpo,.elige{padding-inline:24px}.heroe{padding-inline:24px}#ui-gsub{padding-inline:24px}#ui-indp{margin-inline:-24px;padding-inline:24px}#ui-rejilla{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:861px) and (max-width:1040px){.marca1{font-size:0;gap:0;margin-right:4px}}
 
 /* ── Móvil ─────────────────────────────── */
@@ -413,7 +433,9 @@ body.guia #ui-guia{display:grid}
   #ui-gmenu,.marca1{display:none}
   #ui-gcab{padding:10px 14px 6px;gap:8px;height:auto}#ui-gcab .seg button{padding:0 9px;font-size:13px}#ui-gcab .idioma{display:none}
   #ui-gbusca{flex:1}#ui-gbusca input{padding:0 6px 0 36px}#ui-gbusca>svg{left:11px}#ui-gres{position:fixed;top:62px;left:8px;right:8px;width:auto;max-height:calc(100dvh - 74px - var(--pie))}
-  #ui-gsub{padding:4px 14px 0}#ui-gsub a{padding:0 12px}
+  #ui-gsub{padding:0 14px;gap:20px}#ui-gbusca kbd{display:none}
+  .cabf{margin-bottom:14px;gap:14px}.cabf>div:first-child{flex-basis:100%}.cabf .acc{width:100%}.cabf .acc .btn{flex:1 1 auto;min-height:46px}#ui-indp{margin:0 -14px 14px;padding:0 14px;gap:20px}.izq.fija{position:static}
+  .solom{display:block!important}.demapa>.izq{order:2}.tablon{margin-top:26px;padding-top:22px}.caras.chicas{grid-template-columns:repeat(3,minmax(0,1fr))}.limpia{flex:1 1 100%;text-align:left;padding:0}
   #ui-gcuerpo{padding:18px 14px 44px}
   /* Portada: la maqueta arriba, el título encima de ella */
   .heroe{display:block;min-height:0;padding:min(52vw,250px) 14px 6px}
@@ -427,6 +449,11 @@ body.guia #ui-guia{display:grid}
   .op{display:none}.ficha,.dos2,.pres{grid-template-columns:minmax(0,1fr)}.pres>img{max-width:200px}
   .vent>h2{padding:15px 16px 0}.vent>.dentro{padding:10px 16px 16px}
   .tabla{margin:0 -14px;padding:0 4px;overflow-x:auto}.tabla td,.tabla th{padding-inline:8px}.tabla td{font-size:14px}.tabla .obj1{min-width:150px;gap:10px}.tabla .obj1 img{width:40px;height:40px}.tabla th{white-space:normal}
+  .tabla:not(.apila) :is(th,td):first-child{position:sticky;left:-4px;z-index:2;background:var(--suelo)}.vent .tabla:not(.apila) :is(th,td):first-child{background:var(--panel)}
+  .tabla:has(.cuantos) .obj1{min-width:0}.cuantos button{width:36px}.cuantos b{min-width:44px}
+  .apila{padding:0 14px;overflow:visible}.apila :is(table,tbody){display:block}.apila thead tr{display:flex;overflow-x:auto;scrollbar-width:none;gap:18px;border-bottom:1px solid var(--linea)}.apila th{flex:none;padding:0;border:0;display:flex;align-items:center}
+  .apila tbody tr{display:block;background:var(--panel);border-radius:var(--r);padding:6px 14px 10px;margin-top:10px}.apila tbody tr:hover td{background:none}
+  .apila td:not(.op){display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;padding:6px 0}.apila td:not(.op)::before{content:attr(data-n);color:var(--tenue);font-size:13.5px;flex:none}.apila td:empty,.apila td:first-child::before{display:none!important}.apila td .celdas.fijas{min-width:0;justify-content:flex-end}.apila td .celdas.fijas .celda{width:54px}.apila .cara span{display:inline}
   .qn{gap:12px}.qn .obj1 .mini2{display:none}.tabla .cara span{display:none}.tabla .cara{position:relative}.caras{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.comer{gap:14px}.comer img{width:76px;height:76px}
   .pest{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}.pest>*{flex:none}
   .fsel{flex:1 1 130px}.fsel select,.fsel .campo{max-width:none;width:100%}.filtros>.campo{flex-basis:100%;max-width:none}
@@ -482,7 +509,7 @@ body.guia #ui-guia{display:grid}
 
 <dialog id="ui-visor" aria-label="Foto ampliada"></dialog>
 <section id="ui-guia" aria-label="Guía">
-  <header id="ui-gcab"><a class="marca1" href="#/">RAIDMAP</a><nav id="ui-gmenu" aria-label="Secciones"></nav><div id="ui-gbusca"><input id="ui-gq" type="search" autocomplete="off" placeholder="Objeto, misión, jefe…" aria-label="Buscar en toda la guía"><div id="ui-gres" hidden></div></div><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div><select class="idioma" data-idioma aria-label="Idioma / Language / Язык"><option value="es">ES</option><option value="en">EN</option><option value="ru">RU</option></select></header>
+  <header id="ui-gcab"><a class="marca1" href="#/">RAIDMAP</a><nav id="ui-gmenu" aria-label="Secciones"></nav><div id="ui-gbusca"><input id="ui-gq" type="search" autocomplete="off" placeholder="Objeto, misión, jefe…" aria-label="Buscar en toda la guía"><kbd>/</kbd><div id="ui-gres" hidden></div></div><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div><select class="idioma" data-idioma aria-label="Idioma / Language / Язык"><option value="es">ES</option><option value="en">EN</option><option value="ru">RU</option></select></header>
   <div class="gdcha">
     <nav id="ui-gsub" aria-label="Páginas de esta sección"></nav>
     <main id="ui-gcuerpo"></main>
@@ -1444,6 +1471,10 @@ const ventana = (t, h, x = "") => `<section class="vent"><h2>${t}${x ? ` <small>
 const datos = (l) => `<dl class="datos2">${l.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 const vacio = (s) => `<p class="vacio">${s}</p>`;
 
+/** Cabecera de las fichas: camino de vuelta, título y lo que se puede hacer desde ahí. */
+const cabF = (ruta, t, sub, acc = "") => `<header class="cabf"><div><nav class="ruta" aria-label="Estás en">${ruta.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join("")}</nav><h1>${esc(t)}</h1>${sub ? `<p class="tenue">${sub}</p>` : ""}</div><div class="acc">${acc}</div></header><nav id="ui-indp" aria-label="En esta página" hidden></nav>`;
+const leerW = (h) => `<a class="btn" href="#/wiki/${h}">Leer en la wiki</a>`;
+
 /* Filtros: guardan en V y solo repintan la lista */
 const fSel = (k, n, op) => `<label class="fsel"><span>${n}</span><select data-f="${k}">${op.map(([v, t]) => `<option value="${esc(v)}" ${String(V[k] ?? "") === String(v) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 const fTxt = (k, n) => `<input class="campo" type="search" data-f="${k}" value="${esc(V[k] ?? "")}" placeholder="${esc(n)}" aria-label="${esc(n)}" autocomplete="off">`;
@@ -1452,13 +1483,15 @@ const fBot = (k, op) => `<div class="pest" role="group">${op.map(([v, t]) => `<b
 const filtros = (...x) => `<div class="filtros">${x.join("")}</div>`;
 const buscaTxt = (k) => { const p = plano((V[k] ?? "").trim()).split(/\s+/).filter(Boolean); return (s) => p.every((x) => s.includes(x)); };
 
+/* Tablas anchas que en el móvil pasan a una tarjeta por fila */
+const APILA = new Set(["tru", "fab"]);
 /** Tabla ordenable. cols: {k, n, v: valor para ordenar, h: celda, num, op: se oculta en móvil} */
 function tabla(id, cols, filas, orden, nada = "Nada con esos filtros.") {
   const st = (V["t:" + id] ??= { k: orden[0], d: orden[1], n: 60 }), c = cols.find((x) => x.k === st.k) || cols[0];
   if (!filas.length) return vacio(nada);
   const val = c.v, vals = new Map(filas.map((f) => [f, val(f)]));
   const l = [...filas].sort((a, b) => { const x = vals.get(a), y = vals.get(b); if (x == null || y == null) return (x == null) - (y == null); return (typeof x === "string" ? x.localeCompare(y, E.idioma) : x - y) * (st.d ? -1 : 1); });
-  return `<div class="tabla"><table><thead><tr>${cols.map((x) => `<th class="${x.num ? "num" : ""}${x.op ? " op" : ""}" ${x.k === st.k ? `aria-sort="${st.d ? "descending" : "ascending"}"` : ""}>${x.v ? `<button data-ord="${id}:${x.k}">${x.n}</button>` : x.n}</th>`).join("")}</tr></thead><tbody>${l.slice(0, st.n).map((f) => `<tr>${cols.map((x) => `<td class="${x.num ? "num" : ""}${x.op ? " op" : ""}">${x.h(f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${l.length > st.n ? `<button class="btn mas" data-mas="${id}">Ver más (${num(l.length - st.n)})</button>` : ""}`;
+  return `<div class="tabla${APILA.has(id) ? " apila" : ""}"><table><thead><tr>${cols.map((x) => `<th class="${x.num ? "num" : ""}${x.op ? " op" : ""}" ${x.k === st.k ? `aria-sort="${st.d ? "descending" : "ascending"}"` : ""}>${x.v ? `<button data-ord="${id}:${x.k}">${x.n}</button>` : x.n}</th>`).join("")}</tr></thead><tbody>${l.slice(0, st.n).map((f) => `<tr>${cols.map((x) => `<td class="${x.num ? "num" : ""}${x.op ? " op" : ""}" data-n="${esc(tr(x.n))}">${x.h(f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${l.length > st.n ? `<button class="btn mas" data-mas="${id}">Ver más (${num(l.length - st.n)})</button>` : ""}`;
 }
 
 /* ── Páginas ── */
@@ -1471,17 +1504,53 @@ const PADRE = { objeto: "objetos", mision: "misiones", comerciante: "comerciante
 /* Inicio y mapas */
 P[""] = () => {
   despues = async () => {
-    const c = $("estado"); if (!c) return;
+    const c = $("estado"), pinta = () => { pintaPlan(V.portada); pintaCuentas(); pintaAhora(); }; if (!c) return; if (G.q && G.modo === E.modo) pinta();
     const [s, t] = await Promise.all([fetch(API + "status").then((r) => r.json()).catch(() => null), cargaGuia().then(() => relojes()).catch(() => null)]);
     if (!c.isConnected) return;
+    if (G.q) pinta();
     const mal = s?.data?.currentStatuses?.filter((x) => x.status) ?? [], g = IDX.goons[E.modo]?.[0];
     c.innerHTML = [s && `<span><i class="luz ${mal.length ? "roja" : ""}"></i>${mal.length ? "Con problemas: " + mal.map((x) => esc(SERVICIO[x.name] || x.name)).join(", ") : "Servidores bien"}</span>`,
       g && `<span>Goons: <b>${esc(nombreMapa(g.m))}</b> ${haceRato(g.t)}</span>`, t && `<span>Repone antes: <b>${esc(t.n)}</b> <b data-rep="${t.i}"></b></span>`].filter(Boolean).join(""); late();
   };
   const g = IDX.goons[E.modo]?.[0], ve = IDX.maps.find((m) => m.slug === V.portada) || IDX.maps.find((m) => m.variants.some((v) => v.id === E.mapa)) || IDX.maps[0]; V.portada = ve.slug;
   return `<section class="heroe" id="ui-heroe">${heroe(ve)}</section><section class="elige"><header><h2>Elige mapa</h2><div id="ui-estado"></div></header>
-  <div id="ui-rejilla">${IDX.maps.map((m) => `<div class="mapa ${m === ve ? "ve" : ""}" data-mapa="${m.slug}"><button data-abre="${m.slug}"><span class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></span><span class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min${m.scav ? "" : " · solo PMC"}</span></span>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}</button></div>`).join("")}</div>${CREDITO}</section>`;
+  <div id="ui-rejilla">${IDX.maps.map((m) => `<div class="mapa ${m === ve ? "ve" : ""}" data-mapa="${m.slug}"><button data-abre="${m.slug}"><span class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></span><span class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min${m.scav ? "" : " · solo PMC"}</span><span class="cq"></span></span>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}</button></div>`).join("")}</div>
+  <section class="tablon"><header><h2><span>Antes de entrar en <span id="ui-plan-n">${esc(ve.name)}</span></span></h2><label class="tunivel">Tu nivel <input class="campo" type="number" min="1" max="79" data-pf="nivel" value="${perfil().nivel}"></label></header>${planCaja()}</section>
+  <section class="tablon" id="ui-ahora" hidden></section>${credito()}</section>`;
 };
+
+/* Plan de raid: lo que puedes hacer en un mapa con tu nivel y tus misiones */
+const planCaja = () => `<div id="ui-plan" class="tres"><p class="vacio">Cargando…</p></div>`;
+const quiza = (q) => q.av && !disponible(q) && disponible(q, 0);
+const tuyas = (s) => G.q.filter((q) => sirve(q) && disponible(q) && mapasQ(q).includes(s));
+function pintaPlan(s) {
+  const c = $("plan"); if (!c || !G.q) return; const sg = siguiendo(), aqui = (o) => !o.m?.length || o.m.includes(s);
+  const qs = tuyas(s).sort((a, b) => sg.has(b.id) - sg.has(a.id) || (b.l || 0) - (a.l || 0)), lleva = new Map(), pon = (i, n) => lleva.set(i, (lleva.get(i) || 0) + n);
+  for (const q of qs) for (const o of q.o) if (aqui(o)) { for (const g of o.k || []) if (!lleva.has(g[0])) pon(g[0], 1); if (/plantItem|mark/.test(o.t)) { const i = o.i?.length === 1 ? o.i[0] : o.ma; if (i >= 0) pon(i, o.c && o.t === "plantItem" ? o.c : 1); } }
+  const qz = G.q.filter((q) => sirve(q) && quiza(q) && mapasQ(q).includes(s)).length, t = perfil().tengo, falta = necesidades({ nd: 1 }).map((x) => [x, x.n - (t[G.o[x.i].id + (x.fir ? "f" : "")] || 0), G.donde.loot[x.i]?.[s] || 0]).filter((x) => x[1] > 0 && x[2]).sort((a, b) => !!b[0].fir - !!a[0].fir || b[2] - a[2]);
+  const mas = Object.keys(G.donde.loot).filter((i) => G.donde.loot[i][s]).map((i) => [+i, vale(+i)]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  c.innerHTML = `<div><h3>Tus misiones aquí${qs.length ? ` <small>${qs.length}</small>` : ""}</h3>${qs.slice(0, 5).map((q) => `<div class="lin qn">${caja(q)}<a href="#/mision/${q.s}"><b>${esc(q.n)}</b><small>${esc(G.t[q.c].n)}</small></a>${estrellaQ(q)}</div>`).join("") || vacio("Ninguna disponible con tu nivel. Marca las que ya has hecho y saldrán las siguientes.")}${qz ? `<p class="nota">${qz === 1 ? "Hay otra que el juego abre por diálogo o avance. Síguela con la estrella si ya la tienes." : `Hay otras ${qz} que el juego abre por diálogo o avance. Síguelas con la estrella si ya las tienes.`}</p>` : ""}<p><a class="en" href="#/misiones" data-pone="qm" data-v="${s}">Todas las misiones de este mapa</a></p></div>
+  <div><h3>Lleva contigo</h3>${lleva.size ? celdas([...lleva].slice(0, 15)) + '<p class="nota">Llaves, marcadores y objetos que piden esas misiones.</p>' : vacio("Tus misiones de aquí no piden llevar nada.")}</div>
+  <div>${falta.length ? `<h3>Recoge si lo ves</h3>${celdas(falta.slice(0, 15).map((x) => [x[0].i, x[1]]))}<p class="nota">Te falta para misiones o para el refugio, y aparece en este mapa.</p>` : `<h3>Lo más valioso que aparece suelto</h3>${celdas(mas, (x) => celda(x[0], 0, rublos(x[1])))}`}</div>`;
+}
+/** Contador de misiones en cada mapa de la portada. */
+function pintaCuentas() { document.querySelectorAll(".mapa[data-mapa] .cq").forEach((x) => { const n = tuyas(x.closest(".mapa").dataset.mapa).length; x.textContent = n ? `${n} ${n === 1 ? "misión tuya" : "misiones tuyas"}` : ""; }); }
+/** Lo último que has abierto: se guarda el identificador, así sale en el idioma que toque. */
+const anota = (t, id) => { E.vistos = [[t, id], ...(E.vistos || []).filter((x) => x[0] !== t || x[1] !== id)].slice(0, 8); guarda(); };
+const vistos = () => (E.vistos || []).map(([t, id]) => {
+  if (t === "o") { const o = G.porId.get(id); return o && { h: enlaceO(o), n: o.n, s: vale(o.i) ? rublos(vale(o.i)) : "Objeto", img: foto2(o) }; }
+  if (t === "q") { const q = G.q.find((x) => x.id === id); return q && { h: "#/mision/" + q.s, n: q.n, s: "Misión", img: G.t[q.c].img }; }
+  if (t === "j") { const b = G.jefes.find((x) => x.s === id); return b && { h: "#/jefe/" + b.i, n: b.n, s: "Jefe", img: b.img }; }
+  const m = IDX.maps.find((x) => x.slug === id); return m && { h: "#/mapa/" + id, n: m.name, s: "Mapa", img: `assets/mapas/${id}.webp` };
+}).filter(Boolean);
+const filaL = (x) => `<a class="fila" href="${x.h}">${x.img ? `<img class="obj" src="${x.img}" alt="" loading="lazy" ${SINFOTO}>` : `<span class="ic">${ico("capas")}</span>`}<span class="n">${esc(x.n)}</span><span class="s">${esc(x.s)}</span></a>`;
+function pintaAhora() {
+  const c = $("ahora"); if (!c) return; const cat = ["barter-items", "medication", "provisions"].map((s) => catS(s).i);
+  const mv = G.o.filter((o) => flea(o.i) > 15000 && !o.preset && !/poster/.test(o.s) && o.cats.some((x) => cat.includes(x)) && Math.abs(G.pr[o.i][2]) < 150).sort((a, b) => G.pr[b.i][2] - G.pr[a.i][2]), v = vistos().slice(0, 5);
+  const lin = (o) => `<p class="lin">${objeto1(o.i, dinero(flea(o.i)))}<b>${signo(G.pr[o.i][2], (x) => num(x, 1) + " %")}</b></p>`;
+  const rep = G.t.filter((t) => t.r > Date.now()).sort((a, b) => a.r - b.r).slice(0, 8);
+  c.innerHTML = `<header><h2>Ahora mismo</h2></header><div class="tres"><div><h3>Suben en el Mercadillo, 48 h</h3>${mv.slice(0, 5).map(lin).join("")}</div><div><h3>Bajan en el Mercadillo, 48 h</h3>${mv.slice(-5).reverse().map(lin).join("")}</div>${v.length ? `<div><h3>Visto hace poco</h3><div class="lista">${v.map(filaL).join("")}</div></div>` : rep.length ? `<div><h3>Reposición de comerciantes</h3>${rep.slice(0, 5).map((t) => `<p class="lin">${cara(t.i)}<b data-rep="${t.i}"></b></p>`).join("")}</div>` : ""}</div>`; c.hidden = false; late();
+}
 /** Presentación grande del mapa elegido (o del último que abriste). */
 function heroe(m) {
   const b = m.bosses[E.modo] || [];
@@ -1497,7 +1566,7 @@ function asomate(e) {
   const c = e.target.closest?.(".mapa[data-mapa]"); clearTimeout(asoma); if (!c || c.dataset.mapa === V.portada || (e.type === "pointerover" && e.pointerType !== "mouse")) return;
   asoma = setTimeout(() => {
     const h = $("heroe"), m = IDX.maps.find((x) => x.slug === c.dataset.mapa); if (!h) return; V.portada = m.slug;
-    document.querySelectorAll(".mapa").forEach((x) => x.classList.toggle("ve", x === c)); h.innerHTML = heroe(m); pintaSeg();
+    document.querySelectorAll(".mapa").forEach((x) => x.classList.toggle("ve", x === c)); h.innerHTML = heroe(m); pintaSeg(); $("plan-n").textContent = m.name; if (G.modo === E.modo) pintaPlan(m.slug);
   }, e.type === "focusin" ? 0 : 140);
 }
 document.addEventListener("pointerover", asomate); document.addEventListener("focusin", asomate);
@@ -1514,11 +1583,11 @@ setInterval(late, 1000);
 const CATS = [["", "Todo"], ["weapons", "Armas"], ["weapon-parts-mods", "Piezas de arma"], ["ammo", "Munición"], ["gear", "Equipamiento"], ["barter-items", "Intercambio"], ["medication", "Médico"], ["provisions", "Provisiones"], ["keys", "Llaves"], ["special-equipment", "Especial"], ["task-items", "De misión"]];
 const catS = (s) => (s ? G.cats.find((c) => c.s === s) : null);
 const colPrecio = [
-  { k: "flea", n: "Mercadillo", num: 1, v: (o) => flea(o.i) || null, h: (o) => (o.noflea ? '<span class="tenue">no se vende</span>' : flea(o.i) ? dinero(flea(o.i)) : '<span class="tenue">sin ofertas</span>') },
+  { k: "flea", n: "Mercadillo", num: 1, v: (o) => flea(o.i) || null, h: (o) => (o.noflea ? '<span class="tenue">no se vende</span>' : flea(o.i) ? `${dinero(flea(o.i))}<small class="solom">${rublos(vale(o.i) / casillas(o))} / casilla</small>` : '<span class="tenue">sin ofertas</span>') },
   { k: "cam", n: "48 h", num: 1, op: 1, v: (o) => (flea(o.i) ? G.pr[o.i][2] : null), h: (o) => (flea(o.i) ? signo(G.pr[o.i][2], (x) => num(x, 1) + " %") : "") },
   { k: "com", n: "Comerciante", num: 1, op: 1, v: (o) => G.pr[o.i]?.[3]?.[0]?.[1] ?? null, h: (o) => { const t = G.pr[o.i]?.[3]?.[0]; return t ? `${dinero(t[1])}<small>${esc(G.t[t[0]].n)}</small>` : ""; } },
 ];
-const colCas = { k: "cas", n: "Por casilla", num: 1, v: (o) => vale(o.i) / casillas(o) || null, h: (o) => dinero(vale(o.i) / casillas(o)) };
+const colCas = { k: "cas", n: "Por casilla", num: 1, op: 1, v: (o) => vale(o.i) / casillas(o) || null, h: (o) => dinero(vale(o.i) / casillas(o)) };
 const c1 = (k, n, f, u = "", d = 0, op) => ({ k, n, num: 1, op, v: (o) => f(o) ?? null, h: (o) => (f(o) == null ? "" : num(f(o), d) + u) });
 const pdef = (o) => (o.p.pdef != null ? G.o[o.p.pdef].p : o.p);
 const COLT = {
@@ -1575,8 +1644,10 @@ P.objeto = (s) => {
       z.innerHTML = (mias.length ? ventana("Qué se le monta", mias.map(([n, r, l]) => `<details class="pl"><summary>${esc(n)}${r ? " <small>obligatorio</small>" : ""}<small>${c.l[l].length}</small></summary>${celdas(c.l[l].map((x) => [x]))}</details>`).join("")) : "") + (en.length ? ventana("Se monta en", celdas(en.slice(0, 80).map((x) => [x])) + (en.length > 80 ? `<p class="nota">Y ${en.length - 80} más.</p>` : ""), en.length) : "");
     }).catch(() => {});
   };
-  return `<div class="ficha">
-  <div class="izq"><section class="vent insp"><h2>${esc(o.n)}</h2><div class="gran" style="--f:${COLF[o.col] || COLF.default}"><img src="${foto2(o, "512")}" alt="${esc(o.n)}" ${SINFOTO}></div><div class="dentro">${o.en ? `<p class="tenue">${esc(o.en)}</p>` : ""}<p class="migas">${o.cats.slice().reverse().filter((c) => G.cats[c].s).map((c) => esc(G.cats[c].n)).join(" / ")}</p><p id="ui-texto"></p>${datos(propiedades(o))}${o.p.rej ? `<div class="rejillas">${o.p.rej.slice(0, 30).map(([w, h]) => `<i style="width:${w * 17 + 1}px;height:${h * 17 + 1}px" title="${w}×${h}"></i>`).join("")}</div>` : ""}${o.wiki ? `<a class="btn" href="#/wiki/${o.wiki}">Leer en la wiki</a>` : ""}</div></section></div>
+  const cats = o.cats.map((c) => G.cats[c]).filter((c) => c.s), raiz = CATS.find(([s]) => s && cats.some((c) => c.s === s));
+  anota("o", o.id);
+  return cabF([["#/objetos", "Objetos"], raiz && ["#/objetos/" + raiz[0], raiz[1]]].filter(Boolean), o.n, o.en ? esc(o.en) : "", (loot.length ? `<button class="btn fuerte" data-ver="obj" data-id="${o.id}" data-en="${loot[0][0]}">Ver en ${esc(nombreMapa(loot[0][0]))}</button>` : "") + (o.wiki ? leerW(o.wiki) : "")) + `<div class="ficha">
+  <div class="izq"><section class="vent insp"><div class="gran" style="--f:${COLF[o.col] || COLF.default}"><img src="${foto2(o, "512")}" alt="${esc(o.n)}" ${SINFOTO}></div><div class="dentro"><p class="migas">${o.cats.slice().reverse().filter((c) => G.cats[c].s).map((c) => esc(G.cats[c].n)).join(" / ")}</p><p id="ui-texto"></p>${datos(propiedades(o))}${o.p.rej ? `<div class="rejillas">${o.p.rej.slice(0, 30).map(([w, h]) => `<i style="width:${w * 17 + 1}px;height:${h * 17 + 1}px" title="${w}×${h}"></i>`).join("")}</div>` : ""}</div></section></div>
   <div class="dcha">
   ${ventana("Precio", `<div class="precios"><div><small>Lo mejor al vender</small><b>${mejor.v ? dinero(mejor.v) : "—"}</b><span>${esc(mejor.q)}${mejor.q === "Mercadillo" ? ", ya sin comisión" : ""}</span></div><div><small>Mercadillo, media 24 h</small><b>${f ? dinero(f) : "—"}</b><span>${f ? `mínimo ${dinero(pr[1])} · ${signo(pr[2], (x) => num(x, 1) + " %")} en 48 h` : o.noflea ? "no se puede vender ahí" : "sin ofertas"}</span></div><div><small>Por casilla</small><b>${dinero(vale(i) / casillas(o))}</b><span>${f ? `comisión ${dinero(fee)}` : ""}</span></div></div>${f ? '<div id="ui-graf"></div>' : ""}
     <div class="dos2"><div><h3>Vender a</h3>${pr[3]?.length ? pr[3].map(([t, v]) => `<p class="lin">${cara(t)}<b>${dinero(v)}</b></p>`).join("") : vacio("Ningún comerciante lo compra.")}</div><div><h3>Comprar a</h3>${pr[4]?.length ? pr[4].map((c) => `<p class="lin">${cara(c[0], c[3])}<b>${c[2] === "RUB" ? dinero(c[1]) : num(c[1]) + ({ USD: " $", EUR: " €" }[c[2]] || " " + c[2])}</b></p>${c[4] >= 0 || c[5] ? `<p class="nota">${[c[4] >= 0 && "Tras " + enlaceQ(G.q[c[4]]), c[5] && `máximo ${c[5]} por reposición`].filter(Boolean).join(" · ")}</p>` : ""}`).join("") : vacio("Nadie lo vende por dinero.")}</div></div>`)}
@@ -1644,7 +1715,7 @@ P.municion = (cal) => {
 P.llaves = () => ({ h: `<div class="cab"><h1>Llaves</h1></div>${filtros(fTxt("lq", "Buscar llave"), fSel("lm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("lmis", "Solo las que piden misiones"))}`, lista: () => {
   const c = catS("keys"), ok = buscaTxt("lq"), por = new Map(); for (const q of G.q) for (const x of q.o) for (const g of x.k || []) for (const k of g) por.set(k, (por.get(k) || new Set()).add(q));
   const l = G.o.filter((o) => o.cats.includes(c.i) && ok(o.bus) && (!V.lm || G.donde.abre[o.i]?.[V.lm] !== undefined) && (!V.lmis || por.has(o.i)));
-  return `<p class="cuenta">${l.length} llaves</p>` + tabla("ll", [{ k: "n", n: "Llave", v: (o) => o.n, h: (o) => objeto1(o.i, esc(o.c)) }, { k: "m", n: "Mapa", v: (o) => Object.keys(G.donde.abre[o.i] || {})[0] ?? null, h: (o) => Object.keys(G.donde.abre[o.i] || {}).map((m) => `<button class="en" data-ver="llave" data-id="${o.id}" data-en="${m}">${esc(nombreMapa(m))}</button>`).join(", ") }, c1("usos", "Usos", (o) => o.p.usos), { k: "q", n: "Misiones", num: 1, op: 1, v: (o) => por.get(o.i)?.size ?? null, h: (o) => por.get(o.i)?.size ?? "" }, ...colPrecio], l, ["flea", 1]);
+  return `<p class="cuenta">${l.length} llaves</p>` + tabla("ll", [{ k: "n", n: "Llave", v: (o) => o.n, h: (o) => objeto1(o.i, esc(o.c)) }, { k: "m", n: "Mapa", v: (o) => Object.keys(G.donde.abre[o.i] || {})[0] ?? null, h: (o) => Object.keys(G.donde.abre[o.i] || {}).map((m) => `<button class="en" data-ver="llave" data-id="${o.id}" data-en="${m}">${esc(nombreMapa(m))}</button>`).join(", ") }, c1("usos", "Usos", (o) => o.p.usos, "", 0, 1), { k: "q", n: "Misiones", num: 1, op: 1, v: (o) => por.get(o.i)?.size ?? null, h: (o) => por.get(o.i)?.size ?? "" }, ...colPrecio], l, ["flea", 1]);
 } });
 
 /* Qué lootear: valor por casilla */
@@ -1655,7 +1726,8 @@ P.valor = () => ({ h: `<div class="cab"><h1>Qué lootear</h1></div><p class="int
 } });
 
 /* ── Misiones ── */
-const disponible = (q) => { const p = perfil(); return !hecha(q) && p.nivel >= (q.l || 0) && (!q.fc || !p.fac || q.fc === p.fac) && (q.pre || []).every(([i, s]) => /active/.test(s) || hecha(G.q[i])) && (q.rc || []).every(([t, tipo, v]) => tipo !== "level" || nivelT(t) >= v); };
+/* «av»: el juego la abre por diálogo o por un contador interno que la fuente no explica; solo se da por disponible si la sigues. */
+const disponible = (q, av = q.av && !siguiendo().has(q.id)) => { const p = perfil(); return !av && !hecha(q) && p.nivel >= (q.l || 0) && (!q.fc || !p.fac || q.fc === p.fac) && (q.pre || []).every(([i, s]) => /active/.test(s) || hecha(G.q[i])) && (q.rc || []).every(([t, tipo, v]) => tipo !== "level" || nivelT(t) >= v); };
 const sirve = (q) => !q.fc || !perfil().fac || q.fc === perfil().fac;
 const caja = (q) => `<button class="tic" data-hecha="${q.id}" aria-pressed="${hecha(q)}" aria-label="Marcar ${esc(q.n)} como hecha"></button>`;
 const estrellaQ = (q) => { const s = siguiendo().has(q.id); return `<button class="sigue" data-sigueg="${q.id}" aria-pressed="${s}" aria-label="Seguir ${esc(q.n)} en el mapa">${ico(s ? "estrella" : "estrella0")}</button>`; };
@@ -1667,7 +1739,7 @@ P.misiones = () => {
     ${filtros(fTxt("qq", "Buscar misión u objetivo"), fSel("qt", "Comerciante", [["", "Todos"], ...G.t.map((t, i) => [i, t.n]).filter(([i]) => G.q.some((q) => q.c === i))]), fSel("qm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("qk", "Solo Kappa"))}`, lista: () => {
     const ok = buscaTxt("qq"), s = siguiendo();
     const l2 = l.filter((q) => (!V.qe || { disp: disponible(q), sigo: s.has(q.id), no: !hecha(q), si: hecha(q) }[V.qe]) && (!V.qt || q.c === +V.qt) && (!V.qm || q.m === V.qm || q.o.some((o) => o.m?.includes(V.qm))) && (!V.qk || q.kp) && ok(plano(q.n + " " + q.en + " " + q.o.map((o) => o.d).join(" "))));
-    return `<p class="cuenta">${l2.length} misiones${V.qe === "disp" ? ` que puedes hacer con nivel ${perfil().nivel}. Marca las hechas y saldrán las siguientes.` : ""}</p>` + tabla("mis", [
+    return `<p class="cuenta">${l2.length} misiones${V.qe === "disp" ? ` que puedes hacer con nivel ${perfil().nivel}. Marca las hechas y saldrán las siguientes. Faltan ${l.filter(quiza).length} que el juego abre por diálogo o avance: síguelas con la estrella cuando te las den.` : ""}</p>` + tabla("mis", [
       { k: "n", n: "Misión", v: (q) => q.n, h: (q) => `<div class="qn">${caja(q)}${estrellaQ(q)}<a class="obj1" href="#/mision/${q.s}">${q.img ? `<img class="mini2" src="${IMG}${q.id}.webp" alt="" loading="lazy" ${SINFOTO}>` : ""}<span><b>${esc(q.n)}</b>${q.en !== q.n ? `<small>${esc(q.en)}</small>` : ""}</span></a></div>` },
       { k: "c", n: "Comerciante", v: (q) => q.c, h: (q) => cara(q.c) }, { k: "l", n: "Nivel", num: 1, v: (q) => q.l || 0, h: (q) => q.l || 1 },
       { k: "m", n: "Mapas", op: 1, v: (q) => mapasQ(q)[0] ?? null, h: (q) => mapasQ(q).map((m) => esc(nombreMapa(m))).join(", ") }, { k: "x", n: "Experiencia", num: 1, op: 1, v: (q) => q.x || 0, h: (q) => num(q.x || 0) },
@@ -1681,7 +1753,9 @@ P.mision = (s) => {
   document.title = q.n + " · RAIDMAP";
   const sig = G.sigue[q.i], faltan = previas(q).filter((x) => !hecha(x)), dis = disponible(q);
   despues = () => { planosQ(q); if (q.w) guiaWiki(q.w); };
-  return `<div class="ficha mision"><div class="izq"><section class="vent"><h2>${esc(q.n)}</h2>${q.img ? `<img class="ancha" src="${IMG}${q.id}.webp" alt="" ${SINFOTO}>` : ""}<div class="dentro">${q.en !== q.n ? `<p class="tenue">${esc(q.en)}</p>` : ""}<div class="qn">${caja(q)}<span>${hecha(q) ? "Hecha" : dis ? "Puedes hacerla ya" : "Aún no disponible"}</span>${estrellaQ(q)}</div>
+  const ya = hecha(q), sg = siguiendo().has(q.id); anota("q", q.id);
+  return cabF([["#/misiones", "Misiones"], ["#/comerciante/" + G.t[q.c].s, G.t[q.c].n]], q.n, `${q.en !== q.n ? `<span>${esc(q.en)}</span> · ` : ""}<span class="${dis ? "bien" : ""}">${ya ? "Hecha" : dis ? "Puedes hacerla ya" : quiza(q) ? "El juego la abre por diálogo o avance: si ya la tienes, síguela" : "Aún no disponible"}</span>`,
+    `<button class="btn ${ya ? "" : "fuerte"}" data-hecha="${q.id}" aria-pressed="${ya}">${ya ? "Quitar de hechas" : "Marcar como hecha"}</button>${ya ? "" : `<button class="btn" data-sigueg="${q.id}" aria-pressed="${sg}">${ico(sg ? "estrella" : "estrella0")}${sg ? "Siguiendo" : "Seguir en el mapa"}</button>`}`) + `<div class="ficha mision"><div class="izq"><section class="vent">${q.img ? `<img class="ancha" src="${IMG}${q.id}.webp" alt="" ${SINFOTO}>` : ""}<div class="dentro">
     ${datos([["Comerciante", cara(q.c)], ["Nivel mínimo", q.l || 1], q.rc && ["Lealtad", q.rc.map(([t, tipo, v, c]) => `${esc(G.t[t].n)}: ${tipo === "level" ? "nivel" : "reputación"} ${c === "<" || c === "<=" ? "menor de" : ""} ${num(v, 2)}`).join("<br>")], ["Experiencia", num(q.x || 0)], q.fc && ["Solo", q.fc], ["Kappa", q.kp ? "La pide" : "No hace falta"], q.lk && ["Farero", "La pide"], q.esp && ["Espera", tiempo(q.esp)], q.rst && ["Si falla", "Se puede repetir"]])}
     ${mapasQ(q).filter((m) => q.o.some((o) => o.pos && o.m?.includes(m))).map((m) => `<button class="btn ancho" data-ver="q" data-id="${q.id}" data-en="${m}">Ver en ${esc(nombreMapa(m))}</button>`).join("")}</div></section></div>
   <div class="dcha">${ventana("Objetivos", `<ol class="obj">${q.o.map((o) => `<li>${esc(o.d)}${o.c ? ` <b>×${num(o.c)}</b>` : ""}${o.fir ? ' <span class="marca">encontrado en raid</span>' : ""}${o.op ? ' <span class="tenue">(opcional)</span>' : ""}${o.qi ? `<p class="lin"><span><img class="mini" src="${IMG}${o.qi[1]}" alt="" ${SINFOTO}> ${esc(o.qi[0])}</span></p>` : ""}${o.i?.length ? celdas(o.i.slice(0, 16).map((i) => [i, o.i.length === 1 ? o.c : 0])) + (o.i.length > 1 ? `<p class="nota">Vale cualquiera${o.i.length > 16 ? ` de los ${o.ni || o.i.length}` : ""}.</p>` : "") : ""}${o.ma >= 0 ? celdas([[o.ma]]) : ""}${o.k ? `<p class="nota">Llave: ${o.k.map((g) => g.map((k) => `<a class="en" href="${enlaceO(G.o[k])}">${esc(G.o[k].n)}</a>`).join(" o ")).join("; ")}</p>` : ""}${o.ar ? `<details class="pl"><summary>Armas que valen<small>${o.ar.length}</small></summary>${celdas(o.ar.map((x) => [x]))}</details>` : ""}</li>`).join("")}</ol>${q.fallo ? `<h3>Se falla si</h3>${q.fallo.map((f) => `<p>${esc(f)}</p>`).join("")}` : ""}`)}<div id="ui-planos"></div>
@@ -1698,16 +1772,16 @@ function marcaHecha(id) {
 }
 
 /* ── Lo que necesito ── */
-function necesidades() {
+function necesidades(fi = V) {
   const m = new Map(), pon = (i, n, de, fir) => { const x = m.get(i + (fir ? "f" : "")) || { i, fir, n: 0, de: [] }; x.n += n; x.de.push(de); m.set(i + (fir ? "f" : ""), x); };
-  for (const q of G.q) if (!hecha(q) && sirve(q) && (!V.nk || q.kp) && (!V.nd || disponible(q) || siguiendo().has(q.id))) for (const o of q.o) if (/giveItem|plantItem|mark/.test(o.t) && !o.op) { const i = o.i?.length === 1 ? o.i[0] : o.ma; if (i >= 0 && i !== G.rub && i != null) pon(i, o.c || 1, enlaceQ(q), o.fir); }
-  if (!V.nq) G.h.forEach((h, hi) => h.l.forEach((l) => { if (l.l > nivelH(hi) && (!V.nd || l.l === nivelH(hi) + 1)) for (const [i, n, fir] of l.o || []) if (i !== G.rub) pon(i, n, `<a class="en" href="#/refugio">${esc(h.n)} ${l.l}</a>`, fir); }));
+  for (const q of G.q) if (!hecha(q) && sirve(q) && (!fi.nk || q.kp) && (!fi.nd || disponible(q) || siguiendo().has(q.id))) for (const o of q.o) if (/giveItem|plantItem|mark/.test(o.t) && !o.op) { const i = o.i?.length === 1 ? o.i[0] : o.ma; if (i >= 0 && i !== G.rub && i != null) pon(i, o.c || 1, enlaceQ(q), o.fir); }
+  if (!fi.nq) G.h.forEach((h, hi) => h.l.forEach((l) => { if (l.l > nivelH(hi) && (!fi.nd || l.l === nivelH(hi) + 1)) for (const [i, n, fir] of l.o || []) if (i !== G.rub) pon(i, n, `<a class="en" href="#/refugio">${esc(h.n)} ${l.l}</a>`, fir); }));
   return [...m.values()];
 }
 P.pendientes = () => ({ h: `<div class="cab"><h1>Lo que necesito</h1></div><p class="intro">Objetos que piden tus misiones sin hacer y las mejoras del refugio que te faltan. Apunta lo que ya tienes guardado.</p>${filtros(fTxt("nn", "Buscar objeto"), fChk("nd", "Solo lo que puedo hacer ahora"), fChk("nk", "Solo Kappa"), fChk("nq", "Sin refugio"), fChk("nf", "Solo encontrado en raid"))}`, lista: () => {
   const ok = buscaTxt("nn"), t = perfil().tengo, k = (x) => G.o[x.i].id + (x.fir ? "f" : ""), l = necesidades().filter((x) => ok(G.o[x.i].bus) && (!V.nf || x.fir)), f = (x) => Math.max(0, x.n - (t[k(x)] || 0));
   const total = l.reduce((s, x) => s + (x.fir ? 0 : (compra(x.i)?.v || 0) * f(x)), 0);
-  return `<p class="cuenta">${l.filter((x) => !f(x)).length} de ${l.length} completos · comprar lo que se puede comprar: ${dinero(total)}</p>` + tabla("nec", [{ k: "n", n: "Objeto", v: (x) => G.o[x.i].n, h: (x) => objeto1(x.i, x.fir ? '<span class="marca">encontrado en raid</span>' : "") }, { k: "t", n: "Tengo", num: 1, v: (x) => (t[k(x)] || 0) / x.n, h: (x) => `<span class="cuantos"><button data-tengo="${k(x)}" data-mas1="-1" aria-label="Quitar uno">–</button><b>${t[k(x)] || 0}/${num(x.n)}</b><button data-tengo="${k(x)}" data-mas1="1" aria-label="Sumar uno">+</button></span>` }, { k: "f", n: "Faltan", num: 1, v: f, h: (x) => f(x) || '<span class="bien">✓</span>' }, { k: "p", n: "Comprar", num: 1, op: 1, v: (x) => (x.fir ? null : (compra(x.i)?.v ?? null)), h: (x) => (x.fir ? "" : dinero(compra(x.i)?.v)) }, { k: "d", n: "Para", op: 1, h: (x) => x.de.slice(0, 5).join(", ") + (x.de.length > 5 ? ` y ${x.de.length - 5} más` : "") }], l, ["f", 1], "Nada pendiente con esos filtros.");
+  return `<p class="cuenta">${l.filter((x) => !f(x)).length} de ${l.length} completos · comprar lo que se puede comprar: ${dinero(total)}</p>` + tabla("nec", [{ k: "n", n: "Objeto", v: (x) => G.o[x.i].n, h: (x) => objeto1(x.i, x.fir ? '<span class="marca">encontrado en raid</span>' : "") }, { k: "t", n: "Tengo", num: 1, v: (x) => (t[k(x)] || 0) / x.n, h: (x) => `<span class="cuantos"><button data-tengo="${k(x)}" data-mas1="-1" aria-label="Quitar uno">–</button><b>${t[k(x)] || 0}/${num(x.n)}</b><button data-tengo="${k(x)}" data-mas1="1" aria-label="Sumar uno">+</button></span>` }, { k: "f", n: "Faltan", num: 1, op: 1, v: f, h: (x) => f(x) || '<span class="bien">✓</span>' }, { k: "p", n: "Comprar", num: 1, op: 1, v: (x) => (x.fir ? null : (compra(x.i)?.v ?? null)), h: (x) => (x.fir ? "" : dinero(compra(x.i)?.v)) }, { k: "d", n: "Para", op: 1, h: (x) => x.de.slice(0, 5).join(", ") + (x.de.length > 5 ? ` y ${x.de.length - 5} más` : "") }], l, ["f", 1], "Nada pendiente con esos filtros.");
 } });
 
 /* ── Refugio ── */
@@ -1781,7 +1855,8 @@ P.jefes = () => ({ h: `<div class="cab"><h1>Jefes</h1></div>${filtros(fTxt("jq",
 const zonasJ = (b) => { const m = new Map(); for (const z of b.z) { const x = m.get(z.m); if (!x || z.c > x.c) m.set(z.m, { ...z, n: nombreMapa(z.m) }); } return [...m.values()].sort((a, c) => c.c - a.c); };
 P.jefe = (s) => {
   const b = G.jefes[s] || G.jefes.find((x) => x.s === s); if (!b) return vacio("No sale en este modo."); document.title = b.n + " · RAIDMAP"; const pw = (b.en || b.n).replace(/ \(.*/, ""); despues = () => { planosJefe(b); fotosW(pw); };
-  return `<div class="ficha"><div class="izq"><section class="vent"><h2>${esc(b.n)}</h2>${b.pos || b.img ? `<img class="ancha" src="${b.pos || b.img}" alt="${esc(b.n)}" ${SINFOTO}>` : ""}<div class="dentro">${b.en ? `<p class="tenue">${esc(b.en)}</p>` : ""}${b.hp ? datos([...b.hp.map(([n, v]) => [n[0].toUpperCase() + n.slice(1), num(v)]), ["Total", `<b>${num(b.hp.reduce((x, h) => x + h[1], 0))}</b>`]]) : ""}<a class="btn" href="#/wiki/${encodeURIComponent(pw.replace(/ /g, "_"))}">Leer en la wiki</a></div></section></div>
+  anota("j", b.s); const zm = [...b.z].filter((z) => !z.con).sort((x, y) => y.c - x.c)[0];
+  return cabF([["#/jefes", "Jefes"]], b.n, b.en ? esc(b.en) : "", (zm ? `<button class="btn fuerte" data-ver="jefe" data-id="${b.s}" data-en="${zm.v}">Ver en ${esc(nombreMapa(zm.m))}</button>` : "") + leerW(encodeURIComponent(pw.replace(/ /g, "_")))) + `<div class="ficha"><div class="izq"><section class="vent">${b.pos || b.img ? `<img class="ancha" src="${b.pos || b.img}" alt="${esc(b.n)}" ${SINFOTO}>` : ""}<div class="dentro">${b.hp ? datos([["Puntos de salud", ""], ...b.hp.map(([n, v]) => [n[0].toUpperCase() + n.slice(1), num(v)]), ["Total", `<b>${num(b.hp.reduce((x, h) => x + h[1], 0))}</b>`]]) : ""}</div></section></div>
   <div class="dcha">${ventana("Dónde sale", b.z.map((z) => `<p class="lin"><span>${esc(nombreMapa(z.m))}${z.v !== z.m ? ` <small class="tenue">${esc(IDX.maps.find((m) => m.slug === z.m)?.variants.find((v) => v.id === z.v)?.label ?? "")}</small>` : ""}${z.con ? ` <small class="tenue">con ${esc(z.con)}</small>` : z.e?.length ? ` <small class="tenue">con ${z.e.map(esc).join(", ")}</small>` : ""}</span><b class="mal">${pct(z.c)}</b>${z.con ? "" : `<button class="btn" data-ver="jefe" data-id="${b.s}" data-en="${z.v}">Ver en el mapa</button>`}</p>`).join(""))}<div id="ui-planos"></div>
   ${b.eq.length ? ventana("Equipo que puede llevar", b.eq.map(([n, l]) => `<h3>${n}</h3>${celdas(l.slice(0, 60).map((i) => [i]))}`).join("")) : ""}${b.lo ? ventana("Loot encima", celdas(b.lo.filter((x) => x[1] >= 0.5), (x) => celda(x[0], 0, num(x[1], 1) + " %")), "probabilidad de cada objeto") : ""}<div id="ui-fotosw"></div></div></div>`;
 };
@@ -1907,8 +1982,9 @@ P.mapa = (s) => {
     if (m.wiki) fotosW(tituloW(m.wiki), ya);
     if (d?.spawns.sniper.length) planosEn("planos", "Francotiradores Scav", [s], (d) => d.spawns.sniper.map((p, i) => [String(i + 1), [[p[0], p[2]]]]));
   };
-  return `<div class="ficha"><div class="izq"><section class="vent"><h2>${esc(m.name)}</h2><img class="ancha" src="assets/mapas/${m.slug}.webp" alt=""><div class="dentro">${datos([["Duración", m.duration + " min"], ["Jugadores", esc(m.players)], ["Scav jugador", m.scav ? "Sí" : "No"]])}<button class="btn ancho fuerte" data-abre="${m.slug}">Abrir el mapa</button>${m.wiki ? `<a class="btn ancho" href="#/wiki/${esc(m.wiki)}">Leer en la wiki</a>` : ""}</div></section></div>
-  <div class="dcha">${js.length ? ventana("Jefes", `<div class="caras">${js.map(([b, c]) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${pct(c)}</span></a>`).join("")}</div>`) : ""}
+  anota("m", s); const pinta0 = despues; despues = () => { pintaPlan(s); return pinta0(); };
+  return cabF([["#/", "Mapas"]], m.name, `${m.duration} min · ${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores${m.scav ? "" : " · solo PMC"}`, `<button class="btn fuerte" data-abre="${m.slug}">Abrir mapa</button><button class="btn" data-abre="${m.slug}" data-en3="1">Ver en 3D</button>${m.wiki ? leerW(esc(m.wiki)) : ""}`) + `<div class="ficha demapa"><div class="izq"><section class="vent"><img class="ancha" src="assets/mapas/${m.slug}.webp" alt=""><div class="dentro">${datos([["Duración", m.duration + " min"], ["Jugadores", esc(m.players)], ["Scav jugador", m.scav ? "Sí" : "No"], ["Jefes", js.length], ["Llaves", ll.length], ["Misiones", qs.length]])}</div></section></div>
+  <div class="dcha"><section class="vent"><h2>Antes de entrar</h2><div class="dentro">${planCaja()}</div></section>${js.length ? ventana("Jefes", `<div class="caras chicas">${js.map(([b, c]) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${pct(c)}</span></a>`).join("")}</div>`) : ""}
   <div id="ui-salidas"></div><div id="ui-planos"></div><div id="ui-fotosw"></div>
   ${ll.length ? ventana("Llaves", celdas(ll.map((i) => [+i]), (x) => celda(x[0], 0, flea(x[0]) ? rublos(flea(x[0])) : "")), ll.length) : ""}
   ${qs.length ? ventana("Misiones", qs.sort((a, b) => hecha(a) - hecha(b) || (a.l || 0) - (b.l || 0)).map((q) => `<p class="lin">${enlaceQ(q)}<span class="tenue">nivel ${q.l || 1} · ${esc(G.t[q.c].n)}</span></p>`).join(""), qs.length) : ""}</div></div>`;
@@ -1960,8 +2036,8 @@ function pintaMenu() {
   s.querySelector("[aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });
 }
 const indice = () => `<div class="menu">${[["Explorar", ["", "jefes", "wiki"]], ...GRUPOS.filter((x) => x[1].length > 1)].map(([n, l]) => `<div><h2>${n}</h2>${l.map((r) => enlaceM(r, titulo(r))).join("")}</div>`).join("")}</div>`;
-P.menu = () => `<div class="cab"><h1>RAIDMAP</h1><select class="idioma" data-idioma aria-label="Idioma / Language / Язык">${Object.entries(LENGUA).map(([k, n]) => `<option value="${k}" ${k === E.idioma ? "selected" : ""}>${n}</option>`).join("")}</select></div>${indice()}${CREDITO}`;
-const CREDITO = `<p class="nota credito">Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Las fotos son de los autores de la wiki, con licencia <a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
+P.menu = () => `<div class="cab"><h1>RAIDMAP</h1><select class="idioma" data-idioma aria-label="Idioma / Language / Язык">${Object.entries(LENGUA).map(([k, n]) => `<option value="${k}" ${k === E.idioma ? "selected" : ""}>${n}</option>`).join("")}</select></div>${indice()}${credito()}`;
+const credito = () => `<p class="nota credito">${IDX.built ? `Datos de ${haceRato(Date.parse(IDX.built))}. Los precios del Mercadillo se piden al abrir la página. ` : ""}Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Las fotos son de los autores de la wiki, con licencia <a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
 const alturas = {};
 async function pintaGuia(arriba) {
   const yo = ++turnoG, c = $("gcuerpo"), [pag, ...resto] = rutaG.split("/"), arg = resto.join("/");
@@ -1975,11 +2051,32 @@ async function pintaGuia(arriba) {
     if (yo !== turnoG) return;
     despues = null; const r = await f(arg); if (yo !== turnoG) return;
     c.innerHTML = r.lista ? `${r.h}<div id="ui-glista">${r.lista()}</div>` : r; c.dataset.pag = pag; c.lista = r.lista;
-    pintaSeg(); if (arriba !== undefined) $("guia").querySelector(".gdcha").scrollTop = arriba; $("gcuerpo").querySelector(".pest [aria-current=true]")?.scrollIntoView({ inline: "center", block: "nearest" }); despues?.(); late();
+    pintaSeg(); if (arriba !== undefined) $("guia").querySelector(".gdcha").scrollTop = arriba; $("gcuerpo").querySelector(".pest [aria-current=true]")?.scrollIntoView({ inline: "center", block: "nearest" }); despues?.(); hayFiltros(); late();
   } catch (e) { console.error(e); if (yo === turnoG) c.innerHTML = vacio('No se han podido cargar los datos. Comprueba la conexión. <button class="en" data-act="reintenta">Reintentar</button>'); }
   finally { clearTimeout(espera); }
 }
-const soloLista = () => { const l = $("glista"); if (l) l.innerHTML = $("gcuerpo").lista(); };
+const soloLista = () => { const l = $("glista"); if (l) l.innerHTML = $("gcuerpo").lista(); hayFiltros(); };
+/** Ofrece quitar los filtros en cuanto hay alguno puesto. */
+function hayFiltros() {
+  const c = $("gcuerpo"), f = c.querySelector(".filtros"); if (!f || !c.lista) return;
+  const si = [...c.querySelectorAll("[data-f]")].some((x) => (x.type === "checkbox" ? x.checked : x.value)) || [...c.querySelectorAll('.pest [data-fv][aria-pressed="true"]')].some((x) => x.dataset.v && x.parentNode.querySelector('[data-v=""]'));
+  let b = f.querySelector(".limpia"); if (!b) { f.insertAdjacentHTML("beforeend", '<button class="limpia" data-act="limpia">Quitar filtros</button>'); b = f.lastChild; } b.hidden = !si;
+}
+/** Índice de la ficha: sale de los títulos de sus bloques, también de los que llegan tarde. */
+let colaI = 0;
+function pintaIndice() {
+  const n = $("indp"), c = $("gcuerpo"); if (!n) return; const l = [...c.querySelectorAll(".dcha .vent>h2")].filter((x) => x.offsetParent);
+  l.forEach((x, i) => (x.parentNode.id = "sec" + i)); const txt = (x) => [...x.childNodes].filter((y) => y.nodeName !== "SMALL").map((y) => y.textContent).join("").trim();
+  const h = l.map((x, i) => `<button data-va="sec${i}">${esc(txt(x))}</button>`).join(""); if (n.h !== h) { n.innerHTML = n.h = h; } n.hidden = l.length < 3;
+  const z = c.querySelector(".ficha>.izq"); z?.classList.toggle("fija", z.offsetHeight < $("guia").querySelector(".gdcha").clientHeight - 90); dondeVoy();
+}
+function dondeVoy() {
+  const n = $("indp"); if (!n || n.hidden) return; const g = $("guia").querySelector(".gdcha"), y = g.getBoundingClientRect().top + 90, b = [...n.children]; if (!b.length) return;
+  let k = 0; b.forEach((x, i) => { if (document.getElementById(x.dataset.va)?.getBoundingClientRect().top <= y) k = i; }); if (g.scrollTop + g.clientHeight >= g.scrollHeight - 4 && g.scrollTop > 0) k = b.length - 1;
+  b.forEach((x, i) => { const v = i === k; if ((x.getAttribute("aria-current") === "true") !== v) { x.setAttribute("aria-current", v); if (v) n.scrollLeft = x.offsetLeft - n.clientWidth / 2 + x.offsetWidth / 2; } });
+}
+new MutationObserver(() => { colaI ||= requestAnimationFrame(() => { colaI = 0; pintaIndice(); }); }).observe($("gcuerpo"), { childList: true, subtree: true });
+$("guia").querySelector(".gdcha").addEventListener("scroll", dondeVoy, { passive: true }); addEventListener("resize", () => pintaIndice());
 /** Repinta sin mover el scroll ni cerrar los desplegables. */
 const repinta = () => { const l = $("gcuerpo"), a = [...l.querySelectorAll("details")].map((d) => d.open); pintaGuia().then(() => l.querySelectorAll("details").forEach((d, i) => (d.open = a[i] ?? d.open))); };
 function pintaBarra() {
@@ -1997,8 +2094,11 @@ let pulsado = false;
 
 /* Buscador de toda la guía */
 let hallazgosG = [];
+/** Marca un resultado con las flechas del teclado. */
+function elegidoG(i) { const l = [...$("gres").querySelectorAll(".fila")]; if (!l.length) return; $("gres").i = i = (i + l.length) % l.length; l.forEach((x, k) => x.classList.toggle("ya", k === i)); l[i].scrollIntoView({ block: "nearest" }); }
 async function buscaG(q) {
-  const r = $("gres"), p = plano(q.trim()); if (p.length < 2) { r.hidden = true; return; }
+  const r = $("gres"), p = plano(q.trim());
+  if (p.length < 2) { if (!E.vistos?.length) { r.hidden = true; return; } try { await cargaGuia(); } catch { return; } if ($("gq").value.trim().length > 1 || document.activeElement !== $("gq")) return; r.innerHTML = `<h3>Visto hace poco</h3><div class="lista">${vistos().map(filaL).join("")}</div>`; r.i = -1; r.hidden = false; return; }
   try { await cargaGuia(); } catch { return; } if (plano($("gq").value.trim()) !== p) return;
   const w = p.split(/\s+/), ok = (s) => w.every((x) => s.includes(x)), out = [];
   const pon = (h, n, s, img, v) => out.push({ h, n, s, img, v: v + (plano(n).startsWith(p) ? 3 : 0) + (plano(n) === p ? 5 : 0) - n.length / 200 });
@@ -2009,13 +2109,15 @@ async function buscaG(q) {
   for (const x of G.q) if (ok(plano(x.n + " " + x.en))) pon("#/mision/" + x.s, x.n, `Misión de ${G.t[x.c].n}`, G.t[x.c].img, 3);
   for (const o of G.o) if (ok(o.bus)) pon(enlaceO(o), o.n, `${o.c}${vale(o.i) ? " · " + rublos(vale(o.i)) : ""}`, foto2(o), (o.preset ? 0 : 2) + (plano(o.c) === p ? 7 : 0));
   hallazgosG = out.sort((a, b) => b.v - a.v).slice(0, 24);
-  r.innerHTML = `<div class="lista">${hallazgosG.map((x) => `<a class="fila" href="${x.h}">${x.img ? `<img class="obj" src="${x.img}" alt="" ${SINFOTO}>` : `<span class="ic">${ico("capas")}</span>`}<span class="n">${esc(x.n)}</span><span class="s">${esc(x.s)}</span></a>`).join("")}<a class="fila" href="#/wiki" data-pone="wq" data-v="${esc(q.trim())}"><span class="ic">${ico("lupa")}</span><span class="n">Buscar «${esc(q.trim())}» en la wiki</span></a></div>`; r.hidden = false;
+  r.innerHTML = `<div class="lista">${hallazgosG.map(filaL).join("")}<a class="fila" href="#/wiki" data-pone="wq" data-v="${esc(q.trim())}"><span class="ic">${ico("lupa")}</span><span class="n">Buscar «${esc(q.trim())}» en la wiki</span></a></div>`; r.hidden = false; elegidoG(0);
 }
 
 /** Botones de la guía. Devuelve true si el clic era suyo. */
 function clicG(b, d) {
   if (d.act === "almapa") alMapa(E.mapa);
   else if (d.act === "reintenta") pintaGuia();
+  else if (d.act === "limpia") { const c = $("gcuerpo"); c.querySelectorAll("[data-f]").forEach((x) => (V[x.dataset.f] = "")); c.querySelectorAll('.pest [data-fv][data-v=""]').forEach((x) => (V[x.dataset.fv] = "")); pintaGuia(); }
+  else if (d.va) document.getElementById(d.va)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
   else if (d.fv) { V[d.fv] = d.v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); soloLista(); }
   else if (d.ord) { const [t, k] = d.ord.split(":"), s = V["t:" + t]; if (s.k === k) s.d ^= 1; else { s.k = k; s.d = ["n", "m", "c", "o", "e", "r", "cal"].includes(k) ? 0 : 1; } s.n = 60; $("glista") ? soloLista() : repinta(); }
   else if (d.mas) { V["t:" + d.mas].n += 120; $("glista") ? soloLista() : repinta(); }
@@ -2045,7 +2147,7 @@ document.addEventListener("input", (e) => {
   const d = e.target.dataset; if (e.target.id === "ui-gq") buscaG(e.target.value);
   else if (d.f) { V[d.f] = e.target.type === "checkbox" ? e.target.checked : e.target.value; for (const k in V) if (k.startsWith("t:")) V[k].n = 60; soloLista(); }
   else if (d.cal) { V[d.cal] = Math.max(1, +e.target.value || 1); const n = document.createElement("div"); n.innerHTML = $("gcuerpo").lista(); const s = "#ui-glista .datos2,#ui-glista .fsel span", a = document.querySelectorAll(s); n.querySelectorAll(".datos2,.fsel span").forEach((x, i) => (a[i].innerHTML = x.innerHTML)); }
-  else if (d.pf) { const p = perfil(); p[d.pf] = d.pf === "nivel" ? Math.min(79, Math.max(1, +e.target.value || 1)) : e.target.value; guarda(); }
+  else if (d.pf) { const p = perfil(); p[d.pf] = d.pf === "nivel" ? Math.min(79, Math.max(1, +e.target.value || 1)) : e.target.value; guarda(); if ($("plan") && G.q) { pintaPlan(V.portada); pintaCuentas(); } }
 });
 /* Dato del punto bajo el cursor en el gráfico de munición */
 document.addEventListener("pointerover", (e) => { const a = e.target.closest?.("[data-pun]"), o = document.querySelector(".graf.mun output"); if (!o) return; o.hidden = !a; if (a) { o.textContent = a.dataset.pun; const c = a.querySelector("circle"), v = c.ownerSVGElement.viewBox.baseVal; o.style.left = Math.min(80, Math.max(18, (c.cx.baseVal.value / v.width) * 100)) + "%"; o.style.top = `calc(${(c.cy.baseVal.value / v.height) * 100}% - 42px)`; } });
@@ -2072,7 +2174,7 @@ function tr(s) {
 const ATRIB = ["title", "placeholder", "aria-label", "alt"], puestas = new WeakMap();
 function traduce(n) {
   if (n.nodeType === 3) { if (puestas.get(n) === n.data) return; const t = tr(n.data); if (t !== n.data) n.data = t; puestas.set(n, t); return; }
-  if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName) || n.classList.contains("textow")) return;
+  if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName) || n.classList.contains("textow") || n.id === "ui-indp") return;
   for (const a of ATRIB) if (n.hasAttribute(a)) { const v = n.getAttribute(a), t = tr(v); if (t !== v) n.setAttribute(a, t); }
   for (const h of n.childNodes) traduce(h);
 }
@@ -2557,6 +2659,7 @@ $("cuerpo").addEventListener("mouseleave", () => globo());
   v.addEventListener("touchend", (e) => { const d = x0 === null ? 0 : e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45 && VIS.l.length > 1) pintaFoto(d < 0 ? 1 : -1); }); }
 document.addEventListener("keydown", (e) => {
   if ($("visor").open) { if (VIS.l.length > 1 && /^Arrow(Left|Right)$/.test(e.key)) pintaFoto(e.key === "ArrowLeft" ? -1 : 1); return; }
+  if (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $(guiaAbierta() ? "gq" : "q").focus(); $(guiaAbierta() ? "gq" : "q").select(); return; }
   if (e.key === "/" && guiaAbierta() && !/INPUT|SELECT/.test(e.target.nodeName)) { e.preventDefault(); $("gq").focus(); }
   if (!map || guiaAbierta() || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.nodeName) && e.target.type !== "checkbox") return;
   const k = e.key.toLowerCase(), pre = Object.keys(PRESETS)[+k - 1];
@@ -2565,7 +2668,7 @@ document.addEventListener("keydown", (e) => {
   else if (k === "escape") { if (T.colocar) accion("yo"); else if (T.sel) selecciona(null); else sinFoco(); }
   else if (k === "pageup" || k === "pagedown") { e.preventDefault(); const l = [...document.querySelectorAll("[data-planta]")].map((b) => +b.dataset.planta), i = l.indexOf(T.planta) + (k === "pageup" ? -1 : 1); if (l[i] !== undefined) cambiaPlanta(l[i]); }
 });
-$("gq").addEventListener("keydown", (e) => { if (e.key === "Enter") $("gres").querySelector("a")?.click(); if (e.key === "Escape") { $("gres").hidden = true; e.target.blur(); } });
+$("gq").addEventListener("keydown", (e) => { const r = $("gres"); if (/^Arrow(Up|Down)$/.test(e.key) && !r.hidden) { e.preventDefault(); elegidoG((r.i ?? -1) + (e.key === "ArrowDown" ? 1 : r.i < 0 ? 0 : -1)); } if (e.key === "Enter" && !r.hidden) { const f = r.querySelector(".fila.ya") || (e.target.value.trim().length > 1 && r.querySelector(".fila")); if (f) { f.click(); e.target.blur(); } } if (e.key === "Escape") { $("gres").hidden = true; e.target.blur(); } });
 $("gq").addEventListener("focus", (e) => buscaG(e.target.value));
 document.addEventListener("change", (e) => { if (e.target.matches("[data-idioma]")) { E.idioma = e.target.value; guarda(); location.reload(); } });
 addEventListener("hashchange", () => { lee(!pulsado); pulsado = false; });

@@ -24,6 +24,9 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 - **Objetos**: buscador, precio e histórico del mercadillo, dónde venderlo, para qué sirve antes de venderlo y un plano con los sitios donde aparece.
 - **Munición** con gráfico de daño y penetración, **llaves** y **qué lootear** por valor y casilla.
 - **Misiones** con objetivos, requisitos, premios y un plano con cada objetivo numerado. Marcas las hechas y sabes cuáles tienes disponibles.
+- **Antes de entrar**: en la portada y en la página de cada mapa, tus misiones disponibles allí, qué llevar y qué recoger de lo que te falta. Las misiones que el juego abre por diálogo o avance no se dan por disponibles hasta que las sigues, porque la fuente no dice qué las desbloquea.
+- **Ahora mismo**: lo que más sube y baja en el Mercadillo, reposición de comerciantes y lo último que has visto.
+- **Buscador**: `/` o `Ctrl+K`, flechas e `Intro`.
 - **Lo que necesito**: suma lo que piden tus misiones y el refugio, y descuentas lo que ya tienes.
 - **Refugio, comerciantes, trueques, fabricación y calculadoras** (comisión, beneficio, bitcoin).
 - **Jefes** (vida, zonas, equipo), **logros, prestigio, temporada y habilidades**.

@@ -44,6 +44,8 @@ Atajos del mapa: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `P` mi posici
 
 El flujo vuelve a descargar los datos cada 6 horas.
 
+Al publicar, `scripts/paginas.mjs` crea una página real por cada mapa, jefe, misión, comerciante y objeto en los tres idiomas (`/es/jefe/reshala/`, `/en/mapa/customs/`…), con su título, resumen, imagen para compartir y `sitemap.xml`. Así las encuentran los buscadores. La app arranca encima de esa página y funciona igual; los enlaces antiguos con `#` siguen valiendo. Si se cambia de dominio, se indica con la variable `SITIO`.
+
 ## Probarlo en local
 
 ```bash
@@ -83,6 +85,8 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 | --- | --- |
 | `index.html` | Toda la aplicación: estilos, lógica y dibujo de marcadores en un canvas |
 | `scripts/build-data.mjs` | Descarga la API de tarkov.dev y la resume en un JSON por idioma, modo y mapa |
+| `scripts/paginas.mjs` | Prepara la web para publicarla: una página por ficha e idioma y el `sitemap.xml` |
+| `scripts/og.cjs` | Imágenes que salen al compartir un enlace (`assets/og/`) |
 | `scripts/guia.mjs` | La parte de la guía: objetos, precios, misiones, comercio, jefes |
 | `scripts/tres-*` | Generan las maquetas 3D a partir de los planos SVG y las alturas de los puntos |
 | `idiomas/` | Traducción de la interfaz: la frase en español y su equivalente (`#` vale por un número y `*` por cualquier texto) |

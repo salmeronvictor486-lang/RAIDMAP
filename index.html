@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RAIDMAP</title>
+<title>Mapas interactivos de Escape from Tarkov | RAIDMAP</title>
 <meta name="description" content="Mapas interactivos y guía de Escape from Tarkov: salidas, jefes, loot, precios, munición, misiones y refugio. En español, inglés y ruso.">
 <meta name="theme-color" content="#0f1316">
 <link rel="manifest" href="manifest.webmanifest">
@@ -312,6 +312,7 @@ body.guia #ui-guia{display:grid}
 .tunivel{display:flex;align-items:center;gap:10px;color:var(--tenue)}.tunivel .campo{width:76px;min-height:42px;text-align:center;color:var(--tinta);font-weight:600}
 .mapa .t .cq{color:var(--luz);font-weight:600}.mapa .cq:empty{display:none}
 .solom{display:none!important}
+.guias{display:flex;flex-wrap:wrap;gap:4px 24px}.guias a{line-height:40px;color:var(--tenue);text-decoration:none;font-weight:500}.guias a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
 .limpia{min-height:44px;padding:0 6px;color:var(--luz);font-weight:550}.limpia:hover{text-decoration:underline;text-underline-offset:3px}
 .caras.chicas{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.caras.chicas strong{font-size:21px;padding:10px 12px 3px}.caras.chicas .carta>span{padding:0 12px;color:#ff8a76;font-weight:600}
 .insp .gran{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--f) 80%,#fff),var(--f) 70%);display:grid;place-items:center;height:250px}
@@ -617,7 +618,10 @@ const guardado = (() => { try { return JSON.parse(localStorage.getItem("raidmap"
 const E = Object.assign({ idioma: "", mapa: null, modo: "pvp", bando: "pmc", capas: {}, preset: "esencial", estilo: "schema", minimo: 0, sigo: {}, todasMis: false, tab: "raid", fin: 0, dur: 0 }, guardado);
 const T = { planta: -1, foco: null, sel: null, yo: null, colocar: false, vigia: null }; // no se guarda
 const guarda = () => { try { localStorage.setItem("raidmap", JSON.stringify(E)); } catch { /* navegación privada */ } };
-if (!IDIOMAS.includes(E.idioma)) E.idioma = { en: "en", ru: "ru", uk: "ru", be: "ru", kk: "ru", es: "es", ca: "es", gl: "es", eu: "es" }[navigator.language.slice(0, 2)] || "en";
+/* En la web publicada (scripts/paginas.mjs) cada ficha tiene dirección propia: BASE/<idioma>/<ruta>/. En local, BASE está vacía y todo va con «#». */
+const BASE = document.documentElement.dataset.base || "", AQUI = BASE || location.pathname + location.search;
+const enRuta = BASE && location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length).match(/^(es|en|ru)(?:\/|$)/)?.[1] : "";
+if (!IDIOMAS.includes(E.idioma) || E.auto) { E.auto = true; E.idioma = enRuta || { en: "en", ru: "ru", uk: "ru", be: "ru", kk: "ru", es: "es", ca: "es", gl: "es", eu: "es" }[navigator.language.slice(0, 2)] || "en"; }
 document.documentElement.lang = E.idioma;
 let IDX, OBJ, PRECIO, D, GEO, MAPA, DEF, marcas = [], capas = [], map, lienzo, base = null, extra = null, svgRaiz = null, turno = 0, lienzo2;
 
@@ -1460,6 +1464,7 @@ const cambio = (l) => { l.forEach((x) => { const p = coste(x.p), v = vende(x.o[0
 /* ── Piezas ── */
 const COLF = { default: "#2a3338", black: "#1b2125", blue: "#1d4358", yellow: "#5a4a1c", violet: "#472a5a", green: "#2a4a26", orange: "#5c361a", grey: "#363f44", red: "#5a2822" };
 const enlaceO = (o) => "#/objeto/" + o.s, foto2 = (o, t = "icon") => `${IMG}${o.id}-${t}.webp`;
+const enlaceJ = (b) => "#/jefe/" + (G.jefes.find((x) => x.s === b.s) === b ? b.s : b.i); // los que repiten nombre van por número
 const SINFOTO = `onerror="this.style.visibility='hidden'"`;
 const celda = (i, n, x = "") => { const o = G.o[i]; return `<a class="celda" href="${enlaceO(o)}" style="--f:${COLF[o.col] || COLF.default}" title="${esc(o.n)}"><i>${esc(o.c)}</i><img src="${foto2(o)}" alt="${esc(o.n)}" loading="lazy" ${SINFOTO}>${n || x ? `<b>${x}${n ? (n > 9999 ? num(n / 1000) + "k" : num(Math.ceil(n))) : ""}</b>` : ""}</a>`; };
 const celdas = (l, f = (x) => celda(x[0], x[1] > 1 ? x[1] : 0)) => (l?.length ? `<div class="celdas fijas">${l.map(f).join("")}</div>` : "");
@@ -1516,7 +1521,7 @@ P[""] = () => {
   return `<section class="heroe" id="ui-heroe">${heroe(ve)}</section><section class="elige"><header><h2>Elige mapa</h2><div id="ui-estado"></div></header>
   <div id="ui-rejilla">${IDX.maps.map((m) => `<div class="mapa ${m === ve ? "ve" : ""}" data-mapa="${m.slug}"><button data-abre="${m.slug}"><span class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></span><span class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min${m.scav ? "" : " · solo PMC"}</span><span class="cq"></span></span>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}</button></div>`).join("")}</div>
   <section class="tablon"><header><h2><span>Antes de entrar en <span id="ui-plan-n">${esc(ve.name)}</span></span></h2><label class="tunivel">Tu nivel <input class="campo" type="number" min="1" max="79" data-pf="nivel" value="${perfil().nivel}"></label></header>${planCaja()}</section>
-  <section class="tablon" id="ui-ahora" hidden></section>${credito()}</section>`;
+  <section class="tablon" id="ui-ahora" hidden></section><section class="tablon"><header><h2>Guía de cada mapa</h2></header><nav class="guias">${IDX.maps.map((m) => `<a href="#/mapa/${m.slug}">${esc(m.name)}</a>`).join("")}</nav></section>${credito()}</section>`;
 };
 
 /* Plan de raid: lo que puedes hacer en un mapa con tu nivel y tus misiones */
@@ -1540,7 +1545,7 @@ const anota = (t, id) => { E.vistos = [[t, id], ...(E.vistos || []).filter((x) =
 const vistos = () => (E.vistos || []).map(([t, id]) => {
   if (t === "o") { const o = G.porId.get(id); return o && { h: enlaceO(o), n: o.n, s: vale(o.i) ? rublos(vale(o.i)) : "Objeto", img: foto2(o) }; }
   if (t === "q") { const q = G.q.find((x) => x.id === id); return q && { h: "#/mision/" + q.s, n: q.n, s: "Misión", img: G.t[q.c].img }; }
-  if (t === "j") { const b = G.jefes.find((x) => x.s === id); return b && { h: "#/jefe/" + b.i, n: b.n, s: "Jefe", img: b.img }; }
+  if (t === "j") { const b = G.jefes.find((x) => x.s === id); return b && { h: enlaceJ(b), n: b.n, s: "Jefe", img: b.img }; }
   const m = IDX.maps.find((x) => x.slug === id); return m && { h: "#/mapa/" + id, n: m.name, s: "Mapa", img: `assets/mapas/${id}.webp` };
 }).filter(Boolean);
 const filaL = (x) => `<a class="fila" href="${x.h}">${x.img ? `<img class="obj" src="${x.img}" alt="" loading="lazy" ${SINFOTO}>` : `<span class="ic">${ico("capas")}</span>`}<span class="n">${esc(x.n)}</span><span class="s">${esc(x.s)}</span></a>`;
@@ -1659,7 +1664,7 @@ P.objeto = (s) => {
   ${bd.length ? ventana("Se consigue por trueque", bd.map(trueque).join("")) : ""}${bu.length ? ventana("Sirve para trueques", bu.map(trueque).join(""), bu.length) : ""}
   ${fd.length ? ventana("Se fabrica", fd.map(receta).join("")) : ""}${fu.length ? ventana("Sirve para fabricar", fu.map(receta).join(""), fu.length) : ""}
   ${o.dentro.length ? ventana("Contiene", celdas(o.dentro)) : ""}${o.p.mun?.length ? ventana("Munición que admite", municionDe(o.p.mun)) : ""}
-  ${o.p.pres?.length ? ventana("Montajes", celdas(o.p.pres.map((x) => [x]))) : ""}${js.length ? ventana("Lo llevan", js.map((b) => { const x = b.lo?.find((y) => y[0] === i); return `<p class="lin"><a class="en" href="#/jefe/${b.i}">${esc(b.n)}</a><span class="tenue">${x ? num(x[1], 1) + " %" : "equipado"}</span></p>`; }).join("")) : ""}
+  ${o.p.pres?.length ? ventana("Montajes", celdas(o.p.pres.map((x) => [x]))) : ""}${js.length ? ventana("Lo llevan", js.map((b) => { const x = b.lo?.find((y) => y[0] === i); return `<p class="lin"><a class="en" href="${enlaceJ(b)}">${esc(b.n)}</a><span class="tenue">${x ? num(x[1], 1) + " %" : "equipado"}</span></p>`; }).join("")) : ""}
   <div id="ui-compat"></div></div></div>`;
 };
 const flecha = '<span class="fl" aria-label="a cambio de">→</span>';
@@ -1850,7 +1855,7 @@ P.calculadoras = () => {
 /* ── Jefes ── */
 P.jefes = () => ({ h: `<div class="cab"><h1>Jefes</h1></div>${filtros(fTxt("jq", "Buscar"), fSel("jm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("jg", "Con sus guardias"))}`, lista: () => {
   const ok = buscaTxt("jq"), l = G.jefesO.filter((b) => (V.jg || !b.z.every((z) => z.con)) && ok(plano(b.n + " " + (b.en || ""))) && (!V.jm || b.z.some((z) => z.m === V.jm)));
-  return l.length ? `<div class="caras">${l.map((b) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${zonasJ(b).slice(0, 5).map((z) => `${esc(z.n)} ${pct(z.c)}`).join(", ")}${zonasJ(b).length > 5 ? "…" : ""}</span>${b.hp ? `<span>${num(b.hp.reduce((s, h) => s + h[1], 0))} de vida</span>` : ""}</a>`).join("")}</div>` : vacio("Nadie con esos filtros.");
+  return l.length ? `<div class="caras">${l.map((b) => `<a class="carta" href="${enlaceJ(b)}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${zonasJ(b).slice(0, 5).map((z) => `${esc(z.n)} ${pct(z.c)}`).join(", ")}${zonasJ(b).length > 5 ? "…" : ""}</span>${b.hp ? `<span>${num(b.hp.reduce((s, h) => s + h[1], 0))} de vida</span>` : ""}</a>`).join("")}</div>` : vacio("Nadie con esos filtros.");
 } });
 const zonasJ = (b) => { const m = new Map(); for (const z of b.z) { const x = m.get(z.m); if (!x || z.c > x.c) m.set(z.m, { ...z, n: nombreMapa(z.m) }); } return [...m.values()].sort((a, c) => c.c - a.c); };
 P.jefe = (s) => {
@@ -1984,7 +1989,7 @@ P.mapa = (s) => {
   };
   anota("m", s); const pinta0 = despues; despues = () => { pintaPlan(s); return pinta0(); };
   return cabF([["#/", "Mapas"]], m.name, `${m.duration} min · ${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores${m.scav ? "" : " · solo PMC"}`, `<button class="btn fuerte" data-abre="${m.slug}">Abrir mapa</button><button class="btn" data-abre="${m.slug}" data-en3="1">Ver en 3D</button>${m.wiki ? leerW(esc(m.wiki)) : ""}`) + `<div class="ficha demapa"><div class="izq"><section class="vent"><img class="ancha" src="assets/mapas/${m.slug}.webp" alt=""><div class="dentro">${datos([["Duración", m.duration + " min"], ["Jugadores", esc(m.players)], ["Scav jugador", m.scav ? "Sí" : "No"], ["Jefes", js.length], ["Llaves", ll.length], ["Misiones", qs.length]])}</div></section></div>
-  <div class="dcha"><section class="vent"><h2>Antes de entrar</h2><div class="dentro">${planCaja()}</div></section>${js.length ? ventana("Jefes", `<div class="caras chicas">${js.map(([b, c]) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${pct(c)}</span></a>`).join("")}</div>`) : ""}
+  <div class="dcha"><section class="vent"><h2>Antes de entrar</h2><div class="dentro">${planCaja()}</div></section>${js.length ? ventana("Jefes", `<div class="caras chicas">${js.map(([b, c]) => `<a class="carta" href="${enlaceJ(b)}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${pct(c)}</span></a>`).join("")}</div>`) : ""}
   <div id="ui-salidas"></div><div id="ui-planos"></div><div id="ui-fotosw"></div>
   ${ll.length ? ventana("Llaves", celdas(ll.map((i) => [+i]), (x) => celda(x[0], 0, flea(x[0]) ? rublos(flea(x[0])) : "")), ll.length) : ""}
   ${qs.length ? ventana("Misiones", qs.sort((a, b) => hecha(a) - hecha(b) || (a.l || 0) - (b.l || 0)).map((q) => `<p class="lin">${enlaceQ(q)}<span class="tenue">nivel ${q.l || 1} · ${esc(G.t[q.c].n)}</span></p>`).join(""), qs.length) : ""}</div></div>`;
@@ -2044,13 +2049,13 @@ async function pintaGuia(arriba) {
   document.body.classList.add("guia"); $("panel").classList.remove("abierto"); document.title = "RAIDMAP";
   pintaMenu(); pintaBarra(); pintaSeg();
   const f = P[pag]; if (!f) { c.innerHTML = `<div class="cab"><h1>Esa página no existe</h1></div>` + vacio('<a class="en" href="#/">Volver al inicio</a>'); return; }
-  const espera = setTimeout(() => { if (yo === turnoG) c.innerHTML = vacio("Cargando…"); }, 180);
+  const espera = setTimeout(() => { if (yo === turnoG && !c.dataset.previa) c.innerHTML = vacio("Cargando…"); }, 180);
   try {
     if (!LIBRE.has(pag)) await cargaGuia();
     if (CONPROG.has(pag)) await cargaProg();
     if (yo !== turnoG) return;
     despues = null; const r = await f(arg); if (yo !== turnoG) return;
-    c.innerHTML = r.lista ? `${r.h}<div id="ui-glista">${r.lista()}</div>` : r; c.dataset.pag = pag; c.lista = r.lista;
+    c.innerHTML = r.lista ? `${r.h}<div id="ui-glista">${r.lista()}</div>` : r; c.dataset.pag = pag; c.lista = r.lista; delete c.dataset.previa; pintaCabeza(rutaG);
     pintaSeg(); if (arriba !== undefined) $("guia").querySelector(".gdcha").scrollTop = arriba; $("gcuerpo").querySelector(".pest [aria-current=true]")?.scrollIntoView({ inline: "center", block: "nearest" }); despues?.(); hayFiltros(); late();
   } catch (e) { console.error(e); if (yo === turnoG) c.innerHTML = vacio('No se han podido cargar los datos. Comprueba la conexión. <button class="en" data-act="reintenta">Reintentar</button>'); }
   finally { clearTimeout(espera); }
@@ -2083,14 +2088,114 @@ function pintaBarra() {
   const g = guiaAbierta(), m = E.mapa && IDX.maps.find((x) => x.variants.some((v) => v.id === E.mapa)), p = dondeG(), atajo = [["objetos", "Objetos", "caja"], ["misiones", "Misiones", "bandera"], ["pendientes", "Necesito", "bolsa"], ["comerciantes", "Comercio", "maleta"]];
   $("gtabs").innerHTML = g ? `${m ? `<button data-act="almapa">${ico("mapa")}<span>${esc(m.name)}</span></button>` : `<a href="#/">${ico("mapa")}<span>Mapas</span></a>`}${atajo.map(([r, n, i]) => `<a href="#/${r}" aria-current="${r === p}">${ico(i)}<span>${n}</span></a>`).join("")}` : "";
 }
-function alMapa(id, luego) { alturas[rutaG] = $("guia").querySelector(".gdcha").scrollTop; history.pushState(null, "", `#${id}/${E.modo}/${E.bando}`); return abre(id).then(luego); }
+function alMapa(id, luego) { alturas[rutaG] = $("guia").querySelector(".gdcha").scrollTop; history.pushState(null, "", `${AQUI}#${id}/${E.modo}/${E.bando}`); return abre(id).then(luego); }
+
+/* Direcciones. «/jefe/reshala» es una página de la guía; «customs/pvp/pmc», el mapa. */
+const PAGINAS = new Set(["", "jefes", "misiones", "objetos", "municion", "llaves", "valor", "comerciantes", "trueques", "fabricacion", "refugio"]);
+const CATS_PAG = ["weapons", "ammo", "gear", "barter-items", "medication", "provisions", "keys", "special-equipment"];
+/** De los objetos que se llaman igual (chapas, pósters…) solo el primero tiene página: para un buscador serían la misma. */
+function unico(o) { if (!G.unicos) { const m = new Map(); for (const x of G.o) { const k = x.en || x.n; if (!x.preset && !m.has(k)) m.set(k, x); } G.unicos = new Set(m.values()); } return G.unicos.has(o); }
+/** Si esa ruta tiene página propia. Las de misiones y jefes se hacen con los datos de PvP. */
+function conPagina(r) {
+  const [p, ...x] = r.split("/"), a = x.join("/"); if (!a) return PAGINAS.has(p);
+  if (p === "mapa") return IDX.maps.some((m) => m.slug === a);
+  if (!G.o || G.modo !== E.modo) return false;
+  if (p === "objeto") { const o = G.slug.get(a); return !!o && !o.preset && unico(o) && CATS_PAG.some((s) => o.cats.includes(catS(s)?.i)); }
+  if (E.modo !== "pvp") return false;
+  return p === "jefe" ? G.jefes.some((b) => b.s === a) : p === "mision" ? G.q.some((q) => q.s === a) : p === "comerciante" && G.t.some((t) => t.s === a);
+}
+const urlPag = (r, l = E.idioma) => `${BASE}${l}/${r ? r + "/" : ""}`;
+/** Dónde estamos: lo que va tras «#» o, si no hay, la propia dirección. */
+function sitio() {
+  if (location.hash.length > 1 || !BASE) return location.hash.slice(1);
+  const p = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length).replace(/^index\.html$/, "") : "", m = p.match(/^(?:es|en|ru)(?:\/(.*?))?\/?$/);
+  return m ? "/" + decodeURIComponent(m[1] || "") : p && "/" + p;
+}
+/** Va a «#/…» sin recargar. */
+function va(h, mueve = true) { const r = h.slice(2), u = BASE && h.startsWith("#/") && conPagina(r) ? urlPag(r) : AQUI + h; if (u !== location.pathname + location.search + location.hash) history.pushState(null, "", u); else mueve = false; return lee(mueve); }
+/** Pone la dirección propia en los enlaces que la tienen, para copiarlos, abrirlos aparte y que los sigan los buscadores. */
+function pulcro(z = document) { if (BASE && IDX) for (const a of z.querySelectorAll('a[href^="#/"]')) { const r = a.getAttribute("href").slice(2); if (conPagina(r)) { a.dataset.r = r; a.setAttribute("href", urlPag(r)); } } }
+if (BASE) { let c = 0; new MutationObserver(() => { c ||= requestAnimationFrame(() => { c = 0; pulcro(); }); }).observe(document.body, { childList: true, subtree: true }); }
 function lee(mueve) {
   if (rutaG || guiaAbierta()) alturas[rutaG] = $("guia").querySelector(".gdcha").scrollTop;
-  if (location.hash.startsWith("#/")) { rutaG = location.hash.slice(2); return pintaGuia(mueve ? alturas[rutaG] || 0 : 0); }
-  const m = leeHash(); if (m) return abre(m);
+  const s = sitio(); if (s[0] === "/") { rutaG = s.slice(1); return pintaGuia(mueve ? alturas[rutaG] || 0 : 0); }
+  const m = leeHash(s); if (m) return abre(m);
   rutaG = ""; return pintaGuia(0);
 }
-let pulsado = false;
+
+/* Título y resumen de cada página: los usa la pestaña y, en la web publicada, los buscadores y los enlaces compartidos */
+const CAB = {
+  es: {
+    "": ["Mapas interactivos de Escape from Tarkov", "Mapas de Escape from Tarkov en 2D y 3D con salidas, jefes, loot, llaves y francotiradores. Para PvP, PvE y Season, con guía de misiones y precios."],
+    jefes: ["Jefes de Escape from Tarkov: dónde salen y vida", "Todos los jefes de Tarkov: en qué mapa salen, con qué probabilidad, cuánta vida tienen y qué equipo llevan."],
+    misiones: ["Misiones de Escape from Tarkov: guía completa", "Todas las misiones de Tarkov con objetivos, requisitos, premios y mapas. Marca las que llevas y mira cuáles puedes hacer."],
+    objetos: ["Objetos de Escape from Tarkov: precios y usos", "Precios del Mercadillo y de los comerciantes, para qué sirve cada objeto de Tarkov y dónde encontrarlo."],
+    municion: ["Munición de Escape from Tarkov: daño y penetración", "Tabla y gráfico de toda la munición de Tarkov: daño, penetración y qué clase de blindaje atraviesa."],
+    llaves: ["Llaves de Escape from Tarkov: qué abren y precio", "Todas las llaves de Tarkov: en qué mapa se usan, qué puerta abren, cuánto cuestan y qué misiones las piden."],
+    valor: ["Qué lootear en Escape from Tarkov", "Los objetos que más valen por casilla en Tarkov, ordenados por valor para saber qué llevarte de la raid."],
+    comerciantes: ["Comerciantes de Escape from Tarkov", "Qué vende cada comerciante de Tarkov, sus trueques, misiones, niveles de lealtad y cuándo repone."],
+    trueques: ["Trueques de Escape from Tarkov con beneficio", "Todos los trueques de Tarkov con lo que cuestan y lo que ganas al revender."],
+    fabricacion: ["Fabricación en el refugio de Tarkov: beneficio por hora", "Todas las recetas del refugio de Tarkov con coste, tiempo y beneficio por hora."],
+    refugio: ["Refugio de Escape from Tarkov: mejoras y materiales", "Qué objetos pide cada mejora del refugio de Tarkov y cuánto cuesta conseguirlos."],
+    mapa: (n, x) => [`Mapa de ${n} en Tarkov: salidas, jefes y llaves`, `Mapa interactivo de ${n} con todas las salidas, llaves y misiones. ${x.min} minutos, ${x.jug} jugadores.${x.js ? ` Jefes: ${x.js}.` : ""}`],
+    jefe: (n, x) => [`${n} en Tarkov: dónde sale, vida y equipo`, `${n} sale en ${x.z}.${x.hp ? ` Vida total: ${x.hp}.` : ""} Sus zonas en el mapa, el equipo que puede llevar y su loot.`],
+    mision: (n, x) => [`${n}: guía de la misión de Tarkov`, `Misión de ${x.t} en Escape from Tarkov. ${x.o}`],
+    objeto: (n) => [`${n}: precio, usos y dónde sale`, `${n} en Escape from Tarkov: precio en el Mercadillo y en los comerciantes, misiones y trueques que lo piden y mapas donde aparece.`],
+    comerciante: (n) => [`${n} en Tarkov: qué vende, trueques y misiones`, `Todo lo que vende ${n} en Escape from Tarkov por nivel de lealtad, sus trueques y sus misiones.`],
+  },
+  en: {
+    "": ["Escape from Tarkov interactive maps", "Escape from Tarkov maps in 2D and 3D with extracts, bosses, loot, keys and snipers. For PvP, PvE and Season, plus quest guides and prices."],
+    jefes: ["Escape from Tarkov bosses: spawns and health", "Every Tarkov boss: which maps they spawn on, spawn chance, health and the gear they carry."],
+    misiones: ["Escape from Tarkov quests: full guide", "Every Tarkov quest with objectives, requirements, rewards and maps. Track yours and see which ones you can do."],
+    objetos: ["Escape from Tarkov items: prices and uses", "Flea Market and trader prices, what every Tarkov item is used for and where to find it."],
+    municion: ["Escape from Tarkov ammo chart: damage and penetration", "Chart and table of all Tarkov ammo: damage, penetration and which armor class each round goes through."],
+    llaves: ["Escape from Tarkov keys: what they open and price", "Every Tarkov key: which map it's for, which door it opens, what it costs and which quests need it."],
+    valor: ["What to loot in Escape from Tarkov", "The most valuable Tarkov items per slot, sorted by value so you know what to take out of the raid."],
+    comerciantes: ["Escape from Tarkov traders", "What every Tarkov trader sells, plus barters, quests, loyalty levels and restock times."],
+    trueques: ["Escape from Tarkov barters and profit", "Every Tarkov barter with what it costs and what you make by reselling."],
+    fabricacion: ["Tarkov hideout crafts: profit per hour", "Every Tarkov hideout craft with cost, time and profit per hour."],
+    refugio: ["Escape from Tarkov hideout: upgrades and materials", "Which items every Tarkov hideout upgrade needs and what they cost."],
+    mapa: (n, x) => [`${n} map, Tarkov: extracts, bosses and keys`, `Interactive ${n} map with every extract, key and quest. ${x.min} minutes, ${x.jug} players.${x.js ? ` Bosses: ${x.js}.` : ""}`],
+    jefe: (n, x) => [`${n} in Tarkov: spawns, health and gear`, `${n} spawns on ${x.z}.${x.hp ? ` Total health: ${x.hp}.` : ""} Spawn zones on the map, possible gear and loot.`],
+    mision: (n, x) => [`${n}: Tarkov quest guide`, `${x.t} quest in Escape from Tarkov. ${x.o}`],
+    objeto: (n) => [`${n}: price, uses and spawns`, `${n} in Escape from Tarkov: Flea Market and trader prices, the quests and barters that need it and the maps it spawns on.`],
+    comerciante: (n) => [`${n} in Tarkov: items, barters and quests`, `Everything ${n} sells in Escape from Tarkov by loyalty level, plus barters and quests.`],
+  },
+  ru: {
+    "": ["Интерактивные карты Escape from Tarkov", "Карты Escape from Tarkov в 2D и 3D: выходы, боссы, лут, ключи и снайперы. Для PvP, PvE и Season, с гайдом по заданиям и ценами."],
+    jefes: ["Боссы Escape from Tarkov: где появляются и здоровье", "Все боссы Таркова: на каких картах появляются, с каким шансом, сколько у них здоровья и какое снаряжение."],
+    misiones: ["Задания Escape from Tarkov: полный гайд", "Все задания Таркова: цели, требования, награды и карты. Отмечайте свои и смотрите, какие доступны."],
+    objetos: ["Предметы Escape from Tarkov: цены и применение", "Цены барахолки и торговцев, для чего нужен каждый предмет Таркова и где его найти."],
+    municion: ["Патроны Escape from Tarkov: урон и пробитие", "Таблица и график всех патронов Таркова: урон, пробитие и какой класс брони пробивают."],
+    llaves: ["Ключи Escape from Tarkov: что открывают и цена", "Все ключи Таркова: для какой карты, какую дверь открывают, сколько стоят и для каких заданий нужны."],
+    valor: ["Что лутать в Escape from Tarkov", "Самые ценные предметы Таркова в пересчёте на ячейку: что стоит вынести из рейда."],
+    comerciantes: ["Торговцы Escape from Tarkov", "Что продаёт каждый торговец Таркова, бартеры, задания, уровни лояльности и время обновления."],
+    trueques: ["Бартеры Escape from Tarkov и прибыль", "Все бартеры Таркова: сколько стоят и сколько приносят при перепродаже."],
+    fabricacion: ["Производство в убежище Таркова: прибыль в час", "Все рецепты убежища Таркова: стоимость, время и прибыль в час."],
+    refugio: ["Убежище Escape from Tarkov: улучшения и материалы", "Какие предметы нужны для каждого улучшения убежища Таркова и сколько они стоят."],
+    mapa: (n, x) => [`Карта «${n}» в Таркове: выходы, боссы и ключи`, `Интерактивная карта «${n}»: все выходы, ключи и задания. Минут: ${x.min}, игроков: ${x.jug}.${x.js ? ` Боссы: ${x.js}.` : ""}`],
+    jefe: (n, x) => [`${n} в Таркове: где появляется, здоровье, снаряжение`, `${n}: ${x.z}.${x.hp ? ` Здоровье: ${x.hp}.` : ""} Зоны появления на карте, снаряжение и лут.`],
+    mision: (n, x) => [`${n}: гайд по заданию Таркова`, `Escape from Tarkov, торговец: ${x.t}. ${x.o}`],
+    objeto: (n) => [`${n}: цена, применение и где найти`, `${n} в Escape from Tarkov: цена на барахолке и у торговцев, задания и бартеры, карты, где встречается.`],
+    comerciante: (n) => [`${n} в Таркове: товары, бартеры и задания`, `Всё, что продаёт ${n} в Escape from Tarkov по уровням лояльности, бартеры и задания.`],
+  },
+};
+const corta = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,.;:]+\S*$/, "") + "…");
+/** Título (t), resumen (d) e imagen (i; g si es apaisada) de una ruta con página propia. */
+function cabeza(r) {
+  const [p, ...y] = r.split("/"), a = y.join("/"), c = CAB[E.idioma][p]; let v = c, i = "assets/og/raidmap.jpg", g = 1;
+  if (p === "mapa") { const m = IDX.maps.find((x) => x.slug === a); v = c(m.name, { min: m.duration, jug: m.players.replace(/^(\d+)-\1$/, "$1"), js: (m.bosses.pvp || []).map((b) => b[0]).join(", ") }); i = `assets/og/${a}.jpg`; }
+  else if (p === "jefe") { const b = G.jefes.find((x) => x.s === a), z = new Map(); for (const q of b.z) z.set(q.m, Math.max(z.get(q.m) || 0, q.c)); v = c(b.n, { z: [...z].map(([m, q]) => `${nombreMapa(m)} (${pct(q)})`).join(", "), hp: b.hp && num(b.hp.reduce((x, h) => x + h[1], 0)) }); if (b.img) { i = b.img; g = 0; } }
+  else if (p === "mision") { const q = G.q.find((x) => x.s === a); v = c(q.n === q.en ? q.n : `${q.n} (${q.en})`, { t: G.t[q.c].n, o: q.o.map((o) => o.d.replace(/[.\s]+$/, "")).filter(Boolean).join(". ") + "." }); if (q.img) i = `${IMG}${q.id}.webp`; }
+  else if (p === "objeto") { const o = G.slug.get(a); v = c(o.n); i = foto2(o, "512"); g = 0; }
+  else if (p === "comerciante") { const t = G.t.find((x) => x.s === a); v = c(t.n); if (t.img) { i = t.img; g = 0; } }
+  return { t: v[0] + (v[0].length > 58 ? "" : " | RAIDMAP"), d: corta(v[1], 158), i, g };
+}
+/** Pone en la pestaña lo de cabeza() y la dirección buena, que es la que comparte el móvil. */
+function pintaCabeza(r) {
+  const si = r !== null && conPagina(r), l = document.querySelector('link[rel="canonical"]'); if (si) { const c = cabeza(r); document.title = c.t; document.querySelector('meta[name="description"]').content = c.d; }
+  if (!BASE) return; const u = location.origin + (!si ? AQUI + location.hash : r || enRuta ? urlPag(r) : BASE); if (l) l.href = u; if (si && (r || location.hash) && location.pathname + location.hash !== urlPag(r)) history.replaceState(null, "", urlPag(r));
+}
 
 /* Buscador de toda la guía */
 let hallazgosG = [];
@@ -2105,7 +2210,7 @@ async function buscaG(q) {
   for (const m of IDX.maps) if (ok(plano(m.name + " " + m.slug))) pon("#" + m.slug + "/" + E.modo + "/" + E.bando, m.name, "Mapa", `assets/mapas/${m.slug}.webp`, 9);
   for (const m of MENU) if (m && ok(plano(m[1]))) pon("#/" + m[0], m[1], "Sección", "", 6);
   G.t.forEach((t) => ok(plano(t.n + " " + t.s)) && pon("#/comerciante/" + t.s, t.n, "Comerciante", t.img, 6));
-  G.jefes.forEach((b) => !b.z.every((z) => z.con) && ok(plano(b.n + " " + (b.en || ""))) && pon("#/jefe/" + b.i, b.n, "Jefe", b.img, 6));
+  G.jefes.forEach((b) => !b.z.every((z) => z.con) && ok(plano(b.n + " " + (b.en || ""))) && pon(enlaceJ(b), b.n, "Jefe", b.img, 6));
   for (const x of G.q) if (ok(plano(x.n + " " + x.en))) pon("#/mision/" + x.s, x.n, `Misión de ${G.t[x.c].n}`, G.t[x.c].img, 3);
   for (const o of G.o) if (ok(o.bus)) pon(enlaceO(o), o.n, `${o.c}${vale(o.i) ? " · " + rublos(vale(o.i)) : ""}`, foto2(o), (o.preset ? 0 : 2) + (plano(o.c) === p ? 7 : 0));
   hallazgosG = out.sort((a, b) => b.v - a.v).slice(0, 24);
@@ -2138,9 +2243,10 @@ function clicG(b, d) {
   return true;
 }
 document.addEventListener("click", (e) => {
-  const a = e.target.closest("a[href^='#']"); if (!e.target.closest("#ui-gbusca") || a) $("gres").hidden = true;
-  if (!a) return; if (a.dataset.pone) V[a.dataset.pone] = a.dataset.v; pulsado = true; if (a.closest("#ui-gres")) $("gq").value = "";
-  if (a.getAttribute("href") === location.hash || (a.getAttribute("href") === "#/" && !location.hash)) { pulsado = false; pintaGuia(0); }
+  const a = e.target.closest("a[href^='#'],a[data-r]"); if (!e.target.closest("#ui-gbusca") || a) $("gres").hidden = true;
+  if (!a) return; if (a.dataset.pone) V[a.dataset.pone] = a.dataset.v; if (a.closest("#ui-gres")) $("gq").value = "";
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // en otra pestaña
+  e.preventDefault(); va(a.dataset.r != null ? "#/" + a.dataset.r : a.getAttribute("href"), false);
 });
 document.addEventListener("submit", (e) => { if (e.target.id === "ui-fwiki") { e.preventDefault(); buscaWiki(e.target.q.value); } });
 document.addEventListener("input", (e) => {
@@ -2574,7 +2680,7 @@ async function abre(id) {
   D = datos; MAPA = m; DEF = v; GEO = m.geo; PRECIO = OBJ.precios[E.modo]; E.mapa = v.id; T.sel = null; T.foco = null; T.sigo = siguiendo();
   $("ficha").hidden = true; $("foco").hidden = true;
   document.body.classList.remove("guia"); rutaG = ""; turnoG++; pintaBarra();
-  construye(); guarda(); history.replaceState(null, "", `#${v.id}/${E.modo}/${E.bando}`);
+  construye(); guarda(); history.replaceState(null, "", `${AQUI}#${v.id}/${E.modo}/${E.bando}`); document.title = `${m.name} · RAIDMAP`; pintaCabeza(null);
   pintaSeg(); pintaPre(); pintaCuerpo(!mismo);
   if (mismoPlano) { pintaPlantas(); lienzo.pinta(); } else { if (T3) { turno3++; T3.quita(); T3 = null; } creaMapa(); }
   pintaAereas($("cuerpo"));
@@ -2582,7 +2688,7 @@ async function abre(id) {
   pintaCtl();
   if (T.sitio) { const [l, x, z] = T.sitio, q = marcas.filter((k) => k.l === l && k.t !== "punto").map((k) => [Math.hypot(k.x - x, k.z - z), k]).sort((a, b) => a[0] - b[0])[0]; T.sitio = null; if (q?.[0] < 15) { selecciona(q[1]); if (!T3 && !E.tres) vuelaA(q[1], 0.3); } }
 }
-function leeHash() { const [m, modo, bando, sitio] = location.hash.slice(1).split("/"); T.sitio = sitio ? decodeURIComponent(sitio).split(",") : null; if (MODOS[modo]) E.modo = modo; if (BANDOS[bando]) E.bando = bando; return m; }
+function leeHash(s) { const [m, modo, bando, punto] = s.split("/"); T.sitio = punto ? decodeURIComponent(punto).split(",") : null; if (MODOS[modo]) E.modo = modo; if (BANDOS[bando]) E.bando = bando; return m; }
 
 /* ── Eventos ─────────────────────────────────────────────── */
 const refresca = () => { guarda(); lienzo.pinta(); pintaPre(); };
@@ -2611,13 +2717,13 @@ document.addEventListener("click", (e) => {
   else if (d.cont) { for (const l of capas) if (l.g === "Contenedores") E.capas[l.id] = d.cont === "1"; refresca(); pintaCuerpo(); }
   else if (d.rel) reloj(d.rel === "ini" ? "ini" : +d.rel);
   else if (d.act) accion(d.act);
-  else if (b.matches("#ui-movil .m")) location.hash = "#/";
+  else if (b.matches("#ui-movil .m")) va("#/");
   else if (b.matches("#ui-movil .r")) { E.tab = "raid"; $("panel").classList.add("abierto"); pintaSeg(); pintaCuerpo(true); }
   else if (b.id === "ui-asa") $("panel").classList.remove("abierto");
   else if (b.closest("#ui-foco")) sinFoco();
 });
 function accion(a) {
-  if (a === "menu") { location.hash = matchMedia("(max-width:860px)").matches ? "#/menu" : "#/"; return; }
+  if (a === "menu") { va(matchMedia("(max-width:860px)").matches ? "#/menu" : "#/"); return; }
   if (a === "yo") { T.colocar = !T.colocar; $("lienzo").classList.toggle("colocar", T.colocar); $("panel").classList.remove("abierto"); pintaCtl(); if (T.colocar) avisa("Toca el mapa donde estás."); }
   else if (a === "borrayo") { T.yo = null; pintaCuerpo(); lienzo.pinta(); }
   else if (a === "vigia") vigila();
@@ -2633,7 +2739,7 @@ function accion(a) {
   else if (a === "cierra") selecciona(null);
   else if (a === "cerca" && T.sel) vuelaA(T.sel, 0.07);
   else if (a === "enlace" && T.sel) {
-    const m = T.sel, u = `${location.href.split("#")[0]}#${DEF.id}/${E.modo}/${E.bando}/${[m.l, m.x, m.z].join(",")}`;
+    const m = T.sel, u = `${location.origin}${AQUI}#${DEF.id}/${E.modo}/${E.bando}/${[m.l, m.x, m.z].join(",")}`;
     if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: `${m.n} · ${MAPA.name}`, url: u }).catch(() => {});
     else navigator.clipboard?.writeText(u).then(() => avisa("Enlace copiado: abre el mapa en este punto."), () => avisa("No he podido copiar el enlace."));
   }
@@ -2664,20 +2770,20 @@ document.addEventListener("keydown", (e) => {
   if (!map || guiaAbierta() || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.nodeName) && e.target.type !== "checkbox") return;
   const k = e.key.toLowerCase(), pre = Object.keys(PRESETS)[+k - 1];
   if (pre) { E.preset = pre; E.capas = {}; sinFoco(); refresca(); pintaCuerpo(); }
-  else if (k === "/") { e.preventDefault(); $("q").focus(); } else if (k === "m") location.hash = "#/"; else if (k === "p") accion("yo"); else if (k === "t" && hay3()) accion("tres"); else if (k === "v" && !T3 && GEO.svgPath && GEO.tilePath) accion("estilo"); else if (k === "0") encuadra();
+  else if (k === "/") { e.preventDefault(); $("q").focus(); } else if (k === "m") va("#/"); else if (k === "p") accion("yo"); else if (k === "t" && hay3()) accion("tres"); else if (k === "v" && !T3 && GEO.svgPath && GEO.tilePath) accion("estilo"); else if (k === "0") encuadra();
   else if (k === "escape") { if (T.colocar) accion("yo"); else if (T.sel) selecciona(null); else sinFoco(); }
   else if (k === "pageup" || k === "pagedown") { e.preventDefault(); const l = [...document.querySelectorAll("[data-planta]")].map((b) => +b.dataset.planta), i = l.indexOf(T.planta) + (k === "pageup" ? -1 : 1); if (l[i] !== undefined) cambiaPlanta(l[i]); }
 });
 $("gq").addEventListener("keydown", (e) => { const r = $("gres"); if (/^Arrow(Up|Down)$/.test(e.key) && !r.hidden) { e.preventDefault(); elegidoG((r.i ?? -1) + (e.key === "ArrowDown" ? 1 : r.i < 0 ? 0 : -1)); } if (e.key === "Enter" && !r.hidden) { const f = r.querySelector(".fila.ya") || (e.target.value.trim().length > 1 && r.querySelector(".fila")); if (f) { f.click(); e.target.blur(); } } if (e.key === "Escape") { $("gres").hidden = true; e.target.blur(); } });
 $("gq").addEventListener("focus", (e) => buscaG(e.target.value));
-document.addEventListener("change", (e) => { if (e.target.matches("[data-idioma]")) { E.idioma = e.target.value; guarda(); location.reload(); } });
-addEventListener("hashchange", () => { lee(!pulsado); pulsado = false; });
+document.addEventListener("change", (e) => { if (e.target.matches("[data-idioma]")) { E.idioma = e.target.value; delete E.auto; guarda(); location.reload(); } });
+addEventListener("popstate", () => lee(true));
 new ResizeObserver(() => map?.invalidateSize({ animate: false })).observe($("lienzo"));
 
 (async () => {
   document.querySelector("#ui-foco button").innerHTML = ico("cerrar"); $("busca").insertAdjacentHTML("afterbegin", ico("lupa"));
   try { const [i, o] = await Promise.all([json("data/index.json"), json("data/items.json")]); IDX = i; OBJ = o.items; OBJ.precios = o.prices; }
-  catch { document.body.innerHTML = '<p style="padding:24px">No se han podido cargar los datos. Recarga la página; si la has abierto como archivo, súbela a un servidor o usa GitHub Pages.</p>'; return; }
+  catch { if (!$("gcuerpo").dataset.previa) document.body.innerHTML = '<p style="padding:24px">No se han podido cargar los datos. Recarga la página; si la has abierto como archivo, súbela a un servidor o usa GitHub Pages.</p>'; return; }
   await Promise.all(["600 15px Onest", "800 40px 'Sofia XC'"].map((f) => document.fonts?.load(f, "aЯ"))).catch(() => {});
   document.querySelectorAll("[data-idioma]").forEach((x) => (x.value = E.idioma)); document.querySelector("#ui-barramenu .mv").innerHTML = ico("menu"); document.querySelector(".vuelve .fl1").innerHTML = ico("pasa"); $("gbusca").insertAdjacentHTML("afterbegin", ico("lupa"));
   await ponIdioma(); await lee();

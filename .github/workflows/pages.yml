@@ -34,9 +34,11 @@ jobs:
         # Si la API falla se publica igual, con los últimos datos guardados en el repo.
         run: node scripts/build-data.mjs || { echo "::warning::No se han podido actualizar los datos"; git checkout -- data scripts/geometry.json; }
       - name: Preparar la web
+        # Una página real por mapa, jefe, misión y objeto. Usa el Chrome que ya trae la máquina.
+        # Si falla no se despliega: se queda publicada la versión anterior.
         run: |
-          mkdir _site
-          cp -r index.html sw.js manifest.webmanifest assets data idiomas _site/
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.63.0
+          node scripts/paginas.mjs _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

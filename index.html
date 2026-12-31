@@ -100,7 +100,7 @@ button.fila:hover,label.fila:hover,a.fila:hover{background:var(--panel2)}
 .fila.jefe{grid-template-columns:52px 1fr auto;padding-block:8px}
 .fila.jefe img,.fila.jefe .ic{width:52px;height:52px;grid-row:1/3;border-radius:50%;box-shadow:0 0 0 2px var(--suelo),0 0 0 4px color-mix(in srgb,var(--coral) 75%,transparent)}
 .fila.jefe .n{font-weight:600;font-size:15.5px;align-self:end}.fila.jefe .v{color:#ff8a76;font:800 24px/1 var(--cond);align-self:end}.fila.jefe .s{align-self:start}
-.fila.exfil{grid-template-columns:auto 1fr auto}
+.fila.exfil{grid-template-columns:92px 1fr auto;min-height:66px}.fila.exfil .ex{grid-row:1/3}.fila.exfil .ex.cf{position:relative;width:92px;height:54px;padding:0;border-radius:9px;overflow:hidden;background:var(--hondo)}.fila.exfil .cf img{width:100%;height:100%;border-radius:0;display:block}.fila.exfil .cf b{position:absolute;left:0;bottom:0;font:800 15px/20px var(--cond);background:#0c0f11e0;padding:0 7px;border-radius:0 7px 0 0}.fila.exfil .n:nth-last-child(2){grid-row:1/3}.fila.exfil .v:last-child{grid-row:1/3}
 .fila.exfil .ex{font:800 17px/26px var(--cond);background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);padding:0 8px;border-radius:7px;min-width:62px;text-align:center;white-space:nowrap}
 .flecha{display:inline-block;margin-left:4px;transition:transform .2s;width:0;height:0;border:5px solid transparent;border-top:0;border-bottom:12px solid var(--luz)}
 .capa{grid-template-columns:30px 1fr auto 40px;cursor:pointer}
@@ -172,7 +172,22 @@ input[type=range]{width:100%;accent-color:var(--luz);height:32px}
 .pila button:hover{color:var(--tinta);background:var(--panel2)}.pila button[aria-pressed=true]{background:var(--alto);color:#fff}
 #ui-ctl3{margin-top:auto}#ui-ctl{flex:none}
 #ui-aviso{position:fixed;left:50%;top:76px;transform:translateX(-50%);border-radius:var(--r);padding:13px 20px;z-index:40;max-width:min(92%,460px);text-align:center;font-weight:500}
-#ui-globo{position:absolute;z-index:6;pointer-events:none;border-radius:var(--r2);padding:6px 11px;font-size:13.5px;max-width:260px}
+#ui-globo{position:absolute;z-index:8;pointer-events:none;border-radius:14px;overflow:hidden;font-size:13.5px;width:max-content;max-width:300px}
+#ui-globo p{margin:0;padding:8px 12px;line-height:1.35;display:grid;gap:1px}#ui-globo p b{font-weight:600;font-size:14.5px}#ui-globo p span{color:var(--c)}#ui-globo p small{color:var(--tenue);font-size:13px}
+#ui-globo.con{width:300px}#ui-globo .gf{position:relative;aspect-ratio:16/9;background:var(--hondo)}#ui-globo .gf img{width:100%;height:100%;object-fit:cover;display:block}#ui-globo .gf i{position:absolute;right:8px;bottom:8px;font:600 12px/22px var(--texto);background:#0c0f11cc;padding:0 9px;border-radius:11px}
+#ui-globo.cosa{width:200px}#ui-globo.cosa .gf{aspect-ratio:4/3}
+#ui-globo .gj{display:flex;gap:12px;align-items:center;padding:10px 0 10px 12px}#ui-globo .gj>img{width:58px;height:58px;object-fit:cover;border-radius:50%;background:var(--panel2);flex:none}#ui-globo .gj>img.obj{border-radius:10px;object-fit:contain}#ui-globo .gj p{padding:0 14px 0 0}
+#ui-globo .go{display:flex;gap:4px;padding:0 12px 10px}#ui-globo .go span{width:52px;text-align:center;font-size:11.5px;font-weight:600}#ui-globo .go img{width:52px;height:52px;object-fit:contain;border-radius:8px;background:var(--f);display:block;margin-bottom:2px}
+/* Fotos de la wiki: se amplían al pulsarlas */
+.foto{position:relative;display:block;padding:0;border-radius:10px;overflow:hidden;background:var(--hondo);aspect-ratio:16/9;width:100%}.foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.foto:hover img{transform:scale(1.04)}.foto:focus-visible{outline:2px solid var(--luz);outline-offset:2px}
+.osc img,img.osc{filter:brightness(1.5) contrast(.95)}
+.tira{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.tira .foto:first-child{grid-column:1/-1}.tira .foto:nth-child(2):last-child{grid-column:1/-1}.tira .foto:nth-child(2):nth-last-child(2),.tira .foto:nth-child(2):nth-last-child(2)+.foto{grid-column:auto}
+.rollo{display:flex;gap:6px;overflow-x:auto;margin:10px 0;scrollbar-width:thin;scrollbar-color:var(--alto) transparent}.rollo .foto{flex:0 0 128px;width:128px}
+.pief{font-size:13px;color:var(--tenue);margin:6px 0 0}
+.mural{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px 12px}.mural figure{margin:0;min-width:0}.mural figcaption{font-size:14px;line-height:1.35;padding:8px 2px 0;color:var(--tenue)}.mural figcaption b{display:block;color:var(--tinta);font-weight:600}
+#ui-visor{border:0;padding:0;margin:auto;background:none;color:var(--tinta);width:min(1180px,100vw);max-width:none;max-height:none;overflow:visible}#ui-visor::backdrop{background:#07090bf2}
+#ui-visor img{display:block;width:100%;height:min(78dvh,calc(min(1180px,100vw)*.5625));object-fit:contain}#ui-visor .bajo{display:flex;gap:14px;align-items:center;padding:14px 16px 0}#ui-visor .bajo p{flex:1;margin:0;font-size:15.5px;line-height:1.4;min-width:0}#ui-visor .bajo small{display:block;color:var(--tenue);font-size:13.5px}
+#ui-visor button{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--panel2)}#ui-visor button:hover{background:var(--alto)}#ui-visor .ant svg{transform:rotate(180deg)}#ui-visor .cierra{position:fixed;top:16px;right:16px;z-index:2}
 /* Ficha del punto tocado */
 #ui-ficha{position:absolute;left:16px;bottom:16px;width:min(392px,calc(100% - 100px));max-height:min(60%,540px);overflow:auto;border-radius:16px;z-index:7;padding:0 18px 18px}
 #ui-ficha h3{font:650 19px/1.25 var(--texto);margin:0;padding:18px 40px 0 0}
@@ -343,7 +358,7 @@ body.guia #ui-guia{display:grid}
 .textow figure{margin:12px 0}.textow figcaption{font-size:13.5px;color:var(--tenue)}
 .tabw{overflow-x:auto;margin:12px 0}.textow table{border-collapse:collapse}.textow th,.textow td{border-bottom:1px solid var(--linea);padding:9px 12px;text-align:left}.textow th{color:var(--tenue);font-weight:550}
 .infow dt{flex:none}.infow{float:right;width:min(330px,100%);margin:0 0 18px 24px;border-radius:16px;background:var(--panel);padding:18px;font-size:14.5px}.infow h2{font-size:28px;margin:0 0 8px}.infow h3{font-size:13.5px;color:var(--tenue);margin:10px 0 2px}
-.galw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.galw .fotow{margin:0}
+.galw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.galw:has(.fotop){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px 10px}.fotop{margin:0;min-width:0}.textow p .fotop,.textow td .fotop,.textow th .fotop{display:inline-block;width:min(240px,100%)}.fotop figcaption{padding-top:6px;line-height:1.35}.galw .fotow{margin:0}
 .planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.plano{margin:0}.plano figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-weight:550}.planito{display:block;width:100%;height:auto;background:var(--hondo);border-radius:var(--r)}.planito circle{fill:#ff6a3d;stroke:#0c0f11;stroke-width:2.5}.planito rect{fill:var(--luz);stroke:#0c0f11;stroke-width:3}.planito text{font:800 22px var(--cond);text-anchor:middle;fill:#0c0f11}.ley{margin:10px 0 0;padding-left:22px;columns:2;color:var(--tenue);font-size:14px}.tabla{overflow-x:auto;container-type:inline-size}@container (max-width:820px){.op{display:none}}
 /* Índice de secciones (menú del móvil) */
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px 20px}
@@ -456,6 +471,7 @@ body.guia #ui-guia{display:grid}
   <div id="ui-ficha" hidden></div>
 </main>
 
+<dialog id="ui-visor" aria-label="Foto ampliada"></dialog>
 <section id="ui-guia" aria-label="Guía">
   <header id="ui-gcab"><a class="marca1" href="#/">RAIDMAP</a><nav id="ui-gmenu" aria-label="Secciones"></nav><div id="ui-gbusca"><input id="ui-gq" type="search" autocomplete="off" placeholder="Objeto, misión, jefe…" aria-label="Buscar en toda la guía"><div id="ui-gres" hidden></div></div><div class="seg" data-seg="modo" role="group" aria-label="Modo de juego"></div><select class="idioma" data-idioma aria-label="Idioma / Language / Язык"><option value="es">ES</option><option value="en">EN</option><option value="ru">RU</option></select></header>
   <div class="gdcha">
@@ -568,7 +584,7 @@ if (!IDIOMAS.includes(E.idioma)) E.idioma = { en: "en", ru: "ru", uk: "ru", be: 
 document.documentElement.lang = E.idioma;
 let IDX, OBJ, PRECIO, D, GEO, MAPA, DEF, marcas = [], capas = [], map, lienzo, base = null, extra = null, svgRaiz = null, turno = 0, lienzo2;
 
-const objeto = (i) => { const o = OBJ[i]; return { id: o[0], corto: o[1], n: o[2], en: o[3] || o[2], celdas: o[4] || 1, cat: o[5], precio: PRECIO[i] || 0, img: `https://assets.tarkov.dev/${o[0]}-icon.webp` }; };
+const objeto = (i) => { const o = OBJ[i]; return { id: o[0], corto: o[1], n: o[2], en: o[3] || o[2], celdas: o[4] || 1, cat: o[5], precio: (PRECIO ?? OBJ.precios[E.modo])[i] || 0, img: `https://assets.tarkov.dev/${o[0]}-icon.webp` }; };
 const siguiendo = () => new Set(E.sigo[E.modo] || []);
 
 async function json(url) {
@@ -576,6 +592,51 @@ async function json(url) {
   const r = await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.json();
+}
+
+/* ── Fotos de la wiki ────────────────────────────────────────
+   scripts/fotos.py guarda en assets/fotos copias pequeñas con su autor. Por mapa: s salidas y tránsitos,
+   l llaves, b interruptores, q objetivos de misión. Cada foto es [id, pie]; en f, [archivo, autor, oscura]. */
+let FOT = {}, CAJ = {}; const fotosCarga = {};
+const fotosDe = (slug) => (fotosCarga[slug] ??= fetch(`assets/fotos/${slug}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch(() => { delete fotosCarga[slug]; return {}; }));
+const conAutor = (F, l) => (l || []).map(([id, pie]) => ({ id, pie: pie || "", f: F.f[id][0], autor: F.f[id][1], osc: F.f[id][2] }));
+const fotosSalida = (F, d) => conAutor(F, F.s?.["to" in d ? "t:" + d.to : d.en || d.n]);
+function fotosM(m) {
+  if (m.t === "salida" || m.t === "transito") return fotosSalida(FOT, m.d);
+  if (m.t === "lock") return conAutor(FOT, FOT.l?.[objeto(m.llave).id]);
+  if (m.t === "quest") return conAutor(FOT, FOT.q?.[m.q.id]?.[m.o.i]);
+  if (m.l === "switch") return conAutor(FOT, FOT.b?.[m.en]);
+  return m.l?.startsWith("c:") ? conAutor(CAJ, CAJ.c?.[m.l.slice(2)]) : [];
+}
+const fotosQ = (q) => [...new Map(q.o.flatMap((o) => conAutor(FOT, FOT.q?.[q.id]?.[o.i])).map((x) => [x.id, x])).values()];
+const srcF = (x) => `assets/fotos/${x.id}.webp`;
+const botonF = (x, n) => `<button class="foto${x.osc ? " osc" : ""}" data-foto="${x.id}" data-pie="${esc(x.pie || n || "")}" data-fich="${esc(x.f)}" data-autor="${esc(x.autor)}" aria-label="Ampliar la foto"><img src="${srcF(x)}" alt="${esc(x.pie || n || "")}" loading="lazy"></button>`;
+let VIS = { l: [], i: 0 };
+function abreFoto(b) {
+  const l = [...(b.closest("[data-galeria]") || b.parentNode).querySelectorAll("[data-foto]")];
+  VIS = { l: l.map((x) => ({ ...x.dataset, osc: x.classList.contains("osc") })), i: l.indexOf(b) }; pintaFoto(); $("visor").showModal();
+}
+function pintaFoto(paso = 0) {
+  const n = VIS.l.length; VIS.i = (VIS.i + paso + n) % n; const x = VIS.l[VIS.i];
+  $("visor").innerHTML = `<button class="cierra" data-vis="0" aria-label="Cerrar">${ico("cerrar")}</button><img src="assets/fotos/${x.foto}.webp" alt="${esc(x.pie)}" class="${x.osc ? "osc" : ""}"><div class="bajo">${n > 1 ? `<button class="ant" data-vis="-1" aria-label="Foto anterior">${ico("pasa")}</button>` : ""}<p>${esc(x.pie)}<small><span>Foto de</span> ${esc(x.autor)} · <a class="en" href="${WIKI.en}/wiki/File:${encodeURIComponent(x.fich)}" target="_blank" rel="noopener">verla en grande en la wiki</a>${n > 1 ? ` · ${VIS.i + 1}/${n}` : ""}</small></p>${n > 1 ? `<button data-vis="1" aria-label="Foto siguiente">${ico("pasa")}</button>` : ""}</div>`;
+}
+/** Lo que se ve al pasar por encima de un marcador, en el plano, en la maqueta y en las listas. */
+function globo(m, x, y, w, h) {
+  const g = $("globo"); if (!m) { g.hidden = true; g.m = null; return; }
+  if (g.m !== m) {
+    g.m = m; const f = fotosM(m), cosa = m.l?.startsWith("c:"); let s = [], extra = "", cab = "";
+    if (m.t === "salida") s = [`<span>${TIPOSAL[m.d.f]}</span>`, ...etiquetasSalida(m.d).map((x) => `<small>${esc(x)}</small>`)];
+    else if (m.t === "transito") s = ["<span>Tránsito</span>"];
+    else if (m.t === "boss" || m.t === "punto") { s = [`<span>${pct(m.zona.prob)}</span>`, m.zona.n && `<small>${esc(m.zona.n)}</small>`]; cab = m.d.img && `<img src="${esc(m.d.img)}" alt="">`; }
+    else if (m.t === "lock") { const o = objeto(m.llave); s = [`<small>${rublos(o.precio)}</small>`]; if (!f.length) cab = `<img class="obj" src="${o.img}" alt="">`; }
+    else if (m.t === "quest") s = [`<small>${esc(m.o.d)}</small>`];
+    else if (m.t === "loot") extra = `<div class="go">${m.items.map((i) => objeto(i)).sort((a, b) => b.precio - a.precio).slice(0, 5).map((o) => `<span style="--f:${fondo(o.precio)}"><img src="${o.img}" alt="">${rublos(o.precio)}</span>`).join("")}</div>`;
+    const p = `<p style="--c:${m.color}"><b>${esc(m.t === "boss" || m.t === "punto" ? m.d.n : m.n)}</b>${s.filter(Boolean).join("")}</p>`;
+    g.className = f.length ? (cosa ? "con cosa" : "con") : "";
+    g.innerHTML = (f.length ? `<div class="gf${f[0].osc ? " osc" : ""}"><img src="${srcF(f[0])}" alt="">${f.length > 1 ? `<i>${f.length} fotos</i>` : ""}</div>` : "") + (cab ? `<div class="gj">${cab}${p}</div>` : p) + extra;
+  }
+  g.hidden = false; const a = g.offsetWidth, b = g.offsetHeight;
+  g.style.left = (x + 18 + a > w - 8 ? Math.max(8, x - 18 - a) : x + 18) + "px"; g.style.top = Math.max(8, Math.min(y + 14, h - b - 8)) + "px";
 }
 
 /* ── Plantas (misma lógica que tarkov.dev) ───────────────── */
@@ -673,7 +734,7 @@ function construye() {
     puntos("c:" + s, IDX.containers[s] || s, "Contenedores", icono, color, lista, "glifo", 1.5);
   }
   puntos("lock", "Cerraduras y llaves", "Mecanismos", "llave", COLOR.oro, D.locks, "glifo", 4, (p) => ({ t: "lock", llave: p[3], tipo: p[4], luz: p[5], n: objeto(p[3]).n }));
-  puntos("switch", "Interruptores", "Mecanismos", "interruptor", COLOR.ambos, D.switches, "glifo", 5, (p) => ({ n: p[3] }));
+  puntos("switch", "Interruptores", "Mecanismos", "interruptor", COLOR.ambos, D.switches, "glifo", 5, (p) => ({ n: p[3], en: p[4] || p[3] }));
   puntos("gun", "Armas fijas", "Mecanismos", "arma", COLOR.scav, D.guns, "glifo", 3, (p) => ({ n: p[3] }));
 
   // Peligros
@@ -849,8 +910,9 @@ const Lienzo = L.Renderer.extend({
     this.disco(g, p, 9, "#fff"); this.disco(g, p, 4.5, COLOR.coral, COLOR.coral);
   },
   busca(pt, radio) {
+    const sal = (h) => h.d <= 0 && (h.m.t === "salida" || h.m.t === "transito"); // lo pegado a una salida no la tapa, aunque sea de otra planta
     return (this.hits || []).map((h) => ({ ...h, d: Math.hypot(h.x - pt.x, h.y - pt.y) - h.r })).filter((h) => h.d < radio)
-      .sort((a, b) => (b.aqui - a.aqui) || (b.m.prio - a.m.prio) || (a.d - b.d));
+      .sort((a, b) => sal(b) - sal(a) || (sal(a) && a.d - b.d) || (b.aqui - a.aqui) || (b.m.prio - a.m.prio) || (a.d - b.d));
   },
 });
 
@@ -913,7 +975,7 @@ function ponPlanta() {
   }
   pintaPlantas(); lienzo?.pinta();
 }
-function cambiaPlanta(i) { if (i === T.planta) return; T.planta = i; ponPlanta(); T3?.ponPlanta(); }
+function cambiaPlanta(i) { if (i === T.planta) return; T.planta = i; ponPlanta(); T3?.ponPlanta(); if (GEO.propio && i >= 0) avisa("De esta planta aún no hay plano: verás solo sus marcadores."); }
 
 function creaMapa() {
   map?.remove(); base = extra = svgRaiz = null; T.planta = -1;
@@ -929,19 +991,17 @@ function creaMapa() {
   });
   map.on("contextmenu", (e) => aquiEstoy({ x: e.latlng.lng, z: e.latlng.lat }));
   map.on("mousemove", (e) => {
-    const h = !T.colocar && lienzo.busca(e.layerPoint, 3)[0], g = $("globo");
+    const h = !T.colocar && lienzo.busca(e.layerPoint, 3)[0];
     map.getContainer().style.cursor = h ? "pointer" : "";
-    g.hidden = !h; if (!h) return;
-    g.textContent = h.m.t === "boss" ? [h.m.n, h.m.zona.n, pct(h.m.zona.prob)].filter(Boolean).join(" · ") : h.m.n;
-    g.style.left = Math.min(e.containerPoint.x + 14, map.getSize().x - 200) + "px"; g.style.top = e.containerPoint.y + 14 + "px";
+    const s = map.getSize(); globo(h?.m, e.containerPoint.x, e.containerPoint.y, s.x, s.y);
   });
-  map.on("mouseout", () => ($("globo").hidden = true));
+  map.on("mouseout", () => globo());
   ponPlano();
 }
 function encuadra(anim = true) {
   if (T3 && anim) return T3.encuadra();
   const movil = innerWidth <= 860, op = movil ? { paddingTopLeft: [8, 170], paddingBottomRight: [8, 12] } : { paddingTopLeft: [90, 70], paddingBottomRight: [130, 20] };
-  map.fitBounds(limites(GEO.svgBounds || GEO.bounds), { ...op, animate: anim });
+  map.fitBounds(limites(GEO.vista || GEO.svgBounds || GEO.bounds), { ...op, animate: anim });
 }
 function vuelaA(m, cerca = 0.35) {
   if (T3) return T3.vuelaA(m, cerca);
@@ -1060,6 +1120,8 @@ function pintaCtl() {
 const etiquetasSalida = (d) => [d.coop && "Coop.: un PMC y un Scav juntos", d.flare && "Pide bengala verde", d.car && "Vehículo, un solo viaje", d.item && (objeto(d.item[0]).id === "5449016a4bdc2d6f028b456f" ? `Cuesta ${d.item[1].toLocaleString(E.idioma)} ₽` : `Necesitas ${objeto(d.item[0]).n}${d.item[1] > 1 ? " ×" + d.item[1].toLocaleString(E.idioma) : ""}`), d.out && "Fuera del plano según los datos"].filter(Boolean);
 const filaMarca = (m, s, v, icono) => `<button class="fila${icono ? " exfil" : ""}" data-m="${marcas.indexOf(m)}" style="--c:${m.color}">${icono || `<span class="ic">${ico(m.icono)}</span>`}<span class="n">${esc(m.n)}</span><span class="v">${v || ""}</span>${s ? `<span class="s">${s}</span>` : ""}</button>`;
 
+const TIPOSAL = { pmc: "Salida de PMC", scav: "Salida de Scav", shared: "Salida de PMC y Scav" };
+const placa = (m, t) => { const f = fotosM(m)[0]; return f ? `<span class="ex cf${f.osc ? " osc" : ""}"><img src="${srcF(f)}" alt="" loading="lazy"><b>${t}</b></span>` : `<span class="ex">${t}</span>`; };
 function vistaRaid() {
   const cerca = salidasCerca(), tr = marcas.filter((m) => m.t === "transito"), jefes = D.bosses.filter((b) => b.s !== "santa-claus");
   const goons = IDX.goons[E.modo]?.[0];
@@ -1069,8 +1131,8 @@ function vistaRaid() {
   if (!T.yo) h += `<div class="chips par"><button class="btn" data-act="yo">${ico("gps")}Marcar posición</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo" : "Seguir capturas"}</button></div>`;
   else h += `<div class="chips par"><button class="btn" data-act="borrayo">${ico("cerrar")}Quitar posición</button><button class="btn" data-act="vigia" aria-pressed="${!!T.vigia}">${ico("camara")}${T.vigia ? "Siguiendo" : "Seguir capturas"}</button></div>`;
   h += `<p class="nota">${E.bando === "pmc" ? "Tus salidas dependen de dónde empiezas" : "Como Scav solo tendrás algunas de estas"}: pulsa O dos veces en el juego para ver las que te tocan.</p>`;
-  h += cerca.length ? `<div class="lista">${cerca.map(({ m, d, a }, i) => filaMarca(m, etiquetasSalida(m.d).map(esc).join(" · "), d === undefined ? "" : `${Math.round(d)} m <span class="flecha" style="transform:rotate(${a.toFixed()}deg)"></span>`, `<span class="ex">EXFIL${String(i + 1).padStart(2, "0")}</span>`)).join("")}</div>` : `<p class="nota">tarkov.dev no publica salidas para ${E.bando === "scav" && !MAPA.scav ? "Scav en este mapa." : "esta versión del mapa."}</p>`;
-  if (tr.length) h += `<div class="lista">${tr.map((m) => filaMarca(m, "", "", `<span class="ex">Tránsito</span>`)).join("")}</div>`;
+  h += cerca.length ? `<div class="lista">${cerca.map(({ m, d, a }, i) => filaMarca(m, etiquetasSalida(m.d).map(esc).join(" · "), d === undefined ? "" : `${Math.round(d)} m <span class="flecha" style="transform:rotate(${a.toFixed()}deg)"></span>`, placa(m, "EXFIL" + String(i + 1).padStart(2, "0")))).join("")}</div>` : `<p class="nota">tarkov.dev no publica salidas para ${E.bando === "scav" && !MAPA.scav ? "Scav en este mapa." : "esta versión del mapa."}</p>`;
+  if (tr.length) h += `<div class="lista">${tr.map((m) => filaMarca(m, "", "", placa(m, "Tránsito"))).join("")}</div>`;
   h += `<h2>Jefes y grupos <small>${MODOS[E.modo]}</small></h2>`;
   if (goons) h += `<p class="nota">Goons vistos por última vez en <b style="color:var(--tinta)">${esc(IDX.maps.find((m) => m.slug === goons.m)?.name)}</b> ${haceRato(goons.t)}.</p>`;
   if (D.aiPmc) h += `<p class="nota">En PvE hay hasta ${D.aiPmc} grupos de PMC de la IA recorriendo el mapa.</p>`;
@@ -1117,13 +1179,13 @@ function vistaMis() {
   <div style="margin-top:8px" id="ui-lmis">${listaMis(lista, s)}</div>`;
 }
 const listaMis = (l, s) => l.map((q) => `<details class="mis"><summary><button class="sigue" data-sigue="${q.id}" aria-pressed="${s.has(q.id)}" aria-label="Seguir ${esc(q.n)}">${ico(s.has(q.id) ? "estrella" : "estrella0")}</button><span><b style="font-weight:600">${esc(q.n)}</b><br><span class="nota">${esc(q.t)}${q.l ? ` · nivel ${q.l}` : ""}${q.kp ? " · Kappa" : ""}${q.fc ? " · " + esc(q.fc) : ""}</span></span>${ico("abajo")}</summary>
-  <div class="cont"><ul>${q.o.map((o) => `<li>${esc(o.d)}${o.c ? ` <b>×${o.c}</b>` : ""}${o.opt ? ' <span class="nota">(opcional)</span>' : ""}${o.k ? `<br><span class="nota">Llave: ${o.k.map((i) => esc(objeto(i).n)).join(", ")}</span>` : ""}</li>`).join("")}</ul>${q.o.some((o) => o.p || o.z) ? `<button class="btn" data-qver="${q.id}">${ico("chincheta")}Ver en el mapa</button> ` : ""}<a class="enlace" href="${esc(q.w)}" target="_blank" rel="noopener">Fotos y guía en la wiki ${ico("fuera")}</a></div></details>`).join("") || `<p class="nota">Ninguna misión coincide.</p>`;
+  <div class="cont"><ul>${q.o.map((o) => `<li>${esc(o.d)}${o.c ? ` <b>×${o.c}</b>` : ""}${o.opt ? ' <span class="nota">(opcional)</span>' : ""}${o.k ? `<br><span class="nota">Llave: ${o.k.map((i) => esc(objeto(i).n)).join(", ")}</span>` : ""}</li>`).join("")}</ul>${(() => { const f = fotosQ(q); return f.length ? `<div class="rollo" data-galeria>${f.map((x) => botonF(x)).join("")}</div>` : ""; })()}${q.o.some((o) => o.p || o.z) ? `<button class="btn" data-qver="${q.id}">${ico("chincheta")}Ver en el mapa</button> ` : ""}<a class="enlace" href="${esc(q.w)}" target="_blank" rel="noopener">Fotos y guía en la wiki ${ico("fuera")}</a></div></details>`).join("") || `<p class="nota">Ninguna misión coincide.</p>`;
 
 function vistaCapas() {
   const gs = ["Salidas", "Enemigos", "Loot", "Mecanismos", "Peligros", "Misiones", "Mapa"];
   return gs.map((g) => { const l = capas.filter((c) => c.g === g && c.num); return l.length ? `<h2>${g}</h2><div class="lista">${l.map((c) => `<label class="fila capa" style="--c:${c.color}">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="ic">${ico(c.icono)}</span>`}<span class="n">${esc(c.n)}</span><span class="v">${c.num}</span><input type="checkbox" data-capa="${c.id}" ${capaOn(c.id) ? "checked" : ""}><span class="sw"></span></label>`).join("")}</div>` : ""; }).join("") +
     `<h2>Atajos de teclado</h2><p class="nota"><b>1–4</b> vistas rápidas · <b>/</b> buscar · <b>M</b> mapas · <b>P</b> mi posición · <b>V</b> satélite · <b>RePág/AvPág</b> plantas · <b>0</b> mapa entero. Clic derecho o pulsación larga: estoy aquí.</p>
-    <div id="ui-pie">Datos: <a href="https://tarkov.dev">tarkov.dev</a>, actualizados ${haceRato(new Date(IDX.built))}.${GEO.author ? ` Plano: <a href="${esc(GEO.authorLink)}">${esc(GEO.author)}</a>${GEO.svgPath ? ` (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>, colores modificados)` : ""}.` : " De este mapa aún no hay plano: solo coordenadas."} Proyecto de fans sin relación con Battlestate Games.</div>`;
+    <div id="ui-pie">Datos: <a href="https://tarkov.dev">tarkov.dev</a>, actualizados ${haceRato(new Date(IDX.built))}.${GEO.propio ? ` Plano hecho para RAIDMAP, calcado del que aparece en el juego (<a href="${esc(GEO.authorLink)}">wiki</a>). Solo cubre la planta principal: de los demás niveles aún no hay plano.` : GEO.author ? ` Plano: <a href="${esc(GEO.authorLink)}">${esc(GEO.author)}</a>${GEO.svgPath ? ` (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>, colores modificados)` : ""}.` : " De este mapa aún no hay plano: solo coordenadas."} Proyecto de fans sin relación con Battlestate Games.</div>`;
 }
 function pintaCuerpo(arriba) {
   if (!D) return;
@@ -1134,7 +1196,7 @@ function pintaCuerpo(arriba) {
 
 /* Ficha del marcador */
 function selecciona(m, otros = []) {
-  T.sel = m; const f = $("ficha"); lienzo.pinta();
+  T.sel = m; const f = $("ficha"); lienzo.pinta(); globo();
   if (!m) { f.hidden = true; return; }
   document.querySelector("#ui-panel").classList.remove("abierto");
   if (!visibleAqui(m) && m.t !== "rotulo") cambiaPlanta(m.base ? -1 : m.pl[0]);
@@ -1142,7 +1204,7 @@ function selecciona(m, otros = []) {
   let tipo = l.n, h = "";
   if (T.yo) dato("de ti", Math.round(Math.hypot(m.x - T.yo.x, m.z - T.yo.z)) + " m");
   if (GEO.floors.length && !m.libre) dato("altura", esc(m.base ? nombrePlanta(-1) : m.pl.map(nombrePlanta).join(" / ")));
-  if (m.t === "salida") { tipo = { pmc: "Salida de PMC", scav: "Salida de Scav", shared: "Salida de PMC y Scav" }[m.d.f]; const e = etiquetasSalida(m.d); if (e.length) h = e.map((x) => `<p>${esc(x)}.</p>`).join(""); if (plano(m.d.en) !== plano(m.n)) h += `<p class="nota">En inglés: ${esc(m.d.en)}</p>`; }
+  if (m.t === "salida") { tipo = TIPOSAL[m.d.f]; const e = etiquetasSalida(m.d); if (e.length) h = e.map((x) => `<p>${esc(x)}.</p>`).join(""); if (plano(m.d.en) !== plano(m.n)) h += `<p class="nota">En inglés: ${esc(m.d.en)}</p>`; }
   if (m.t === "transito") { tipo = "Tránsito"; if (m.d.to) h = `<button class="btn" data-ir="${m.d.to}">Abrir ese mapa</button>`; }
   if (m.t === "boss" || m.t === "punto") {
     tipo = "Jefe o grupo · " + MODOS[E.modo]; dato(`en ${esc(m.zona.n || "esta zona")}`, pct(m.zona.prob)); if (m.d.hp) dato("vida total", m.d.hp.toLocaleString(E.idioma));
@@ -1154,9 +1216,9 @@ function selecciona(m, otros = []) {
   }
   if (m.t === "lock") { const o = objeto(m.llave); tipo = (CERRADURA[m.tipo] || "Cerradura") + (m.luz ? " · necesita corriente" : ""); dato("precio de la llave", rublos(o.precio)); h = `<img src="${o.img}" alt="" width="64" height="64"> `; }
   if (m.t === "spawn") h = `<p class="nota">${m.l === "scav" ? "Aquí puede aparecer un Scav de la IA." : "Aquí puede empezar un jugador."}</p>`;
-  if (m.t === "quest") { tipo = `Misión de ${esc(m.q.t)}`; h = `<p>${esc(m.o.d)}</p>${m.o.q ? `<p class="nota">Objeto: ${esc(m.o.q)}</p>` : ""}${m.o.k ? `<p class="nota">Llave: ${m.o.k.map((i) => esc(objeto(i).n)).join(", ")}</p>` : ""}<a class="enlace" href="${esc(m.q.w)}" target="_blank" rel="noopener">Fotos y guía en la wiki ${ico("fuera")}</a>`; }
-  if (otros.length) h += `<div class="otros"><span class="nota">También aquí</span><div class="lista">${otros.map((o) => filaMarca(o)).join("")}</div></div>`;
-  f.innerHTML = `<button class="x" data-act="cierra" aria-label="Cerrar ficha">${ico("cerrar")}</button><h3>${esc(m.n)}</h3><p class="tipo" style="color:${m.color}">${tipo}</p>${datos.length ? `<div class="datos">${datos.join("")}</div>` : ""}${h}`;
+  if (m.t === "quest") { tipo = `Misión de ${esc(m.q.t)}`; h = `<p>${esc(m.o.d)}</p>${m.o.q ? `<p class="nota">Objeto: ${esc(m.o.q)}</p>` : ""}${m.o.k ? `<p class="nota">Llave: ${m.o.k.map((i) => esc(objeto(i).n)).join(", ")}</p>` : ""}<a class="enlace" href="${esc(m.q.w)}" target="_blank" rel="noopener">Guía en la wiki ${ico("fuera")}</a>`; }
+  const fs = fotosM(m); if (otros.length) h += `<div class="otros"><span class="nota">También aquí</span><div class="lista">${otros.map((o) => filaMarca(o)).join("")}</div></div>`;
+  f.innerHTML = `<button class="x" data-act="cierra" aria-label="Cerrar ficha">${ico("cerrar")}</button><h3>${esc(m.n)}</h3><p class="tipo" style="color:${m.color}">${tipo}</p>${fs.length ? `<div class="tira" data-galeria>${fs.slice(0, 7).map((x) => botonF(x, m.n)).join("")}</div>` : ""}${datos.length ? `<div class="datos">${datos.join("")}</div>` : ""}${h}`;
   f.hidden = false; f.scrollTop = 0;
 }
 
@@ -1317,16 +1379,15 @@ P[""] = () => {
   };
   const g = IDX.goons[E.modo]?.[0], ve = IDX.maps.find((m) => m.slug === V.portada) || IDX.maps.find((m) => m.variants.some((v) => v.id === E.mapa)) || IDX.maps[0]; V.portada = ve.slug;
   return `<section class="heroe" id="ui-heroe">${heroe(ve)}</section><section class="elige"><header><h2>Elige mapa</h2><div id="ui-estado"></div></header>
-  <div id="ui-rejilla">${IDX.maps.map((m) => `<div class="mapa ${m === ve ? "ve" : ""}" data-mapa="${m.slug}"><button data-abre="${m.slug}"><span class="foto" style="${conFoto(m) ? `background-image:url(assets/mapas/${m.slug}.webp)` : ""}"></span><span class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min${m.scav ? "" : " · solo PMC"}</span></span>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}</button></div>`).join("")}</div>${CREDITO}</section>`;
+  <div id="ui-rejilla">${IDX.maps.map((m) => `<div class="mapa ${m === ve ? "ve" : ""}" data-mapa="${m.slug}"><button data-abre="${m.slug}"><span class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></span><span class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min${m.scav ? "" : " · solo PMC"}</span></span>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}</button></div>`).join("")}</div>${CREDITO}</section>`;
 };
-const conFoto = (m) => m.slug !== "end-of-the-line";
 /** Presentación grande del mapa elegido (o del último que abriste). */
 function heroe(m) {
   const b = m.bosses[E.modo] || [];
-  return `<div class="cuadro">${conFoto(m) ? `<img src="assets/mapas/g/${m.slug}.webp" alt="">` : ""}</div>
+  return `<div class="cuadro"><img src="assets/mapas/g/${m.slug}.webp" alt=""></div>
   <div><h1 class="titulo">${esc(m.name)}</h1><p class="dat"><span>${m.duration} min</span><span>${esc(m.players.replace(/^(\d+)-\1$/, "$1"))} jugadores</span>${m.scav ? "" : "<span>solo PMC</span>"}</p>
   <div class="mandos segs"><div class="seg" data-seg="bando" role="group" aria-label="Bando"></div></div>
-  <div class="mandos"><button class="btn fuerte" data-abre="${m.slug}">Abrir mapa</button>${conFoto(m) ? `<button class="btn" data-abre="${m.slug}" data-en3="1">Ver en 3D</button>` : ""}<a class="btn mas" href="#/mapa/${m.slug}">Jefes, llaves y fotos</a></div></div>
+  <div class="mandos"><button class="btn fuerte" data-abre="${m.slug}">Abrir mapa</button><button class="btn" data-abre="${m.slug}" data-en3="1">Ver en 3D</button><a class="btn mas" href="#/mapa/${m.slug}">Jefes, llaves y fotos</a></div></div>
   <div class="quienes">${b.map(([n, c, s, img]) => `<a href="#/jefe/${s}">${img ? `<img src="${esc(img)}" alt="" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<span>${esc(n)}<b>${pct(c)}</b></span></a>`).join("")}</div>`;
 }
 /* Con el ratón, pasar por encima de un mapa lo enseña en grande; tocar o pulsar lo abre. */
@@ -1420,14 +1481,14 @@ P.objeto = (s) => {
     <div class="dos2"><div><h3>Vender a</h3>${pr[3]?.length ? pr[3].map(([t, v]) => `<p class="lin">${cara(t)}<b>${dinero(v)}</b></p>`).join("") : vacio("Ningún comerciante lo compra.")}</div><div><h3>Comprar a</h3>${pr[4]?.length ? pr[4].map((c) => `<p class="lin">${cara(c[0], c[3])}<b>${c[2] === "RUB" ? dinero(c[1]) : num(c[1]) + ({ USD: " $", EUR: " €" }[c[2]] || " " + c[2])}</b></p>${c[4] >= 0 || c[5] ? `<p class="nota">${[c[4] >= 0 && "Tras " + enlaceQ(G.q[c[4]]), c[5] && `máximo ${c[5]} por reposición`].filter(Boolean).join(" · ")}</p>` : ""}`).join("") : vacio("Nadie lo vende por dinero.")}</div></div>`)}
   ${usos.length ? `<p class="aviso2">Antes de venderlo: se usa en ${usos.map(([n, c]) => `<b>${c}</b> ${{ Trueques: c === 1 ? "trueque" : "trueques", Fabricación: c === 1 ? "receta" : "recetas", Misiones: c === 1 ? "misión" : "misiones", Refugio: c === 1 ? "mejora del refugio" : "mejoras del refugio" }[n]}`).join(", ")}.</p>` : ""}
   ${ab.length ? ventana("Abre en", ab.map(([m, n]) => `<p class="lin"><span>${esc(nombreMapa(m))}</span>${n ? `<button class="btn" data-ver="llave" data-id="${o.id}" data-en="${m}">Ver ${n === 1 ? "la puerta" : n + " cerraduras"} en el mapa</button>` : "<span>Hace falta para entrar</span>"}</p>`).join("")) : ""}
-  <div id="ui-planos"></div>${loot.length ? ventana("Aparece suelto en", loot.map(([m, n]) => `<p class="lin"><span>${esc(nombreMapa(m))} <small class="tenue">${n} ${n === 1 ? "sitio" : "sitios"}</small></span><button class="btn" data-ver="obj" data-id="${o.id}" data-en="${m}">Ver en el mapa</button></p>`).join("") + '<p class="nota">Son sitios donde puede salir, no siempre está. En contenedores también puede aparecer.</p>') : ""}<div id="ui-planos2"></div>
+  <div id="ui-fotosw"></div><div id="ui-planos"></div>${loot.length ? ventana("Aparece suelto en", loot.map(([m, n]) => `<p class="lin"><span>${esc(nombreMapa(m))} <small class="tenue">${n} ${n === 1 ? "sitio" : "sitios"}</small></span><button class="btn" data-ver="obj" data-id="${o.id}" data-en="${m}">Ver en el mapa</button></p>`).join("") + '<p class="nota">Son sitios donde puede salir, no siempre está. En contenedores también puede aparecer.</p>') : ""}<div id="ui-planos2"></div>
   ${qs.length || ql.length || qr.length ? ventana("Misiones", [[qs, "Lo piden"], [ql, "Hace falta como llave"], [qr, "Lo dan de premio"]].filter((x) => x[0].length).map(([l, n]) => `<h3>${n}</h3>` + l.map((q) => { const x = q.o.find((y) => y.i?.includes(i)); return `<p class="lin">${enlaceQ(q)}<span class="tenue">${l === qs && x ? `×${x.c || 1}${x.fir ? " encontrado en raid" : ""} · ` : ""}${esc(G.t[q.c].n)}</span></p>`; }).join("")).join("")) : ""}
   ${hs.length ? ventana("Refugio", hs.map(([h, l, x]) => `<p class="lin"><a class="en" href="#/refugio">${esc(G.h[h].n)} ${l.l}</a><span class="tenue">×${num(x[1])}${x[2] ? " encontrado en raid" : ""}${nivelH(h) >= l.l ? " · hecho" : ""}</span></p>`).join("")) : ""}
   ${bd.length ? ventana("Se consigue por trueque", bd.map(trueque).join("")) : ""}${bu.length ? ventana("Sirve para trueques", bu.map(trueque).join(""), bu.length) : ""}
   ${fd.length ? ventana("Se fabrica", fd.map(receta).join("")) : ""}${fu.length ? ventana("Sirve para fabricar", fu.map(receta).join(""), fu.length) : ""}
   ${o.dentro.length ? ventana("Contiene", celdas(o.dentro)) : ""}${o.p.mun?.length ? ventana("Munición que admite", municionDe(o.p.mun)) : ""}
   ${o.p.pres?.length ? ventana("Montajes", celdas(o.p.pres.map((x) => [x]))) : ""}${js.length ? ventana("Lo llevan", js.map((b) => { const x = b.lo?.find((y) => y[0] === i); return `<p class="lin"><a class="en" href="#/jefe/${b.i}">${esc(b.n)}</a><span class="tenue">${x ? num(x[1], 1) + " %" : "equipado"}</span></p>`; }).join("")) : ""}
-  <div id="ui-compat"></div><div id="ui-fotosw"></div></div></div>`;
+  <div id="ui-compat"></div></div></div>`;
 };
 const flecha = '<span class="fl" aria-label="a cambio de">→</span>';
 const trueque = (b) => `<div class="cambio">${celdas(b.p)}${flecha}${celdas([b.o])}<p>${cara(b.c, b.n)}${b.q >= 0 ? `<span class="nota">Tras ${enlaceQ(G.q[b.q])}</span>` : ""}<span>Cuesta ${dinero(b.coste)}</span>${b.ben != null ? `<span>Al revender ${signo(b.ben, dinero)}</span>` : ""}</p></div>`;
@@ -1643,10 +1704,13 @@ const tituloW = (s) => { try { return decodeURIComponent(s).replace(/_/g, " "); 
 const rutaW = (l, t) => `#/wiki/${l === "en" ? "" : l + ":"}${encodeURIComponent(t.replace(/ /g, "_"))}`;
 const fueraW = (l, t) => `${WIKI[l]}/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}`;
 function leeWiki(l, t) {
-  const k = l + t; if (!paginasW.has(k)) paginasW.set(k, pideWiki(l, { action: "parse", page: t, prop: "text|langlinks|displaytitle", redirects: 1, disableeditsection: 1, disabletoc: 1 }).then((d) => { if (!d.parse) throw new Error(d.error?.code || "sin página"); return { titulo: d.parse.title, cuerpo: limpiaW(d.parse.text, l), otros: (d.parse.langlinks || []).filter((x) => WIKI[x.lang] && x.lang !== l) }; }).catch((e) => { paginasW.delete(k); throw e; }));
+  const k = l + t; if (!paginasW.has(k)) paginasW.set(k, pideWiki(l, { action: "parse", page: t, prop: "text|langlinks|displaytitle", redirects: 1, disableeditsection: 1, disabletoc: 1 }).then(async (d) => { await cargaNomF(); if (!d.parse) throw new Error(d.error?.code || "sin página"); return { titulo: d.parse.title, cuerpo: limpiaW(d.parse.text, l), otros: (d.parse.langlinks || []).filter((x) => WIKI[x.lang] && x.lang !== l) }; }).catch((e) => { paginasW.delete(k); throw e; }));
   return paginasW.get(k);
 }
-const fotoW = (l, k, n) => { const e = document.createElement("a"); e.className = "fotow"; e.href = `${WIKI[l]}/wiki/File:${encodeURIComponent(k)}`; e.target = "_blank"; e.rel = "noopener"; e.innerHTML = ico("foto"); e.append(n); return e; };
+let NOMF = {}; const cargaNomF = () => fotosDe("nombres").then((d) => (NOMF = d));
+const fotoW = (l, k, n) => {
+  const s = tituloW(k), f = NOMF[s[0].toUpperCase() + s.slice(1)];
+  if (f) { const g = document.createElement("figure"); g.className = "fotop"; g.innerHTML = botonF({ id: f[0], autor: f[1], osc: f[2], f: s, pie: n }) + `<figcaption>${esc(n)}</figcaption>`; return g; } const e = document.createElement("a"); e.className = "fotow"; e.href = `${WIKI[l]}/wiki/File:${encodeURIComponent(k)}`; e.target = "_blank"; e.rel = "noopener"; e.innerHTML = ico("foto"); e.append(n); return e; };
 const VALEN = new Set("P BR B STRONG I EM U S SMALL SUB SUP UL OL LI DL DT DD H2 H3 H4 H5 H6 TABLE CAPTION THEAD TBODY TFOOT TR TH TD DIV SPAN FIGURE FIGCAPTION BLOCKQUOTE PRE CODE HR ASIDE SECTION CENTER DEL ABBR".split(" "));
 const FUERA = ".va-navbox,.va-navbox-border,.interactive-maps-container,.mw-collapsible-toggle,script,style,noscript,iframe,object,embed,form,input,button,link,meta,svg,audio,video,.mw-editsection,.toc,.navbox,.noprint,.mw-empty-elt,.wikia-gallery-add";
 /** Rehace el HTML de la wiki solo con etiquetas de texto, tablas, enlaces e imágenes de Fandom. */
@@ -1665,12 +1729,12 @@ function limpiaW(html, l) {
         s.append(dl); a.append(s); continue;
       }
       if (h.matches("ul.gallery")) {
-        const g = document.createElement("div"); g.className = "galw";
+        const g = document.createElement("div"); g.className = "galw"; g.dataset.galeria = "";
         for (const b of h.querySelectorAll(":scope > .gallerybox")) { const i = b.querySelector("img"), n = b.querySelector(".gallerytext")?.textContent.trim(); if (i?.dataset.imageKey) g.append(fotoW(l, i.dataset.imageKey, n || i.alt.replace(/_/g, " "))); }
         a.append(g); continue;
       }
       if (h.tagName === "IMG") {
-        // Fandom solo sirve sus imágenes dentro de su web. Se enlaza la página de cada foto, sin forzarlas aquí.
+        // Fandom solo sirve sus imágenes dentro de su web: si no hay copia en assets/fotos, se enlaza la página de la foto.
         const w = +h.getAttribute("width"), k = h.dataset.imageKey; if (!k || (w && w < 120)) continue;
         a.append(fotoW(l, k, (h.alt || k).replace(/\.(png|jpe?g|webp|gif)$/i, "").replace(/_/g, " "))); continue;
       }
@@ -1694,14 +1758,14 @@ function limpiaW(html, l) {
   return c;
 }
 /** Todas las fotos de una página de la wiki, con su pie, en una galería. */
-async function fotosW(t) {
+async function fotosW(t, menos = new Set()) {
   const z = $("fotosw"); if (!z) return; z.innerHTML = "";
   try {
     const p = await leeWiki("en", t), v = new Map();
-    for (const a of p.cuerpo.querySelectorAll(".fotow")) if (!/icon|portrait|infobox|banner|overview/i.test(a.textContent)) v.set(a.href, a);
+    for (const a of p.cuerpo.querySelectorAll(".fotop")) if (!menos.has(a.firstChild.dataset.foto)) v.set(a.firstChild.dataset.foto, a);
     if (!z.isConnected || !v.size) return;
-    z.innerHTML = ventana("Fotos en la wiki", `<p class="nota">Fandom solo enseña sus fotos en su web: cada enlace abre la suya.</p><div class="chips"></div><p><a class="btn" href="${esc(rutaW("en", t))}">Leer la página entera</a></p>` + pieW("en", t), v.size);
-    z.querySelector(".chips").append(...[...v.values()].slice(0, 40).map((a) => a.cloneNode(true)));
+    z.innerHTML = ventana("Fotos", `<div class="mural" data-galeria></div><p><a class="btn" href="${esc(rutaW("en", t))}">Leer la página entera</a></p>` + pieW("en", t), v.size);
+    z.querySelector(".mural").append(...[...v.values()].slice(0, 60).map((a) => a.cloneNode(true)));
   } catch { /* sin fotos: la ficha ya enlaza la página */ }
 }
 /* ── Planos propios con los puntos marcados ── */
@@ -1729,16 +1793,21 @@ const verMapa = (que, id) => (s, v) => `<button class="btn" data-ver="${que}" da
 const planosQ = (q) => planosEn("planos", "Dónde se hace", mapasQ(q), (d) => (d.quests.find((x) => x.id === q.id)?.o || []).map((o) => [String(q.o.findIndex((y) => y.d === o.d) + 1 || ""), sitiosQ(o)]).filter((x) => x[1].length), () => '<p class="nota">El número es el del objetivo.</p>', verMapa("q", q.id));
 const planosJefe = (b) => planosEn("planos", "Sus zonas", [...new Set(b.z.filter((z) => !z.con).map((z) => z.m))], (d) => d.bosses.filter((x) => x.s === b.s).flatMap((x) => x.w.flatMap((w) => w.z)).filter((z) => z.p?.length).map((z, i) => [String(i + 1), z.p.map((p) => [p[0], p[2]]), z.n]), (g) => (g.some((x) => x[2]) ? `<ol class="ley">${g.map((x) => `<li>${esc(x[2] || "—")}</li>`).join("")}</ol>` : ""), verMapa("jefe", b.s));
 const planosObj = (o, ll, lo) => { const k = OBJ.findIndex((x) => x[0] === o.id); if (k >= 0) { if (ll.length) planosEn("planos", "Dónde se usa", ll, (d) => [["", d.locks.filter((l) => l[3] === k).map((l) => [l[0], l[2]])]].filter((x) => x[1].length), undefined, verMapa("llave", o.id)); if (lo.length) planosEn("planos2", "Dónde aparece", lo, (d) => [["", d.loose.filter((l) => l[3].includes(k)).map((l) => [l[0], l[2]])]].filter((x) => x[1].length), undefined, verMapa("obj", o.id)); } };
-const pieW = (l, t) => `<p class="nota">Texto de la <a class="en" href="${esc(fueraW(l, t))}" target="_blank" rel="noopener">Escape from Tarkov Wiki</a>, de sus autores, con licencia <a class="en" href="https://www.fandom.com/licensing" target="_blank" rel="noopener">CC BY-SA</a>.</p>`;
+const pieW = (l, t) => `<p class="nota">Texto y fotos de la <a class="en" href="${esc(fueraW(l, t))}" target="_blank" rel="noopener">Escape from Tarkov Wiki</a>, de sus autores, con licencia <a class="en" href="https://www.fandom.com/licensing" target="_blank" rel="noopener">CC BY-NC-SA</a>.</p>`;
 const falloW = (l, t, e) => vacio(`${/missingtitle/.test(e?.message) ? "Esa página no existe en la wiki." : "No he podido traer la página de la wiki."} <a class="en" href="${esc(fueraW(l, t))}" target="_blank" rel="noopener">Abrirla en Fandom</a>.`);
 /* Página de cada mapa: lo que hay que saber antes de entrar y las fotos de la wiki */
 P.mapa = (s) => {
   const m = IDX.maps.find((x) => x.slug === s); if (!m) return vacio("No existe ese mapa."); document.title = m.name + " · RAIDMAP";
   const js = G.jefes.filter((b) => b.z.some((z) => z.m === s && !z.con)).map((b) => [b, Math.max(...b.z.filter((z) => z.m === s).map((z) => z.c))]).sort((a, b) => b[1] - a[1]), qs = G.q.filter((q) => sirve(q) && mapasQ(q).includes(s)), ll = Object.keys(G.donde.abre).filter((i) => G.donde.abre[i][s] !== undefined).sort((a, b) => flea(b) - flea(a));
-  despues = () => m.wiki && fotosW(tituloW(m.wiki));
-  return `<div class="ficha"><div class="izq"><section class="vent"><h2>${esc(m.name)}</h2>${conFoto(m) ? `<img class="ancha" src="assets/mapas/${m.slug}.webp" alt="">` : ""}<div class="dentro">${datos([["Duración", m.duration + " min"], ["Jugadores", esc(m.players)], ["Scav jugador", m.scav ? "Sí" : "No"]])}<button class="btn ancho fuerte" data-abre="${m.slug}">Abrir el mapa</button>${m.wiki ? `<a class="btn ancho" href="#/wiki/${esc(m.wiki)}">Leer en la wiki</a>` : ""}</div></section></div>
+  despues = async () => {
+    const F = await fotosDe(s), v = m.variants[0].id, d = await json(`data/${E.modo}/${v}.json`).catch(() => null), z = $("salidas"), ya = new Set(); if (!z) return;
+    const l = d ? [...d.extracts, ...d.transits].map((x) => [x, fotosSalida(F, x)]) : [];
+    if (l.length) z.innerHTML = ventana("Salidas", `<div class="mural">${l.sort((a, b) => !!b[1].length - !!a[1].length).map(([x, f]) => { f.forEach((y) => ya.add(y.id)); return `<figure data-galeria>${f.map((y, i) => (i ? botonF(y, x.n).replace('class="foto', 'hidden class="foto') : botonF(y, x.n))).join("")}<figcaption><b>${esc(x.n)}</b>${[`<span>${TIPOSAL[x.f] || "Tránsito"}</span>`, ...etiquetasSalida(x).map((y) => `<span>${esc(y)}</span>`)].join(" · ")}</figcaption></figure>`; }).join("")}</div>`, l.length);
+    if (m.wiki) fotosW(tituloW(m.wiki), ya);
+  };
+  return `<div class="ficha"><div class="izq"><section class="vent"><h2>${esc(m.name)}</h2><img class="ancha" src="assets/mapas/${m.slug}.webp" alt=""><div class="dentro">${datos([["Duración", m.duration + " min"], ["Jugadores", esc(m.players)], ["Scav jugador", m.scav ? "Sí" : "No"]])}<button class="btn ancho fuerte" data-abre="${m.slug}">Abrir el mapa</button>${m.wiki ? `<a class="btn ancho" href="#/wiki/${esc(m.wiki)}">Leer en la wiki</a>` : ""}</div></section></div>
   <div class="dcha">${js.length ? ventana("Jefes", `<div class="caras">${js.map(([b, c]) => `<a class="carta" href="#/jefe/${b.i}">${b.img ? `<img src="${b.img}" alt="" loading="lazy" ${SINFOTO}>` : `<i class="sinf">${ico("craneo")}</i>`}<strong>${esc(b.n)}</strong><span>${pct(c)}</span></a>`).join("")}</div>`) : ""}
-  <div id="ui-fotosw"></div>
+  <div id="ui-salidas"></div><div id="ui-fotosw"></div>
   ${ll.length ? ventana("Llaves", celdas(ll.map((i) => [+i]), (x) => celda(x[0], 0, flea(x[0]) ? rublos(flea(x[0])) : "")), ll.length) : ""}
   ${qs.length ? ventana("Misiones", qs.sort((a, b) => hecha(a) - hecha(b) || (a.l || 0) - (b.l || 0)).map((q) => `<p class="lin">${enlaceQ(q)}<span class="tenue">nivel ${q.l || 1} · ${esc(G.t[q.c].n)}</span></p>`).join(""), qs.length) : ""}</div></div>`;
 };
@@ -1747,7 +1816,7 @@ const PORTADA = [["Aprender", ["Ballistics", "Health system", "Character skills"
 P.wiki = (r) => {
   if (!r) {
     despues = () => V.wq && buscaWiki(V.wq);
-    return `<div class="cab"><h1>Wiki</h1></div><p class="intro">La wiki de la comunidad, sin salir de aquí. Las fotos se abren en Fandom, que no las deja enseñar en otras webs. La inglesa es la más completa y al día.</p><form class="filtros" id="ui-fwiki"><input class="campo" type="search" name="q" value="${esc(V.wq ?? "")}" placeholder="Buscar en la wiki" aria-label="Buscar en la wiki"><button class="btn">Buscar</button></form><div id="ui-rwiki"></div>
+    return `<div class="cab"><h1>Wiki</h1></div><p class="intro">La wiki de la comunidad, sin salir de aquí. Las fotos de sitios se ven y se amplían; el resto se abren en Fandom. La inglesa es la más completa y al día.</p><form class="filtros" id="ui-fwiki"><input class="campo" type="search" name="q" value="${esc(V.wq ?? "")}" placeholder="Buscar en la wiki" aria-label="Buscar en la wiki"><button class="btn">Buscar</button></form><div id="ui-rwiki"></div>
     ${PORTADA2[E.idioma] ? ventana(LENGUA[E.idioma], `<div class="chips">${PORTADA2[E.idioma].map((t) => `<a class="btn" href="${rutaW(E.idioma, t)}">${esc(t)}</a>`).join("")}</div>`) : ""}${PORTADA.map(([n, l]) => ventana(n, `<div class="chips">${l.map((t) => `<a class="btn" href="${rutaW("en", t)}">${esc(t)}</a>`).join("")}</div>`)).join("")}<p><a class="btn" href="${esc(FANDOM + (E.idioma === "en" ? "" : "/" + E.idioma))}" target="_blank" rel="noopener">Portada de la wiki</a></p>${pieW("en", "Escape from Tarkov Wiki")}`;
   }
   const l = r.match(/^(es|ru)(?::|%3A)/i)?.[1].toLowerCase() || "en", t = tituloW(l === "en" ? r : r.replace(/^..(:|%3A)/i, "")); document.title = t + " · RAIDMAP";
@@ -1790,7 +1859,7 @@ function pintaMenu() {
 }
 const indice = () => `<div class="menu">${[["Explorar", ["", "jefes", "wiki"]], ...GRUPOS.filter((x) => x[1].length > 1)].map(([n, l]) => `<div><h2>${n}</h2>${l.map((r) => enlaceM(r, titulo(r))).join("")}</div>`).join("")}</div>`;
 P.menu = () => `<div class="cab"><h1>RAIDMAP</h1><select class="idioma" data-idioma aria-label="Idioma / Language / Язык">${Object.entries(LENGUA).map(([k, n]) => `<option value="${k}" ${k === E.idioma ? "selected" : ""}>${n}</option>`).join("")}</select></div>${indice()}${CREDITO}`;
-const CREDITO = `<p class="nota credito">Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
+const CREDITO = `<p class="nota credito">Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Las fotos son de los autores de la wiki, con licencia <a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
 const alturas = {};
 async function pintaGuia(arriba) {
   const yo = ++turnoG, c = $("gcuerpo"), [pag, ...resto] = rutaG.split("/"), arg = resto.join("/");
@@ -1891,12 +1960,6 @@ function tr(s) {
   if (r === undefined) {
     r = LEX[q]; const ns = [];
     if (r === undefined) { const k = q.replace(/\d+(?:[.,\u00a0\u202f]\d+)*/g, (n) => (ns.push(n), "#")); if (ns.length && LEX[k] !== undefined) { let i = 0; r = LEX[k].replace(/#/g, () => ns[i++] ?? ""); } }
-    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
-    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
-    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
-    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
-    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
-    if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
     if (r === undefined && / · |^· /.test(q)) { const t = q.split("·").map((x) => tr(x)).join("·"); if (t !== q) r = t; }
     if (r === undefined && q.length < 400) for (const [re, v] of COMODIN) { const x = q.match(re); if (x) { let i = 1; r = v.replace(/[*#]/g, () => tr(x[i++] ?? "")); break; } }
     if (r === undefined) { r = null; pendientesT.add(q); }
@@ -2153,7 +2216,7 @@ class Vista3D {
   /* Plantas con foto (laboratorio, laberinto, rompehielos): losas apiladas que se pueden separar */
   losas(lado) {
     const c = this.d.capas, orden = [...c].sort((a, b) => a[1] - b[1]).map((x) => x[0]), b = orden.indexOf(-1); this.rango = {}; orden.forEach((p, i) => (this.rango[p] = i - b)); this.gap = c.length > 1 ? (c.length > 5 ? 13 : lado * 0.26) : 0;
-    this.pie = Math.min(...c.map((x) => x[1])) - 6; if (this.d.hielo) this.pie = this.d.hielo[0] - 9;
+    this.pie = Math.min(...c.map((x) => x[1])) - 6; if (this.d.hielo) this.pie = this.d.hielo[0] - 9; this.pie = this.d.pie ?? this.pie;
     this.techo = Math.max(...c.map((x) => x[1])) + 4; const pos = (y) => [0, y, 0, 0, y, this.fondo, this.ancho, y, 0, this.ancho, y, this.fondo], uv = [0, 1, 0, 0, 1, 1, 1, 0], idx = [0, 1, 2, 2, 1, 3], nor = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
     this.piezasC = c.map(([pl, y, n, bordes]) => {
       const g = new G3.Group(), mat = this.guarda(new G3.MeshStandardMaterial({ map: this.textura(n), roughness: 0.9, alphaTest: 0.45, side: G3.DoubleSide })); mat.color.setScalar(1.9);
@@ -2207,7 +2270,7 @@ class Vista3D {
       const ve = p.pl < 0 || p.pl === pl || (pl >= 0 && !bajo && p.h <= h && p.h > -500 && !(p.h < this.d.y[0] - 1)); p.m.visible = ve && !(bajo && p.pl < 0); p.l.material = ve ? this.mLinea : this.mFantasma; p.l.visible = ve || pl < 0 || bajo;
     }
     if (this.mTierra) { Object.assign(this.mTierra, { transparent: bajo, opacity: bajo ? 0.32 : 1, depthWrite: !bajo, alphaTest: bajo ? 0.15 : 0.5 }); this.mTierra.needsUpdate = true; }
-    if (this.piezasC) { const sep = E.despiece && this.gap, y = this.capas[pl]?.[1] ?? 0; for (const p of this.piezasC) { p.g.position.y = p.l.position.y = this.sube(p.pl); const ve = sep || p.y <= y; p.g.visible = ve; p.l.material = p.pl === pl ? this.mLinea : this.mFantasma; const m = p.g.children[0].material; m.color.setScalar(p.pl === pl || !sep ? 1.9 : 0.75); } }
+    if (this.piezasC) { const sep = E.despiece && this.gap, y = this.capas[pl]?.[1] ?? 1e3; for (const p of this.piezasC) { p.g.position.y = p.l.position.y = this.sube(p.pl); const ve = sep || p.y <= y; p.g.visible = ve; p.l.material = p.pl === pl ? this.mLinea : this.mFantasma; const m = p.g.children[0].material; m.color.setScalar(p.pl === pl || !sep ? 1.9 : 0.75); } }
     if (this.arboles) this.arboles.visible = !E.sinArboles && !bajo;
     this.r.shadowMap.needsUpdate = true; this.pide();
   }
@@ -2263,12 +2326,11 @@ class Vista3D {
     const sitio = (p) => { const q = this.toca(p.x, p.y); if (!q) return; const [x, z] = this.aMundo(q.x, q.z); aquiEstoy({ x, z }); };
     c.addEventListener("pointerdown", (e) => { clearTimeout(larga); if (!e.isPrimary) { ini = null; return; } ini = { ...pos(e), b: e.button }; if (e.pointerType === "touch") larga = setTimeout(() => { if (ini) { sitio(ini); ini = null; } }, 600); });
     c.addEventListener("pointermove", (e) => {
-      const p = pos(e); if (ini && Math.hypot(p.x - ini.x, p.y - ini.y) > 7) { ini = null; clearTimeout(larga); } if (e.pointerType === "touch" || e.buttons) { $("globo").hidden = true; return; }
-      const h = !T.colocar && this.lienzo.busca(p, 3)[0], g = $("globo"); c.style.cursor = h ? "pointer" : ""; g.hidden = !h; if (!h) return;
-      g.textContent = h.m.t === "boss" ? [h.m.n, h.m.zona.n, pct(h.m.zona.prob)].filter(Boolean).join(" · ") : h.m.n; g.style.left = Math.min(p.x + 14, this.w - 200) + "px"; g.style.top = p.y + 14 + "px";
+      const p = pos(e); if (ini && Math.hypot(p.x - ini.x, p.y - ini.y) > 7) { ini = null; clearTimeout(larga); } if (e.pointerType === "touch" || e.buttons) return globo();
+      const h = !T.colocar && this.lienzo.busca(p, 3)[0]; c.style.cursor = h ? "pointer" : ""; globo(h?.m, p.x, p.y, this.w, c.clientHeight);
     });
     c.addEventListener("pointerup", (e) => { clearTimeout(larga); if (!ini) return; const p = ini; ini = null; if (p.b === 2) return sitio(p); if (T.colocar) return sitio(p); const h = this.lienzo.busca(p, e.pointerType === "touch" ? 13 : 5); selecciona(h[0]?.m || null, h.slice(1, 9).map((x) => x.m)); });
-    c.addEventListener("pointercancel", () => { ini = null; clearTimeout(larga); }); c.addEventListener("pointerleave", () => ($("globo").hidden = true));
+    c.addEventListener("pointercancel", () => { ini = null; clearTimeout(larga); }); c.addEventListener("pointerleave", () => globo());
   }
   quita() {
     this.fin = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.ctl.dispose(); for (const h of this.haces.children) { h.geometry.dispose(); h.material.dispose(); } for (const x of this.tira) x.dispose?.(); this.sol.dispose(); this.r.dispose(); this.r.forceContextLoss(); this.caja.innerHTML = "";
@@ -2276,7 +2338,7 @@ class Vista3D {
 }
 function dentroP(p, x, y) { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i].y > y !== p[j].y > y && x < ((p[j].x - p[i].x) * (y - p[i].y)) / (p[j].y - p[i].y) + p[i].x) d = !d; return d; }
 
-const hay3 = () => MAPA && MAPA.slug !== "end-of-the-line";
+const hay3 = () => !!MAPA;
 async function pon3() {
   if (!hay3()) return sal3(false);
   const yo = ++turno3, slug = MAPA.slug; $("zona").classList.add("tres"); $("carga3").hidden = false;
@@ -2298,8 +2360,11 @@ async function abre(id) {
   const m = IDX.maps.find((x) => x.slug === id || x.variants.some((v) => v.id === id)) || IDX.maps[0], v = m.variants.find((x) => x.id === id) || m.variants[0];
   const yo = ++turno, mismo = DEF?.id === v.id, mismoPlano = MAPA === m && map;
   let datos;
+  const fs = Promise.all([fotosDe(m.slug), fotosDe("cajas")]);
   try { datos = await json(`data/${E.modo}/${v.id}.json`); } catch { if (yo === turno) avisa("No he podido cargar los datos del mapa. Comprueba la conexión e inténtalo otra vez."); return; }
+  [FOT, CAJ] = await fs;
   if (yo !== turno) return;
+  globo();
   if (MAPA && !mismo) { T.yo = null; E.fin = 0; }
   D = datos; MAPA = m; DEF = v; GEO = m.geo; PRECIO = OBJ.precios[E.modo]; E.mapa = v.id; T.sel = null; T.foco = null; T.sigo = siguiendo();
   $("ficha").hidden = true; $("foco").hidden = true;
@@ -2317,6 +2382,8 @@ const refresca = () => { guarda(); lienzo.pinta(); pintaPre(); };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button,label"); if (!e.target.closest("#ui-busca")) $("res").hidden = true; if (!b) return; const d = b.dataset;
   if (d.modo || d.bando) { if (d.modo) E.modo = d.modo; else E.bando = d.bando; guarda(); if (guiaAbierta()) repinta(); else abre(E.mapa); }
+  else if (d.foto) abreFoto(b);
+  else if (d.vis) +d.vis ? pintaFoto(+d.vis) : $("visor").close();
   else if (clicG(b, d)) return;
   else if (d.var) abre(d.var);
   else if (d.abre) { if (d.en3) E.tres = true; alMapa(MAPA?.slug === d.abre ? E.mapa : d.abre); }
@@ -2366,7 +2433,18 @@ document.addEventListener("input", (e) => {
 });
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") elige(0); if (e.key === "Escape") { $("res").hidden = true; e.target.blur(); } });
 $("q").addEventListener("focus", (e) => busca(e.target.value));
+/* Pasar por encima de una fila del panel enseña lo mismo que pasar por su marcador */
+$("cuerpo").addEventListener("mouseover", (e) => {
+  const f = e.target.closest("[data-m],[data-llave]"); if (!f || matchMedia("(hover:none)").matches || innerWidth <= 860) return globo();
+  const m = f.dataset.m ? marcas[+f.dataset.m] : marcas.find((x) => x.llave === +f.dataset.llave), z = $("zona").getBoundingClientRect(); globo(m, -6, f.getBoundingClientRect().top - z.top - 14, z.width, z.height);
+});
+$("cuerpo").addEventListener("mouseleave", () => globo());
+{ const v = $("visor"); let x0 = null;
+  v.addEventListener("click", (e) => { if (e.target === v) v.close(); });
+  v.addEventListener("touchstart", (e) => (x0 = e.touches.length === 1 ? e.touches[0].clientX : null), { passive: true });
+  v.addEventListener("touchend", (e) => { const d = x0 === null ? 0 : e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45 && VIS.l.length > 1) pintaFoto(d < 0 ? 1 : -1); }); }
 document.addEventListener("keydown", (e) => {
+  if ($("visor").open) { if (VIS.l.length > 1 && /^Arrow(Left|Right)$/.test(e.key)) pintaFoto(e.key === "ArrowLeft" ? -1 : 1); return; }
   if (e.key === "/" && guiaAbierta() && !/INPUT|SELECT/.test(e.target.nodeName)) { e.preventDefault(); $("gq").focus(); }
   if (!map || guiaAbierta() || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.nodeName) && e.target.type !== "checkbox") return;
   const k = e.key.toLowerCase(), pre = Object.keys(PRESETS)[+k - 1];

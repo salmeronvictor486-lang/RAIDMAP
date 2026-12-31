@@ -140,8 +140,11 @@ function insideBounds(geo, x, z, margin = 0) {
     z >= Math.min(z1, z2) - margin && z <= Math.max(z1, z2) + margin;
 }
 
+const TRANSITO = { es: "Transitar a ", en: "Transit to ", ru: "Переход на " };
+
 // "ZoneScavBase" no le dice nada a nadie: usamos el rótulo del plano más cercano.
-function zoneName(points, labels, floors) {
+function zoneName(points, labels, floors, propio) {
+  if (propio && points.length) { const y = points.reduce((s, p) => s + p[1], 0) / points.length; labels = labels.filter((l) => y >= l.bottom && y <= l.top); }
   if (points.length && labels.length) {
     const cx = points.reduce((s, p) => s + p[0], 0) / points.length;
     const cz = points.reduce((s, p) => s + p[2], 0) / points.length;
@@ -184,7 +187,7 @@ function buildBosses(map, src, labels, geo) {
       }).filter((g) => Number.isFinite(g[1]) && g[2] > 0)),
       z: spawn.spawnLocations.map((l) => {
         const pts = uniqBy(l.positions.map(p3), String).filter((p) => insideBounds(geo, p[0], p[2]));
-        return { n: zoneName(pts, labels, geo.floors), c: l.chance, p: pts };
+        return { n: zoneName(pts, labels, geo.floors, geo.propio), c: l.chance, p: pts };
       }).filter((l) => l.p.length),
     });
   }
@@ -241,7 +244,7 @@ function buildQuests(map, tasks, traders, item) {
       const pts = (o.possibleLocations ?? []).filter((l) => l.map === map.id).flatMap((l) => l.positions.map(p3));
       const zones = (o.zones ?? []).filter((z) => z.map === map.id).map(zone);
       if (!pts.length && !zones.length && !(o.maps ?? []).includes(map.id)) continue;
-      const obj = { d: tasks.t(o.description) };
+      const obj = { d: tasks.t(o.description), i: o.id.slice(-6) }; // i: con esto se le ponen sus fotos
       if (o.count > 1) obj.c = o.count;
       if (o.optional) obj.opt = 1;
       if (pts.length) obj.p = uniqBy(pts, String);
@@ -263,6 +266,9 @@ function buildQuests(map, tasks, traders, item) {
 /** Planos de tarkov.dev, con los rótulos en inglés y sus traducciones aparte. */
 async function loadGeometry() {
   const snapshot = path.join(ROOT, "scripts", "geometry.json");
+  // End of the Line lleva plano propio (scripts/end-of-the-line.py) mientras tarkov.dev no publique el suyo.
+  const mio = JSON.parse(await readFile(path.join(ROOT, "scripts", "end-of-the-line.json"), "utf8"));
+  const conMio = (x) => { if (!x.geo["end-of-the-line"]) { x.geo["end-of-the-line"] = mio.geo; for (const l of ["es", "ru"]) x.tr[l] = { ...mio.tr[l], ...x.tr[l] }; } return x; };
   try {
     const [maps, ...tr] = await Promise.all([
       getText(RAW + "data/maps.json", "geometry-maps.json"),
@@ -285,10 +291,10 @@ async function loadGeometry() {
     const [es, ru] = tr.map((x) => { const d = JSON.parse(x); return Object.fromEntries([...usados].filter((s) => d[s]).map((s) => [s, d[s].replace(/^(\d)a planta$/, "$1ª planta").replace("Tuneles", "Túneles")])); });
     const todo = { geo, tr: { es, ru } };
     await writeFile(snapshot, JSON.stringify(todo));
-    return todo;
+    return conMio(todo);
   } catch (error) {
     console.warn("Plano: uso la copia guardada en scripts/geometry.json →", error.message);
-    return JSON.parse(await readFile(snapshot, "utf8"));
+    return conMio(JSON.parse(await readFile(snapshot, "utf8")));
   }
 }
 function traduceGeo({ geo, tr }, lang) {
@@ -372,11 +378,12 @@ async function genera(LANG, planos, OUT) {
           access: (map.accessKeys ?? []).map(item).filter((i) => i >= 0),
           spawns: buildSpawns(map, geo, aiPmc > 0), bosses, aiPmc,
           extracts: buildExtracts(map, maps, vi > 0 ? byName[def.variants[0]] : null, geo, item),
-          transits: map.transits.map((t) => ({ n: maps.t(t.description), to: slugById[t.map] ?? null, z: zone(t) })),
+          // algunos tránsitos nuevos llegan sin traducir («tr_woods_eol_01_DESC»)
+          transits: map.transits.map((t) => ({ n: /_DESC$/.test(maps.t(t.description)) ? TRANSITO[LANG] + maps.t(byName[slugById[t.map]]?.name) : maps.t(t.description), to: slugById[t.map] ?? null, z: zone(t) })),
           locks: map.locks.filter(inB).map((l) => [...p3(l.position), item(l.key), l.lockType, l.needsPower ? 1 : 0]).filter((l) => l[3] >= 0),
           containers,
           loose: map.lootLoose.filter(inB).map((l) => [...p3(l.position), [...new Set(l.items.map(item))].filter((i) => i >= 0)]).filter((l) => l[3].length),
-          switches: map.switches.filter(inB).map((s) => { const en = maps.en(s.name); return [...p3(s.position), LANG === "en" ? en : mio(SWITCHES[en] ?? en)]; }),
+          switches: map.switches.filter(inB).map((s) => { const en = maps.en(s.name); return LANG === "en" ? [...p3(s.position), en] : [...p3(s.position), mio(SWITCHES[en] ?? en), en]; }),
           guns: map.stationaryWeapons.filter(inB).map((g) => [...p3(g.position), maps.t(maps.data.stationaryWeapons[g.stationaryWeapon].name)]),
           hazards: map.hazards.filter(inB).map((h) => [h.hazardType, ...zone(h)]),
           mortar: (map.artillery?.zones ?? []).filter(inB).map(zone),

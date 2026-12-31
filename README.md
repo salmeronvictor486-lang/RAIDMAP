@@ -5,7 +5,9 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 ## Mapas
 
 - **14 mapas**, con Factory de noche, Ground Zero 21+ y The Lab a oscuras como variantes.
-- **Maqueta 3D** de 13 mapas: relieve, edificios, plantas interiores, bosque y agua, con los mismos marcadores a su altura, de tarde o de noche. El motor solo se descarga al pulsar «3D».
+- **Maqueta 3D** de los 14 mapas: relieve, edificios, plantas interiores, bosque y agua, con los mismos marcadores a su altura, de tarde o de noche. El motor solo se descarga al pulsar «3D».
+- **Fotos del sitio** al pasar el ratón por una salida, un tránsito, una puerta con llave, un objetivo de misión, un interruptor o un contenedor (en el móvil, al pulsarlo). Se amplían y llevan su autor. De momento cubren el 89 % de las salidas y tránsitos, el 95 % de las puertas, el 84 % de los objetivos y el 46 % de los interruptores: el resto no tiene foto en la wiki.
+- **End of the Line**, con un plano propio de la planta principal calcado del que hay en el juego.
 - **Salidas de tu bando**, con lo que piden (dinero, bengala, cooperativa, objeto) y la distancia si marcas dónde estás.
 - **Jefes** con su probabilidad en cada zona, escoltas y oleadas, según el modo.
 - **Loot suelto** coloreado por valor medio, con filtro de precio y las zonas que más valen.
@@ -23,7 +25,7 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 - **Lo que necesito**: suma lo que piden tus misiones y el refugio, y descuentas lo que ya tienes.
 - **Refugio, comerciantes, trueques, fabricación y calculadoras** (comisión, beneficio, bitcoin).
 - **Jefes** (vida, zonas, equipo), **logros, prestigio, temporada y habilidades**.
-- **Wiki**: lector y buscador de la wiki de Fandom sin salir de la web. Las fotos se abren en Fandom, que no permite enseñarlas en otras webs.
+- **Wiki**: lector y buscador de la wiki de Fandom sin salir de la web. Las fotos de sitios se ven aquí; las demás se abren en Fandom, que no deja incrustarlas en otras webs.
 
 El progreso se guarda por modo en tu navegador; no hay cuentas ni servidor.
 
@@ -61,6 +63,13 @@ python3 scripts/tres-monta.py /tmp/tres
 node scripts/tres-portadas.cjs
 ```
 
+Para bajar las fotos nuevas de la wiki y para rehacer el plano de End of the Line:
+
+```bash
+python3 scripts/fotos.py
+python3 scripts/end-of-the-line.py
+```
+
 La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.188 empaquetado con esbuild, con lo justo para la maqueta.
 
 ## Cómo está hecho
@@ -80,7 +89,8 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 
 - El loot suelto indica dónde **puede** salir algo, no la probabilidad: tarkov.dev no la publica.
 - La maqueta 3D es aproximada: el relieve se calcula con la altura de los puntos de tarkov.dev, la altura de los edificios sin puntos dentro está estimada, y árboles y ventanas son decorativos.
-- End of the Line no tiene plano publicado; se muestra sobre una rejilla con sus coordenadas.
+- End of the Line solo tiene plano de la planta principal: tarkov.dev aún no publica el suyo, y cuando lo haga la web lo usará solo. Las puertas están puestas a ojo sobre el plano del juego.
+- Las fotos no se actualizan solas: si la wiki añade alguna, hay que repetir `scripts/fotos.py`. Sus pies están en inglés.
 - La traducción de misiones y objetos es la de tarkov.dev; lo que no está traducido sale en inglés.
 - La wiki en español es corta y está poco al día; por eso las guías salen en inglés, o en ruso si usas la web en ruso.
 - The Lab a oscuras y Terminal no tienen salidas en los datos de origen.
@@ -89,7 +99,9 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 
 - Datos, geometría y teselas: [tarkov.dev](https://tarkov.dev) ([código MIT](https://github.com/the-hideout/tarkov-dev)).
 - Planos SVG: [Shebuka / tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), con los colores cambiados. Las imágenes de `assets/mapas/` y `assets/planos/` derivan de ellos y llevan la misma licencia. **No permite uso comercial ni usarlos en trampas.**
-- Texto de la wiki: [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com), de sus autores, [CC BY-SA](https://www.fandom.com/licensing). Se lee al momento por su API y no se copia aquí.
+- Texto de la wiki: [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com), de sus autores, [CC BY-NC-SA](https://www.fandom.com/licensing). Se lee al momento por su API y no se copia aquí.
+- Fotos de `assets/fotos/`: copias reducidas de las de la wiki, de sus autores (cada una con su nombre y enlace en `assets/fotos/*.json` y en la web), CC BY-NC-SA. Son capturas del juego. **No permiten uso comercial.**
+- El plano de End of the Line está calcado del que sale en el juego, a partir de una foto de Muhawi en la wiki.
 - Las maquetas de `assets/3d/` y las portadas de `assets/mapas/` derivan de esos planos y comparten su licencia CC BY-NC-SA 4.0.
 - [three.js](https://threejs.org) (MIT), [Leaflet](https://leafletjs.com) (BSD-2), [Material Design Icons](https://pictogrammers.com) (Apache 2.0), Onest y Sofia Sans Extra Condensed (OFL, `assets/fuentes.LICENSE.txt`).
 

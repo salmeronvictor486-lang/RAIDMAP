@@ -2,7 +2,7 @@
    para la página de inicio (assets/mapas/g/{mapa}.webp, 1920×1200).
    Con la web servida en el puerto 8123: node scripts/tres-portadas.cjs [mapa …] */
 const { chromium } = require("playwright"), path = require("path"), { execFileSync } = require("child_process"), fs = require("fs"), os = require("os");
-const CAMARA = { customs: [0.62], factory: [0.72], "ground-zero": [0.62], interchange: [0.55], lighthouse: [0.62], reserve: [0.5], shoreline: [0.62], "streets-of-tarkov": [0.45], woods: [0.42], "the-lab": [0.7], "the-labyrinth": [0.62], icebreaker: [0.8, 8], terminal: [0.62] };
+const CAMARA = { customs: [0.62], factory: [0.72], "ground-zero": [0.62], interchange: [0.55], lighthouse: [0.62], reserve: [0.5], shoreline: [0.62], "streets-of-tarkov": [0.45], woods: [0.42], "the-lab": [0.7], "the-labyrinth": [0.62], icebreaker: [0.8, 8], terminal: [0.62], "end-of-the-line": [0.84] };
 (async () => {
   const quien = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(CAMARA), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portada"));
   const nav = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"], ...(process.env.HTTPS_PROXY && { proxy: { server: process.env.HTTPS_PROXY, bypass: "localhost" } }) });

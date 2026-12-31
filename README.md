@@ -5,7 +5,8 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 ## Mapas
 
 - **14 mapas**, con Factory de noche, Ground Zero 21+ y The Lab a oscuras como variantes.
-- **Maqueta 3D** de los 14 mapas: relieve, edificios, plantas interiores, bosque y agua, con los mismos marcadores a su altura, de tarde o de noche. El motor solo se descarga al pulsar «3D».
+- **Pantalla de raid**: mapa a pantalla completa y una barra fija con el mapa, el modo, el bando, el buscador y el reloj. Se cambia de mapa sin salir.
+- **Maqueta 3D** de los 14 mapas: relieve, edificios, plantas interiores, bosque, agua, vías y tendido eléctrico, con los contenedores, coches y armas fijas en su sitio real y los mismos marcadores a su altura, de tarde o de noche. El motor solo se descarga al pulsar «3D».
 - **Fotos del sitio** al pasar el ratón por una salida, un tránsito, una puerta con llave, un objetivo de misión, un interruptor o un contenedor (en el móvil, al pulsarlo). Se amplían y llevan su autor. De momento cubren el 90 % de las salidas y tránsitos, el 95 % de las puertas, el 84 % de los objetivos y el 46 % de los interruptores: el resto no tiene foto en la wiki.
 - **Vista aérea donde no hay foto**: puestos de francotirador, inicios, loot, jefes, armas fijas… enseñan un recorte de la imagen de satélite centrado en el punto (o del plano en Streets, Lighthouse y End of the Line, que no tienen satélite), siempre rotulado como tal. La ficha añade las fotos que haya a menos de 45 m, con su distancia.
 - **Panel y mapa conectados**: al señalar una fila se resalta su marcador y al revés; también se pueden señalar y pulsar los rótulos. Desde la ficha se pasa al punto siguiente y se copia un enlace directo.
@@ -34,7 +35,7 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 
 El progreso se guarda por modo en tu navegador; no hay cuentas ni servidor.
 
-Atajos del mapa: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `P` mi posición, `T` maqueta 3D, `V` satélite, `RePág`/`AvPág` plantas, `0` mapa entero.
+Atajos del mapa: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `H` ocultar el panel, `P` mi posición, `T` maqueta 3D, `V` satélite, `RePág`/`AvPág` plantas, `0` mapa entero.
 
 ## Publicarlo en GitHub Pages
 
@@ -97,7 +98,7 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 ## Límites conocidos
 
 - El loot suelto indica dónde **puede** salir algo, no la probabilidad: tarkov.dev no la publica.
-- La maqueta 3D es aproximada: el relieve se calcula con la altura de los puntos de tarkov.dev, la altura de los edificios sin puntos dentro está estimada, y árboles y ventanas son decorativos.
+- La maqueta 3D es aproximada: el relieve se calcula con la altura de los puntos de tarkov.dev, la altura de los edificios sin puntos dentro está estimada, y árboles, fachadas y tejados son decorativos. De contenedores y coches se conoce la posición, no hacia dónde miran.
 - End of the Line solo tiene plano de la planta principal: tarkov.dev aún no publica el suyo, y cuando lo haga la web lo usará solo. Las puertas están puestas a ojo sobre el plano del juego.
 - La wiki no tiene fotos de los puestos de francotirador, solo mapas marcados. Los puntos salen de las zonas de aparición de tarkov.dev.
 - Las vistas aéreas se piden a tarkov.dev al momento: sin conexión se ve el plano en su lugar.

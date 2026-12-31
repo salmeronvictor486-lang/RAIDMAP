@@ -24,6 +24,10 @@ ALTOS = {"streets-of-tarkov": (11, 21), "ground-zero": (16, 34)}
 ARBOL = {"woods": 1 / 85, "lighthouse": 1 / 170, "interchange": 1 / 170, "customs": 1 / 14, "shoreline": 1 / 26, "reserve": 1 / 12, "terminal": 1 / 40}
 
 
+# Color exacto con que tres-extrae.cjs dibuja cada superficie → material
+PLANO = {"tierra": 0x3B3D33, "bosque": 0x2B3026, "losa": 0x7D7B70, "calle": 0x73716A, "roca": 0x5B594F, "asfalto": 0x55544D, "grava": 0x665B48, "camino": 0x73654C, "via": 0x8F6148, "nave": 0x403F39, "madera": 0x61482F}
+
+
 def b64(a):
     return base64.b64encode(a.tobytes()).decode()
 
@@ -159,7 +163,7 @@ def monta(slug):
     if slug not in ALTOS and not agua.is_empty:
         agua = agua.intersection(unary_union([p for p in polis(seco) if p.area > 4000]).buffer(300).buffer(-170)).buffer(0)
     piso0 = une([f for f in suelo_ if tiene(f, "floor")])
-    edif = [f for f in suelo_ if tiene(f, "building", "misc", "locked", "plane", "chopper") and not tiene(f, "wall", "floor")]
+    edif = [f for f in suelo_ if tiene(f, "building", "misc", "locked") and not tiene(f, "wall", "floor")]
     ed = unary_union([g for g in map(relleno, edif) if g is not None]).difference(piso0.buffer(0.05)) if edif else Polygon()
     ed = unary_union([p.buffer(0) for p in polis(ed) if p.area > 1.2])
     roca = une([f for f in suelo_ if tiene(f, "rock")]).difference(ed.buffer(1))
@@ -169,15 +173,11 @@ def monta(slug):
     vias = unary_union([l.buffer(max(2.5, ancho(f) * 0.55) + 2) for f in suelo_ if tiene(f, "road_tarmac", "road_gravel", "railroad") for l in lineas(f)] or [Polygon()])
 
     # ── Suelo pintado: se rellenan los huecos de agua, edificios y pisos
-    col = img[:, :, :3].astype(np.float32)
     al = img[:, :, 3] > 90
-    def pinta(g, c):
-        q = mascara(g) > 0
-        col[q & ~al] = c
-        return q
-    q1 = pinta(unary_union([ed, piso0]).buffer(0.6), (104, 110, 112) if interior else (62, 67, 68))
+    def pinta(g):
+        return mascara(g) > 0
+    q1 = pinta(unary_union([ed, piso0]).buffer(0.6))
     q2 = mascara(agua) > 0
-    col[q2] = (62, 50, 38)
     masc = (al | q1 | q2).astype(np.uint8) * 255
     # se tapan los huecos interiores y las calas sin dibujar entre la orilla y el agua
     cierre = max(3, int({"woods": 70, "reserve": 26}.get(slug, 6) / esc / 2)) | 1
@@ -190,8 +190,6 @@ def monta(slug):
         masc = cv2.morphologyEx(masc, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k9, k9)))
     n, lab, st, _ = cv2.connectedComponentsWithStats(masc)
     masc = np.where(np.isin(lab, [i for i in range(1, n) if st[i, 4] * esc * esc > (30 if W * esc < 300 else 250)]), 255, 0).astype(np.uint8)
-    hueco = (masc > 0) & ~(al | q1 | q2)
-    col[hueco] = (62, 67, 68) if slug in ALTOS else (52, 66, 66)
 
     # lo que queda fuera del terreno no se levanta
     tierra_ = lambda p: masc[tuple(np.clip(np.round(px([p.representative_point().coords[0]])[0]).astype(int), 0, [W - 1, H - 1])[::-1])] > 0
@@ -288,6 +286,10 @@ def monta(slug):
             h = max(h, min(48.0, np.percentile(dentro[:, 1], 96) - s.min() + 2.8))
         pon(0, -1, s.min() - 1.2, s.min() + h, p, 0.12)
 
+    for p in polis(une([f for f in suelo_ if tiene(f, "plane", "chopper")])):  # restos de avión y helicóptero: bajos y metálicos
+        s = suelo(p)
+        pon(9, -1, s.min() - 0.3, float(np.median(s)) + min(3.2, 1.2 + p.area ** 0.5 * 0.12), p, 0.1)
+
     # ── Interiores: suelo de cada estancia y tabiques
     def interiores(fs, pl):
         cuartos = une([f for f in fs if (tiene(f, "floor") or pl != -1 and tiene(f, "cement", "tarmac")) and not tiene(f, "wall")])
@@ -359,27 +361,99 @@ def monta(slug):
     if len(sitios):
         sal["arbol"] = b64(np.round(np.array(sitios) * 10).astype("<i2"))
 
-    # ── Textura: sombra al pie de lo construido, grano y curvas de nivel
-    k = 0.5
-    som = cv2.GaussianBlur(mascara(unary_union([ed, piso0]), k).astype(np.float32) / 255, (0, 0), max(1.5, 3.2 / esc * k))
-    som = cv2.resize(som, (W, H))
-    fr = cv2.GaussianBlur(mascara(roca, k).astype(np.float32) / 255, (0, 0), max(1, 1.6 / esc * k)); fr = cv2.resize(fr, (W, H))
-    gr = sum(cv2.resize(rng.standard_normal((max(2, int(H * esc / t)), max(2, int(W * esc / t)))).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC) * a for t, a in ((1.1, 0.035), (4, 0.045), (18, 0.05)))
-    yy = cv2.resize(y.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
-    cota = 10 if np.ptp(y) > 60 else 5 if np.ptp(y) > 18 else 0
-    luz = (1 - 0.42 * som) * (1 + gr)
-    if cota:
-        gyy, gxx = np.gradient(yy); pend = np.hypot(gxx, gyy) + 1e-4
-        d = np.abs((yy / cota + 0.5) % 1 - 0.5) * cota / pend
-        luz = luz * (1 + 0.16 * np.clip(1.4 - d, 0, 1) * (~q2))
-    col = np.clip(col * luz[:, :, None], 0, 255)
-    guarda_tex(slug, np.dstack([col.astype(np.uint8), masc]))
+    # ── Vías y tendidos, que se levantan en 3D siguiendo el plano
+    trazos = lambda c, largo: [[int(round(v * 10)) for q in l.simplify(0.25).coords for v in q] for f in suelo_ if tiene(f, c) for l in lineas(f) if l.length > largo]
+    sal["via"], sal["tendido"] = trazos("railroad", 6), trazos("powerline", 60)
+
+    col = pinta_suelo(img, W, H, esc, rng, y, q1, q2, cota_de(y), mascara, unary_union([ed, piso0]), roca,
+                      une_lineas([l.buffer(1.9) for f in suelo_ if tiene(f, "railroad") for l in lineas(f)]),
+                      px(sitios) if len(sitios) else [], (62, 67, 68) if interior else None)
+    guarda_tex(slug, np.dstack([col, masc]))
 
     # ── Canto del bloque
     sal["canto"] = contornos(masc, M, O, 0.4)
     sal["h"] = [nx, ny, b64(np.round(y * 100).clip(-32000, 32000).astype("<i2"))]
     sal["y"] = [round(float(y.min()), 1), round(float(y.max()), 1)]
     return escribe(slug, sal, f"{len(c)} cotas de suelo")
+
+
+def une_lineas(ls):
+    return unary_union(ls or [Polygon()])
+
+
+def cota_de(y):
+    return 10 if np.ptp(y) > 60 else 5 if np.ptp(y) > 18 else 0
+
+
+def pinta_suelo(img, W, H, esc, rng, y, construido, agua, cota, mascara, macizo, roca, via, arboles, liso):
+    """Textura del terreno: cada superficie del plano con su material, sus manchas y su desgaste."""
+    ruido = lambda t: cv2.resize(rng.standard_normal((max(2, int(H * esc / t)), max(2, int(W * esc / t)))).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+    nube = lambda *q: np.clip(sum(ruido(t) * a for t, a in q) * 0.5 + 0.5, 0, 1)
+    blur = lambda a, m: cv2.GaussianBlur(a.astype(np.float32), (0, 0), max(0.6, m / esc))
+    # a cada píxel, el material del color exacto más cercano (los bordes suavizados no son ningún material)
+    q = img[:, :, 2].astype(int) << 16 | img[:, :, 1].astype(int) << 8 | img[:, :, 0]
+    ids = np.full((H, W), -1)
+    for i, c in enumerate(PLANO.values()):
+        ids[(q == c) & (img[:, :, 3] > 250)] = i
+    ids[construido & (img[:, :, 3] <= 90)] = list(PLANO).index("losa")
+    ids[mascara(via) > 0] = list(PLANO).index("tierra")  # la vía se pinta después, entera
+    ij = distance_transform_edt(ids < 0, return_distances=False, return_indices=True)
+    ids = ids[tuple(ij)]
+    # los límites naturales no son líneas rectas
+    X, Y = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    dx, dy = (ruido(5) * 1.1 + ruido(16) * 1.6) / esc, (ruido(5) * 1.1 + ruido(16) * 1.6) / esc
+    movido = cv2.remap(ids.astype(np.float32), (X + dx).astype(np.float32), (Y + dy).astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE).astype(int)
+    blando = np.isin(ids, [list(PLANO).index(n) for n in ("tierra", "bosque", "roca", "grava", "camino")]) & np.isin(movido, [list(PLANO).index(n) for n in ("tierra", "bosque", "roca", "grava", "camino")])
+    ids = np.where(blando, movido, ids)
+    m = {n: ids == i for i, n in enumerate(PLANO)}
+    rgb = lambda h: np.array([h & 255, h >> 8 & 255, h >> 16], np.float32)
+    mezcla = lambda a, b, t: a + (b - a) * t[:, :, None]
+    fino, medio, amplio = nube((1.0, 0.7), (2.4, 0.6)), nube((6, 0.8), (13, 0.7)), nube((38, 0.9), (90, 0.8))
+    hierba = mezcla(mezcla(rgb(0x46522B), rgb(0x67683A), amplio), rgb(0x6B5B41), np.clip(medio * 1.9 - 1.15, 0, 1) * 0.85)
+    asfalto = mezcla(rgb(0x4A4B4C), rgb(0x565654), medio) * (0.93 + 0.14 * fino)[:, :, None]
+    losa = mezcla(rgb(0x827F76), rgb(0x8F8B7F), medio) * (0.95 + 0.1 * fino)[:, :, None]
+    # juntas del hormigón, cada 6 m
+    junta_ = ((X * esc) % 6 < esc * 1.05) | ((Y * esc) % 6 < esc * 1.05)
+    losa = losa * (1 - 0.13 * junta_)[:, :, None]
+    tierra = mezcla(rgb(0x6E5D45), rgb(0x857355), medio) * (0.9 + 0.2 * fino)[:, :, None]
+    piedra = mezcla(rgb(0x63605A), rgb(0x85807A), medio)
+    mat = {"tierra": hierba, "bosque": mezcla(rgb(0x363E24), rgb(0x4B4A2C), medio), "losa": losa, "calle": asfalto, "asfalto": asfalto, "roca": piedra, "grava": tierra, "camino": tierra, "via": tierra, "nave": losa * 0.8, "madera": mezcla(rgb(0x5E4830), rgb(0x725A3E), fino)}
+    col = np.zeros((H, W, 3), np.float32)
+    for n, c in mat.items():
+        col[m[n]] = np.broadcast_to(c, (H, W, 3))[m[n]]
+    # la cuesta fuerte enseña la roca; el arcén, la tierra
+    yy = cv2.resize(y.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+    gy, gx = np.gradient(cv2.GaussianBlur(yy, (0, 0), 2)); pend = np.hypot(gx, gy) / esc
+    verde = (m["tierra"] | m["bosque"]).astype(np.float32)
+    col = mezcla(col, piedra * 0.92, np.clip((pend - 0.42) * 2.6 + (medio - 0.5) * 0.7, 0, 1) * verde)
+    duro = blur(m["losa"] | m["calle"] | m["asfalto"], 1.5)
+    col = mezcla(col, tierra * 0.93, np.clip(duro * 2.1 * (0.45 + medio), 0, 0.85) * verde)
+    # hierba que se cuela en lo duro por los bordes
+    col = mezcla(col, hierba, np.clip((blur(verde, 1.3) - 0.2) * 1.5, 0, 0.75) * (medio > 0.52) * (m["losa"] | m["asfalto"]))
+    # manchas y roderas
+    col *= (1 - 0.09 * np.clip(nube((3.2, 0.9), (9, 0.7)) * 3 - 2.05, 0, 1) * (1 - verde))[:, :, None]
+    orilla = np.clip(blur(agua, 2.6) * 2, 0, 1) * ~agua  # arena mojada junto al agua
+    col = mezcla(col, rgb(0x6F6249) * (0.85 + 0.3 * fino)[:, :, None], orilla * 0.8 * verde)
+    v = blur(mascara(via) > 0, 0.5)
+    col = mezcla(col, mezcla(rgb(0x59524A), rgb(0x756C61), fino), np.clip(v * 1.15, 0, 1))
+    if liso:
+        col[:] = rgb(0x77776F) * (0.88 + 0.24 * medio)[:, :, None]
+    col[agua] = rgb(0x2C4F5C)
+    # sombra al pie de lo construido y bajo cada árbol
+    som = np.maximum(blur(mascara(macizo) > 0, 3.0) * 0.5, blur(mascara(macizo) > 0, 0.9) * 0.6)
+    if len(arboles):
+        a = np.zeros((H, W), np.uint8)
+        for u, w in np.round(arboles).astype(int):
+            cv2.circle(a, (int(u), int(w)), max(1, int(1.7 / esc)), 255, -1)
+        som = np.maximum(som, blur(a > 0, 1.1) * 0.5)
+    if liso:
+        som = som * 0
+    luz = (1 - som) * (1 + ruido(1.1) * 0.03 + ruido(18) * 0.05)
+    if cota:
+        gyy, gxx = np.gradient(yy); p = np.hypot(gxx, gyy) + 1e-4
+        d = np.abs((yy / cota + 0.5) % 1 - 0.5) * cota / p
+        luz = luz * (1 + 0.1 * np.clip(1.3 - d, 0, 1) * ~agua)
+    return np.clip(col * luz[:, :, None], 0, 255).astype(np.uint8)
 
 
 def contornos(masc, M, O, tol):
@@ -446,6 +520,17 @@ def escribe(slug, sal, nota):
     return f"{slug}: {len(t)//1024} KB ({len(gzip.compress(t.encode()))//1024} comprimido) {dict(c)} árboles {len(base64.b64decode(sal.get('arbol','')))//4} y {sal['y']} · {nota}"
 
 
+def suelos():
+    """Dónde cae cada textura de terreno: con esto el plano 2D la usa de fondo."""
+    o = {}
+    for m in IDX["maps"]:
+        f = os.path.join(SALE, m["slug"] + ".json")
+        d = json.load(open(f)) if os.path.exists(f) else {}
+        if d.get("h") and m["slug"] != "factory":
+            o[m["slug"]] = d["m"] + d["wh"]
+    open(os.path.join(SALE, "suelos.json"), "w").write(json.dumps(o, separators=(",", ":")) + "\n")
+
+
 ENTRA = sys.argv[1]
 if __name__ == "__main__":
     os.makedirs(SALE, exist_ok=True)
@@ -453,3 +538,4 @@ if __name__ == "__main__":
     with Pool(4) as p:
         for r in p.imap_unordered(monta, quienes):
             print(r, flush=True)
+    suelos()

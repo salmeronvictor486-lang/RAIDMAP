@@ -2,19 +2,19 @@
    para la página de inicio (assets/mapas/g/{mapa}.webp, 1920×1200).
    Con la web servida en el puerto 8123: node scripts/tres-portadas.cjs [mapa …] */
 const { chromium } = require("playwright"), path = require("path"), { execFileSync } = require("child_process"), fs = require("fs"), os = require("os");
-const CAMARA = { customs: [0.62], factory: [0.72], "ground-zero": [0.62], interchange: [0.55], lighthouse: [0.62], reserve: [0.5], shoreline: [0.62], "streets-of-tarkov": [0.45], woods: [0.42], "the-lab": [0.7], "the-labyrinth": [0.62], icebreaker: [0.8, 8], terminal: [0.62], "end-of-the-line": [0.84] };
+const CAMARA = { customs: [0.62], factory: [0.72], "ground-zero": [0.62], interchange: [0.8], lighthouse: [0.62], reserve: [0.5], shoreline: [0.62], "streets-of-tarkov": [0.45], woods: [0.42], "the-lab": [0.7], "the-labyrinth": [0.62], icebreaker: [0.8, 8], terminal: [0.62], "end-of-the-line": [0.84] };
 (async () => {
   const quien = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(CAMARA), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portada"));
   const nav = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"], ...(process.env.HTTPS_PROXY && { proxy: { server: process.env.HTTPS_PROXY, bypass: "localhost" } }) });
   const cola = [...quien];
-  await Promise.all([0, 1].map(async () => {
+  await Promise.all([0, 1, 2].map(async () => {
     for (let s; (s = cola.shift()); ) {
       const p = await nav.newPage({ viewport: { width: 1920, height: 1200 } });
       await p.addInitScript(() => localStorage.setItem("raidmap", '{"idioma":"es","tres":true,"pista3":1}'));
       await p.goto(`http://localhost:8123/#${s}/pvp/pmc`);
-      await p.addStyleTag({ content: "#ui-arriba,#ui-der,#ui-panel,#ui-barramenu,#ui-tres canvas+canvas,#ui-aviso{display:none!important}#ui-zona{position:fixed!important;inset:0!important}" });
+      await p.addStyleTag({ content: "#ui-cabeza,#ui-arriba,#ui-der,#ui-panel,#ui-barramenu,#ui-tres canvas+canvas,#ui-aviso{display:none!important}#ui-zona{position:fixed!important;inset:0!important}" });
       const listo = () => p.waitForFunction(() => T3 && !T3.viaje && !T3.raf, null, { timeout: 90000, polling: 200 }); await listo(); await p.waitForTimeout(800);
-      await p.evaluate(([f, planta]) => { T3.ponHaces = () => {}; T3.haces.clear(); if (planta !== undefined) cambiaPlanta(planta); T3.mide(); T3.acerca(f); }, CAMARA[s]); await p.waitForTimeout(400); await listo(); await p.waitForTimeout(300);
+      await p.evaluate(([f, planta]) => { T3.ponHaces = () => {}; T3.haces.clear(); if (planta !== undefined) cambiaPlanta(planta); T3.mide(); T3.acerca(f * 0.86); }, CAMARA[s]); await p.waitForTimeout(400); await listo(); await p.waitForTimeout(300);
       await p.screenshot({ path: path.join(tmp, s + ".png") }); await p.close(); console.log(s);
     }
   }));

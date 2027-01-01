@@ -14,6 +14,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Guia } from "./guia.mjs";
+import { extra, leeMisiones, titulosDe } from "./extra.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "data");
@@ -426,6 +427,9 @@ async function genera(LANG, planos, OUT) {
   for (const m of MODES) await rm(path.join(OUT, m.id), { recursive: true, force: true }), await mkdir(path.join(OUT, m.id), { recursive: true });
   await rm(path.join(OUT, "guia"), { recursive: true, force: true });
   for (const m of MODES) await mkdir(path.join(OUT, "guia", m.id), { recursive: true });
+  // Lo que tarkov.dev no trae (eventos, historia, Arena, retiradas) sale de la wiki. Se lee una vez para los tres idiomas.
+  deWiki ??= await leeMisiones(new Set(MODES.flatMap((m) => titulosDe(guia.files.find(([n]) => n === `guia/${m.id}/misiones.json`)[1]))));
+  guia.files.push(["guia/extra.json", await extra(LANG, deWiki, guia.files, index.maps.map((m) => ({ slug: m.slug, n: m.name, en: decodeURIComponent(m.wiki ?? m.name).replace(/_/g, " ") })), guia.logros)]);
   let bytes = 0;
   const save = async (name, value) => { const s = JSON.stringify(value); bytes += s.length; await writeFile(path.join(OUT, name), s); };
   for (const [name, d] of files) await save(name, d);
@@ -435,6 +439,7 @@ async function genera(LANG, planos, OUT) {
   console.log(`Listo ${LANG}: ${files.length} mapas, ${itemMeta.length} objetos, ${(bytes / 1e6).toFixed(1)} MB`);
 }
 
+let deWiki = null;
 const planos = await loadGeometry();
 await rm(OUT, { recursive: true, force: true });
 for (const lang of LANGS) { await mkdir(path.join(OUT, lang), { recursive: true }); await genera(lang, planos, path.join(OUT, lang)); }

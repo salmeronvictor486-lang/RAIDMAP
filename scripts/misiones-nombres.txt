@@ -1,0 +1,87 @@
+# Nombres de misiones y eventos que la wiki solo tiene en inglés: inglés¦español¦ruso. El ruso se deja vacío si la wiki rusa ya lo da.
+# Se quita antes el paréntesis final y la « - Part N», que se añade sola.
+Accidental Witness¦Testigo accidental¦
+Batya¦Batya¦
+Blue Fire¦Fuego azul¦
+Boreas¦Bóreas¦
+Falling Skies¦Cielos que caen¦
+The Labyrinth¦El Laberinto¦
+The Ticket¦El billete¦
+The Unheard¦Los no escuchados¦
+They Are Already Here¦Ya están aquí¦
+Tour¦La gira¦
+A Package for Good People¦Un paquete para buena gente¦Посылка для хороших людей
+Cheer Up¦Anímate¦
+Christmas Dinner¦Cena de Navidad¦Рождественский ужин
+Empty Shelves¦Estantes vacíos¦Пустые полки
+Gift List¦Lista de regalos¦Список подарков
+Headliner¦Cabeza de cartel¦Хедлайнер
+Holiday Beyond the Means¦Fiesta por encima de sus posibilidades¦
+Illegal Logging¦Tala ilegal¦Незаконная вырубка
+Party Poppers¦Cañones de confeti¦Хлопушки
+Photo Op¦Sesión de fotos¦Фотосессия
+Shortage¦Escasez¦Дефицит
+Snowball¦Bola de nieve¦Снежный ком
+Star on Top¦La estrella del árbol¦Звезда на макушке
+Stolen Presents¦Regalos robados¦Украденные подарки
+Supply Disruptions¦Problemas de suministro¦Перебои с поставками
+The Collector¦El coleccionista¦Коллекционер
+Undesirable Elements¦Elementos indeseables¦Нежелательные элементы
+Unwrap on the Run¦Desenvolver a la carrera¦Распаковка на бегу
+Weapons Program: Premiere¦Programa de armas: estreno¦Оружейная программа: премьера
+Who's in Charge Here¦Quién manda aquí¦Кто здесь главный
+Winter Stockpile¦Reservas de invierno¦Зимние запасы
+Advertising Business¦Negocio publicitario¦
+All for the Show - Big Tour¦Todo por el espectáculo - Gran gira¦
+All for the Show - Death from Above¦Todo por el espectáculo - Muerte desde arriba¦
+All for the Show - Heroism¦Todo por el espectáculo - Heroísmo¦
+All for the Show - Major Sponsor¦Todo por el espectáculo - Gran patrocinador¦
+All for the Show - Soldier¦Todo por el espectáculo - Soldado¦
+All for the Show - Supremacy¦Todo por el espectáculo - Supremacía¦
+First Introduction¦Primera presentación¦
+Gladiator Doping¦Dopaje de gladiador¦
+Gladiator Life - Final Exam¦Vida de gladiador - Examen final¦
+Gladiator Life¦Vida de gladiador¦
+I Am Speed¦Soy la velocidad¦
+Jack of All Trades¦Aprendiz de todo¦
+Jack of All Trades - Pro¦Aprendiz de todo - Pro¦
+No Limit to Perfection¦La perfección no tiene límites¦
+Professional¦Profesional¦
+Superhuman¦Sobrehumano¦
+Decapitate the Hydra¦Decapitar a la hidra¦Обезглавить гидру
+Full Disclosure¦Toda la verdad¦Полная открытость
+Honest Review¦Reseña sincera¦
+I'm Something of a BTR Myself¦Yo también soy un poco BTR¦
+Immunity¦Inmunidad¦
+In and Out¦Entrar y salir¦Туда и обратно
+Junction Station¦Estación de enlace¦Узловая станция
+Lay the Cable¦Tender el cable¦
+Make Amends - Buyout¦Arreglar las cosas - Compra¦
+Make Amends - Equipment¦Arreglar las cosas - Equipo¦
+New Beginning¦Nuevo comienzo¦
+Pay the Fare!¦¡Paga el billete!¦
+Peace Begins with Me¦La paz empieza por mí¦Мир начинается с меня
+Radio Silence¦Silencio de radio¦Радиомолчание
+Rerouting...¦Recalculando ruta...¦Перестроение маршрута...
+Risk Management¦Gestión de riesgos¦Управление рисками
+Strategic Reserve - Reconnaissance¦Reserva estratégica - Reconocimiento¦Стратегический резерв. Разведка
+Suspicious Med History¦Historial médico sospechoso¦Подозрительная история болезни
+The Guiding Hand - Blind Ones¦La Mano Guía - Los ciegos¦Направляющая рука. Слепцы
+The Guiding Hand - Failed Retreat¦La Mano Guía - Retirada fallida¦Направляющая рука. Неудачное отступление
+The Guiding Hand - In Beast's Skin¦La Mano Guía - En la piel de la bestia¦Направляющая рука. В шкуре зверя
+The Guiding Hand - Invitation¦La Mano Guía - Invitación¦Направляющая рука. Приглашение
+The Guiding Hand - Master of The Dark¦La Mano Guía - Señor de la oscuridad¦Направляющая рука. Хозяин тьмы
+The Guiding Hand - Price of Scientific Discovery¦La Mano Guía - El precio del descubrimiento científico¦Направляющая рука. Цена научного открытия
+The Guiding Hand - The Mark¦La Mano Guía - La marca¦Направляющая рука. Метка
+The Guiding Hand - Trails¦La Mano Guía - Rastros¦Направляющая рука. Следы
+Vanguard¦Vanguardia¦Авангард
+Christmas Event 2026¦Navidad 2026¦Новый год 2026
+Winter Twitch Drops¦Twitch Drops de invierno¦Зимние Twitch Drops
+Christmas Event 2021¦Navidad 2021¦Новый год 2021
+Christmas Time 2024¦Navidad 2024 en Arena¦Рождество 2024 в Arena
+Halloween 2026¦Halloween 2026¦Хэллоуин 2026
+Halloween 2024¦Halloween 2024¦Хэллоуин 2024
+The Goons and Black Division Conflict¦Los Goons contra Black Division¦Гуны против Black Division
+Lunar New Year 2026¦Año Nuevo Lunar 2026¦Лунный Новый год 2026
+Cultist Hunting¦Caza de sectarios¦Охота на сектантов
+Free Weekend¦Fin de semana gratis¦Бесплатные выходные

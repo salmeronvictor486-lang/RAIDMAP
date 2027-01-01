@@ -894,3 +894,16 @@ Win a round as Assault in BlastGang or TeamFight mode¦Gana una ronda como Assau
 Win a round as Enforcer in BlastGang or TeamFight mode¦Gana una ronda como Enforcer en BlastGang o TeamFight¦Выиграть раунд за класс Enforcer в BlastGang или TeamFight
 Win a round as Marksman in BlastGang or TeamFight mode¦Gana una ronda como Marksman en BlastGang o TeamFight¦Выиграть раунд за класс Marksman в BlastGang или TeamFight
 Win a round as Scout in BlastGang or TeamFight mode¦Gana una ronda como Scout en BlastGang o TeamFight¦Выиграть раунд за класс Scout в BlastGang или TeamFight
+Eliminate any # targets while using an M#A#, {0} and {1} on {2}¦Elimina # objetivos en {2} con una M#A#, {0} y {1}¦Уничтожить # целей на локации {2}, используя M#A#, {0} и {1}
+Hand over any # #x#, #x#, or #x#R ammo packs¦Entrega # cajas de munición de #x#, #x# o #x#R¦Сдать # пачек патронов #x#, #x# или #x#R
+Santa Claus can be found on all locations (except {0}, {1}, and {2}), handing out items and carrying his Santa Bag¦Papá Noel aparece en todos los mapas (menos {0}, {1} y {2}), reparte objetos y lleva su saco¦Дед Мороз появляется на всех локациях (кроме: {0}, {1}, {2}), раздаёт предметы и носит свой мешок
+Christmas Tree module in the Hideout¦Árbol de Navidad en el refugio¦Рождественская ёлка в убежище
+{0}, {1}, and a {2} can be randomly added to player's inventory at a respawns and round start¦Al reaparecer y al empezar la ronda te puede tocar: {0}, {1} o {2}¦При возрождении и в начале раунда могут выдать: {0}, {1} или {2}
+New game mode "GunGame" has been added¦Nuevo modo de juego: GunGame¦Новый режим: GunGame
+Available maps are Floor #, Chop Shop, and Bay #; the exact map cannot be directly selected when looking for a match¦Mapas: Floor #, Chop Shop y Bay #. No se puede elegir cuál te toca¦Карты: Floor #, Chop Shop и Bay #. Выбрать конкретную нельзя
+Unlocks {0} in the location selection¦Desbloquea {0} en la selección de mapa¦Открывает {0} в выборе локации
+Unlocks the {0} transits on {1}¦Desbloquea el tránsito a {0} desde {1}¦Открывает переход {0} на локации {1}
+Unlocks {0} transits on {1}¦Desbloquea el tránsito a {0} desde {1}¦Открывает переход {0} на локации {1}
++# Operational event task¦+# misión operativa de evento¦+# оперативное событийное задание
+Unlocks the Flea market for everyone playing the Seasonal mode¦Abre el Mercadillo para todos en el modo Season¦Открывает барахолку для всех в сезонном режиме
++# inventory slot lines in stash¦+# filas en el alijo¦+# ряда в схроне

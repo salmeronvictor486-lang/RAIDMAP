@@ -91,7 +91,7 @@ try {
     await p.goto(`${local}${BASE}${l}/`); await p.waitForFunction(() => typeof G !== "undefined" && G.modo === "pvp" && G.o && document.querySelector("#ui-plan .lin, #ui-plan .vacio"), null, { timeout: 60000 });
     const rutas = await p.evaluate(async () => {
       window.TXT = await json("data/guia/textos.json");
-      return [...PAGINAS, ...IDX.maps.map((m) => "mapa/" + m.slug), ...new Set(G.jefes.map((b) => "jefe/" + b.s)), ...G.q.map((q) => "mision/" + q.s), ...G.t.map((t) => "comerciante/" + t.s), ...G.slug.keys().map((s) => "objeto/" + s)].filter(conPagina);
+      return [...PAGINAS, ...IDX.maps.map((m) => "mapa/" + m.slug), ...new Set(G.jefes.map((b) => "jefe/" + b.s)), ...G.q.map((q) => "mision/" + q.s), ...G.x.map((q) => "mision/" + q.s), ...G.t.map((t) => "comerciante/" + t.s), ...G.slug.keys().map((s) => "objeto/" + s)].filter(conPagina);
     });
     for (let i = 0; i < rutas.length; i += 40) {
       const l40 = await p.evaluate(async (rs) => {

@@ -121,7 +121,7 @@ export class Guia {
         }, "c", "op", "pos", "ni", "fir");
       });
       return sin0({
-        id: q.id, n: tasks.t(q.name), en: tasks.en(q.name), s: q.normalizedName, c: idT.get(q.trader), l: q.minPlayerLevel ?? 0, m: q.map ? mapa(q.map) : null, w: q.wikiLink?.split("/wiki/")[1], x: q.experience, img: q.taskImageLink ? 1 : 0,
+        id: q.id, n: tasks.t(q.name), en: tasks.en(q.name), s: q.normalizedName, c: idT.get(q.trader), l: q.minPlayerLevel ?? 0, m: q.map ? mapa(q.map) : null, w: q.wikiLink?.split("/wiki/")[1], x: q.experience, img: q.taskImageLink && !q.taskImageLink.includes("unknown-task") ? 1 : 0,
         kp: q.kappaRequired ? 1 : 0, lk: q.lightkeeperRequired ? 1 : 0, av: q.otherRequirements?.some((r) => /dialogue|globalVariable/.test(r.type)) ? 1 : 0, fc: q.factionName !== "Any" ? q.factionName : null, rst: q.restartable ? 1 : 0, esp: q.availableDelaySecondsMin || 0,
         pre: q.taskRequirements.map((r) => [idQ.get(r.task), r.status.join()]).filter((r) => r[0] >= 0), rc: (q.traderRequirements ?? []).map((r) => [idT.get(r.trader), r.requirementType, r.value, r.compareMethod]),
         o, fallo: (q.failConditions ?? []).map((f) => tasks.t(f.description)).filter((s) => s && !/^[0-9a-f]{24}/.test(s)), ini: premio(q.startRewards), fin: premio(q.finishRewards),
@@ -152,6 +152,7 @@ export class Guia {
     // Logros, prestigio, habilidades y niveles: iguales en todos los modos
     if (mode === "pvp") {
       const cat = (k) => k?.replace(IMG, "");
+      this.logros = new Map(Object.values(tasks.data.achievements).map((a) => [tasks.en(a.name).toLowerCase(), tasks.t(a.name)]));
       this.files.push(["guia/progreso.json", {
         logros: Object.values(tasks.data.achievements).map((a) => limpio({ id: a.id, n: tasks.t(a.name), d: tasks.t(a.description), r: a.normalizedRarity, b: a.normalizedSide, p: a.adjustedPlayersCompletedPercent ?? a.playersCompletedPercent, h: a.hidden ? 1 : 0, img: cat(a.imageLink) })),
         prestigio: tasks.data.prestige.map((p) => ({ l: p.prestigeLevel, n: tasks.t(p.name), img: cat(p.imageLink), ico: cat(p.iconLink), o: p.conditions.map((c) => limpio({ t: c.type, c: c.count, q: c.task, nv: c.playerLevel ?? c.level ?? c.stationLevel, sk: c.skill ? items.t(c.skill) : null, h: c.station ? idH.get(c.station) : null, i: (c.items ?? []).slice(0, 1).map((i) => this.ix(i)), d: /^[0-9a-f]{24}$/.test(tasks.t(c.description)) ? null : tasks.t(c.description) })), r: premio(p.rewards), g: p.transferSettings.filter((t) => t.gridWidth).map((t) => [t.gridWidth, t.gridHeight]) })),

@@ -15,7 +15,8 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 - **Jefes** con su probabilidad en cada zona, escoltas y oleadas, según el modo.
 - **Loot suelto** coloreado por valor medio, con filtro de precio y las zonas que más valen.
 - **Contenedores, llaves, interruptores, minas, morteros, BTR y francotiradores.**
-- **Misiones**: marcas las que llevas y solo ves sus objetivos. Cada una enlaza a la wiki.
+- **Misiones**: marcas las que llevas y solo ves sus objetivos. Cada una enlaza a la wiki. Además de las de tarkov.dev están las de eventos (activos y pasados), la historia, Arena, la cadena de Povodyr y las retiradas, que salen de la wiki.
+- **Eventos**: los activos, con su avance, y todos los anteriores por año.
 - **Reloj de raid** y hora de Tarkov.
 - **Tu posición por capturas**: en Chrome o Edge de PC, eliges la carpeta `Documentos\Escape from Tarkov\Screenshots` y cada captura que haces en el juego te sitúa en el mapa. Solo se leen los nombres de los archivos y no sale nada del navegador. También puedes arrastrar una captura al mapa.
 - Funciona sin conexión con los mapas que ya hayas abierto (vista de esquema).
@@ -88,6 +89,8 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 | `scripts/build-data.mjs` | Descarga la API de tarkov.dev y la resume en un JSON por idioma, modo y mapa |
 | `scripts/paginas.mjs` | Prepara la web para publicarla: una página por ficha e idioma y el `sitemap.xml` |
 | `scripts/og.cjs` | Imágenes que salen al compartir un enlace (`assets/og/`) |
+| `scripts/misiones.mjs` | Lee de la wiki las misiones que tarkov.dev no trae. `misiones.json` es la copia que se usa si no responde |
+| `scripts/extra.mjs`, `misiones-idioma.mjs`, `misiones-textos.txt`, `misiones-nombres.txt` | Las pasan a los tres idiomas, con nuestros objetos y mapas. Las frases nuevas que no sepa traducir salen en inglés y en el registro |
 | `scripts/guia.mjs` | La parte de la guía: objetos, precios, misiones, comercio, jefes |
 | `scripts/tres-*` | Generan las maquetas 3D a partir de los planos SVG y las alturas de los puntos |
 | `idiomas/` | Traducción de la interfaz: la frase en español y su equivalente (`#` vale por un número y `*` por cualquier texto) |
@@ -111,7 +114,7 @@ La cabecera de cada script dice qué necesita. `assets/three.js` es three.js 0.1
 
 - Datos, geometría y teselas: [tarkov.dev](https://tarkov.dev) ([código MIT](https://github.com/the-hideout/tarkov-dev)).
 - Planos SVG: [Shebuka / tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), con los colores cambiados. Las imágenes de `assets/mapas/` y `assets/planos/` derivan de ellos y llevan la misma licencia. **No permite uso comercial ni usarlos en trampas.**
-- Texto de la wiki: [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com), de sus autores, [CC BY-NC-SA](https://www.fandom.com/licensing). Se lee al momento por su API y no se copia aquí.
+- Texto de la wiki: [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com), de sus autores, [CC BY-NC-SA](https://www.fandom.com/licensing). Los artículos se leen al momento por su API. De las misiones que no trae tarkov.dev se guardan los datos (objetivos, premios y cadena) traducidos.
 - Fotos de `assets/fotos/`: copias reducidas de las de la wiki, de sus autores (cada una con su nombre y enlace en `assets/fotos/*.json` y en la web), CC BY-NC-SA. Son capturas del juego. **No permiten uso comercial.**
 - El plano de End of the Line está calcado del que sale en el juego, a partir de una foto de Muhawi en la wiki.
 - Las maquetas de `assets/3d/` y las portadas de `assets/mapas/` derivan de esos planos y comparten su licencia CC BY-NC-SA 4.0.

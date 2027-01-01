@@ -1,0 +1,896 @@
+Accept Mr. Kerman's offer¦Acepta la oferta de Mr. Kerman¦Принять предложение мистера Кермана
+Access A.P.'s corporate apartment¦Entra en el piso de empresa de A.P.¦Попасть в корпоративную квартиру А.П.
+Access Kozlov's room¦Entra en la habitación de Kozlov¦Попасть в комнату Козлова
+Access Kruglov's apartment on {0}¦Entra en el piso de Kruglov en {0}¦Попасть в квартиру Круглова на локации {0}
+Access the Terminal loading zone¦Entra en la zona de carga de la Terminal¦Попасть в зону погрузки Терминала
+Access the hidden room in A.P.'s apartment¦Entra en la habitación oculta del piso de A.P.¦Попасть в тайную комнату в квартире А.П.
+Access the locked office¦Entra en la oficina cerrada¦Попасть в закрытый кабинет
+Access the port {0}¦Entra en el puerto: {0}¦Попасть в порт: {0}
+Access the sealed room with the virus in {0}¦Entra en la sala sellada del virus en {0}¦Попасть в запечатанную комнату с вирусом: {0}
+Access the secret {0}¦Entra en las instalaciones secretas: {0}¦Попасть на секретный объект: {0}
+Access the {0}¦Accede a: {0}¦Получить доступ: {0}
+Access {0}'s accomplice's apartment¦Entra en el piso del cómplice de {0}¦Попасть в квартиру сообщника ({0})
+Access {0}¦Accede a: {0}¦Получить доступ: {0}
+Activate the RFID card from the case¦Activa la tarjeta RFID del maletín¦Активировать RFID-карту из кейса
+Agree to find dirt on TerraGroup for Mr. Kerman¦Acepta buscar trapos sucios de TerraGroup para Mr. Kerman¦Согласиться найти компромат на TerraGroup для мистера Кермана
+Analyse the {0} from the {1}¦Analiza {0} de {1}¦Изучить: {0} ({1})
+Arrange a transport to the {0}¦Consigue transporte hasta: {0}¦Организовать транспорт: {0}
+Arrive at the entrance pathway to the port {0}¦Llega al camino de entrada del puerto: {0}¦Добраться до входа в порт: {0}
+Arrive at the {0}¦Llega a: {0}¦Прибыть: {0}
+Ask the BTR driver if he can help evacuate the scientist from the {0}¦Pregunta al conductor del BTR si puede ayudar a evacuar al científico de {0}¦Спросить водителя БТР, поможет ли он эвакуировать учёного: {0}
+Ask the surviving scientist how to open the code-locked door on level #¦Pregunta al científico superviviente cómo abrir la puerta con código del nivel #¦Спросить выжившего учёного, как открыть кодовую дверь на уровне #
+Ask the traders about Anastasia¦Pregunta a los comerciantes por Anastasia¦Расспросить торговцев об Анастасии
+Ask the traders about the fallen plane¦Pregunta a los comerciantes por el avión caído¦Расспросить торговцев об упавшем самолёте
+Ask the traders about the {0}¦Pregunta a los comerciantes por {0}¦Расспросить торговцев: {0}
+Ask the traders how to leave Tarkov¦Pregunta a los comerciantes cómo salir de Tarkov¦Спросить торговцев, как выбраться из Таркова
+Ask the {0} how the scientist's rescue went¦Pregunta a {0} cómo fue el rescate del científico¦Спросить, как прошло спасение учёного: {0}
+Ask {0} about explosives¦Pregunta a {0} por los explosivos¦Спросить про взрывчатку: {0}
+Ask {0} about the Eye of the World¦Pregunta a {0} por el Ojo del Mundo¦Спросить об Оке Мира: {0}
+Ask {0} for help decoding the hard drives from the {1}¦Pide ayuda a {0} para descifrar los discos duros de {1}¦Попросить расшифровать жёсткие диски: {0} ({1})
+Ask {0} for help with finding the second part of the code for the locked door on level #¦Pide ayuda a {0} para encontrar la segunda parte del código de la puerta del nivel #¦Попросить помощи с поиском второй части кода: {0}, дверь на уровне #
+Ask {0} for help¦Pide ayuda a {0}¦Попросить помощи: {0}
+Ask {0} how to access the {1}¦Pregunta a {0} cómo entrar en {1}¦Спросить, как попасть: {1} ({0})
+Ask {0} to decode the laptop¦Pide a {0} que descifre el portátil¦Попросить расшифровать ноутбук: {0}
+Assemble and hand over an HK G# with a {0}, {1}, and black {2}¦Monta y entrega un HK G# con {0}, {1} y {2} en negro¦Собрать и сдать HK G# с деталями: {0}, {1} и чёрный {2}
+Assist the smugglers with their conflict against the Rogues¦Ayuda a los contrabandistas en su conflicto con los Rogues¦Помочь контрабандистам в конфликте с Отступниками
+Assist {0} with her investigation¦Ayuda a {0} con su investigación¦Помочь с расследованием: {0}
+Board the smuggler hovercraft on {0} or {1}¦Sube al aerodeslizador de los contrabandistas en {0} o {1}¦Сесть на катер контрабандистов на локации {0} или {1}
+Break the chain on the door on the roof of the engine room using the {0}¦Rompe la cadena de la puerta del tejado de la sala de máquinas con: {0}¦Сорвать цепь с двери на крыше машинного отделения, используя: {0}
+Bring # {0} to pay for the evacuation from the {1}¦Lleva # {0} para pagar la evacuación de: {1}¦Взять # {0} для оплаты эвакуации: {1}
+Bring a green RSP signal flare¦Lleva una bengala de señales verde RSP¦Взять зелёную сигнальную ракету
+Bring a {0}¦Lleva contigo: {0}¦Взять с собой: {0}
+Bring all the Bogatyr squad's items to {0}¦Lleva todos los objetos del grupo Bogatyr a {0}¦Передать {0d} все вещи отряда «Богатырь»
+Bring the Secure container Alpha-# with TerraGroup evidence¦Lleva el contenedor seguro Alpha-# con las pruebas de TerraGroup¦Взять защищённый контейнер Альфа-# с уликами против TerraGroup
+Bring the case with military equipment to the {0}¦Lleva el maletín con equipo militar a: {0}¦Доставить кейс с военным снаряжением: {0}
+Bring the found items to {0}¦Lleva los objetos encontrados a {0}¦Передать {0d} найденные предметы
+Bring the {0}¦Lleva contigo: {0}¦Взять с собой: {0}
+Burn Skier's reports on {0}¦Quema los informes de Skier en {0}¦Сжечь отчёты Лыжника на локации {0}
+Capture # objectives in CheckChamber mode¦Captura # objetivos en el modo CheckChamber¦Захватить # точек в режиме CheckChamber
+Capture # objectives within one match in CheckPoint mode¦Captura # objetivos en una misma partida del modo CheckPoint¦Захватить # точек за один матч в режиме CheckPoint
+Capture an objective in SniperPoint game mode # times¦Captura un objetivo en el modo SniperPoint # veces¦Захватить точку в режиме SniperPoint # раз
+Capture the objective # times in CheckPoint mode¦Captura el objetivo # veces en el modo CheckPoint¦Захватить точку # раз в режиме CheckPoint
+Check if any crew members survived on the ship¦Comprueba si ha sobrevivido alguien de la tripulación¦Проверить, выжил ли кто-то из экипажа
+Check if the emergency access code works¦Comprueba si funciona el código de emergencia¦Проверить, работает ли аварийный код
+Check if the {0} works near the Lighthouse peninsula¦Comprueba si funciona cerca de la península del faro: {0}¦Проверить, работает ли у полуострова с маяком: {0}
+Check that the station power is turned on¦Comprueba que la estación tiene corriente¦Проверить, что питание станции включено
+Christmas Tree level #¦Árbol de Navidad del Refugio a nivel #¦Рождественская ёлка в убежище, уровень #
+Claim at least #th place in Last Hero mode # times¦Queda entre los # primeros en el modo Last Hero, # veces¦Занять место не ниже #-го в режиме Last Hero, # раз
+Claim at least #th place in LastHero mode thrice¦Queda entre los # primeros en el modo LastHero tres veces¦Трижды занять место не ниже #-го в режиме LastHero
+Claim at least #th place in LastHero mode twice¦Queda entre los # primeros en el modo LastHero dos veces¦Дважды занять место не ниже #-го в режиме LastHero
+Collect the RFID card encryption device to activate {0}¦Recoge el codificador de tarjetas RFID para activar: {0}¦Забрать устройство кодирования RFID-карт, чтобы активировать: {0}
+Collect the flash drive from the ARRS station¦Recoge la memoria USB de la estación ARRS¦Забрать флешку со станции АРРС
+Collect the required # USD¦Reúne # USD¦Собрать # USD
+Collect the required amount in RUB: #¦Reúne # RUB¦Собрать # рублей
+Collect the required amount in USD: #¦Reúne # USD¦Собрать # USD
+Collect the updated hash codes from {0}¦Recoge los códigos hash actualizados de {0}¦Забрать обновлённые хеш-коды: {0}
+Complete all three Povodyr's trials¦Supera las tres pruebas de Povodyr¦Пройти все три испытания Поводыря
+Complete all {0}'s tasks in time¦Completa a tiempo todos los encargos de {0}¦Вовремя выполнить все задания: {0}
+Complete the task "Parasites"¦Completa la misión «Parasites»¦Выполнить задание «Паразиты»
+Complete the task "Remedy"¦Completa la misión «Remedy»¦Выполнить задание «Лекарство»
+Complete {0}'s assignment¦Completa el encargo de {0}¦Выполнить задание: {0}
+Complete {0}'s tasks¦Completa los encargos de {0}¦Выполнить задания: {0}
+Confirm with Mr. Kerman that all the evidence has been delivered¦Confirma con Mr. Kerman que has entregado todas las pruebas¦Подтвердить мистеру Керману, что все улики переданы
+Contact Mr. Kerman¦Contacta con Mr. Kerman¦Связаться с мистером Керманом
+Contact Voevoda¦Contacta con Voevoda¦Связаться с Воеводой
+Contact the Bogatyr squad¦Contacta con el grupo Bogatyr¦Связаться с отрядом «Богатырь»
+Continue exploring the {0}'s contents¦Sigue explorando el contenido de: {0}¦Продолжить изучать содержимое: {0}
+Convert the evidence folders to digital format and save them to an SSD¦Digitaliza las carpetas de pruebas y guárdalas en un SSD¦Оцифровать папки с уликами и сохранить на SSD
+Deal with {0}¦Encárgate de {0}¦Разобраться: {0}
+Decrypt the data from the secret facility laptop¦Descifra los datos del portátil de las instalaciones secretas¦Расшифровать данные с ноутбука секретного объекта
+Decrypt the flash drive from A.P.'s room¦Descifra la memoria USB de la habitación de A.P.¦Расшифровать флешку из комнаты А.П.
+Deliver the # major TerraGroup evidence to Mr. Kerman¦Entrega a Mr. Kerman las # pruebas principales contra TerraGroup¦Передать мистеру Керману # главные улики против TerraGroup
+Deliver the # minor TerraGroup evidence to Mr. Kerman¦Entrega a Mr. Kerman las # pruebas menores contra TerraGroup¦Передать мистеру Керману # второстепенные улики против TerraGroup
+Destroy # cameras at the Health Resort on {0}¦Destruye # cámaras en el balneario de {0}¦Уничтожить # камер в санатории на локации {0}
+Destroy # cameras at the dorms on {0}¦Destruye # cámaras en las residencias de {0}¦Уничтожить # камер у общаг на локации {0}
+Destroy # cameras at the train depot on {0}¦Destruye # cámaras en el depósito de trenes de {0}¦Уничтожить # камер в депо на локации {0}
+Destroy # cameras at the water treatment plant on {0}¦Destruye # cámaras en la depuradora de {0}¦Уничтожить # камер на очистных на локации {0}
+Destroy the transmitter on the cell tower on {0}¦Destruye el transmisor de la torre de telefonía en {0}¦Уничтожить передатчик на вышке связи на локации {0}
+Destroy the transmitter on the factory chimney near the unfinished construction site on {0}¦Destruye el transmisor de la chimenea de la fábrica junto a la obra en {0}¦Уничтожить передатчик на трубе завода у недостроя на локации {0}
+Destroy the transmitter on the power line tower on {0}¦Destruye el transmisor de la torre eléctrica en {0}¦Уничтожить передатчик на опоре ЛЭП на локации {0}
+Destroy the transmitter on top of the mountain on {0}¦Destruye el transmisor de la cima de la montaña en {0}¦Уничтожить передатчик на вершине горы на локации {0}
+Disrupt the deal¦Revienta el trato¦Сорвать сделку
+Do not assist {0} with eliminating pillagers and stashing the masks¦No ayudes a {0} a eliminar a los saqueadores ni a esconder las máscaras¦Не помогать с мародёрами и масками: {0}
+Do not assist {0} with preparing the ambush on {1}¦No ayudes a {0} a preparar la emboscada de {1}¦Не помогать с засадой: {0} ({1})
+Do not attack UNTAR officers¦No ataques a los oficiales de UNTAR¦Не нападать на офицеров UNTAR
+Do not kill Gus or Basmach while the quest is active¦No mates a Gus ni a Basmach mientras la misión esté activa¦Не убивать Гуся и Басмача, пока задание активно
+Do not kill any PMC operatives at the train depot¦No mates a ningún operador PMC en el depósito de trenes¦Не убивать бойцов ЧВК в депо
+Don't waste the second chance from Mr. Kerman¦No desperdicies la segunda oportunidad de Mr. Kerman¦Не упустить второй шанс от мистера Кермана
+Drain the water in the pumping station¦Vacía el agua de la estación de bombeo¦Откачать воду из насосной станции
+Drink a {0}¦Bebe: {0}¦Выпить: {0}
+Drink some {0}¦Bebe: {0}¦Выпить: {0}
+Earn # objective score in CheckPoint mode¦Consigue # puntos de objetivo en el modo CheckPoint¦Набрать # очков за точки в режиме CheckPoint
+Earn a Match MVP after eliminating # or more enemies with AK-#¦Sé el MVP de una partida tras eliminar # o más enemigos con un AK-#¦Стать MVP матча, уничтожив # и более врагов из АК-#
+Earn a Round MVP in BlastGang or TeamFight mode¦Sé el MVP de una ronda en BlastGang o TeamFight¦Стать MVP раунда в BlastGang или TeamFight
+Earn a Round MVP in TeamFight or BlastGang mode¦Sé el MVP de una ronda en TeamFight o BlastGang¦Стать MVP раунда в TeamFight или BlastGang
+Eat a {0}¦Come: {0}¦Съесть: {0}
+Eat some {0}¦Come: {0}¦Съесть: {0}
+Eliminate # BEAR PMC operatives while wearing a {0}¦Elimina # operadores BEAR llevando: {0}¦Уничтожить # бойцов BEAR в экипировке: {0}
+Eliminate # Black Division operatives while wearing a Black Division plate carrier¦Elimina # operadores de Black Division con un portaplacas de Black Division¦Уничтожить # бойцов Black Division в их же плитнике
+Eliminate # PMC operatives at Ref's camps on {0}, {1}, or {2}¦Elimina # operadores PMC en los campamentos de Ref de {0}, {1} o {2}¦Уничтожить # бойцов ЧВК у лагерей Рефа на локациях {0}, {1} или {2}
+Eliminate # PMC operatives at the EMERCOM camp while wearing a {0} on {1}¦Elimina # operadores PMC en el campamento EMERCOM de {1} llevando: {0}¦Уничтожить # бойцов ЧВК в лагере МЧС на локации {1} в экипировке: {0}
+Eliminate # PMC operatives at the EMERCOM camp while wearing an {0} on {1}¦Elimina # operadores PMC en el campamento EMERCOM de {1} llevando: {0}¦Уничтожить # бойцов ЧВК в лагере МЧС на локации {1} в экипировке: {0}
+Eliminate # PMC operatives at the TerraGroup HQ on {0}¦Elimina # operadores PMC en la sede de TerraGroup de {0}¦Уничтожить # бойцов ЧВК в штаб-квартире TerraGroup на локации {0}
+Eliminate # PMC operatives at the dorms while wearing a {0} on {1}¦Elimina # operadores PMC en las residencias de {1} llevando: {0}¦Уничтожить # бойцов ЧВК у общаг на локации {1} в экипировке: {0}
+Eliminate # PMC operatives at the dorms while wearing an {0} on {1}¦Elimina # operadores PMC en las residencias de {1} llevando: {0}¦Уничтожить # бойцов ЧВК у общаг на локации {1} в экипировке: {0}
+Eliminate # PMC operatives at the smuggler's camp while wearing a {0} on {1}¦Elimina # operadores PMC en el campamento de contrabandistas de {1} llevando: {0}¦Уничтожить # бойцов ЧВК в лагере контрабандистов на локации {1} в экипировке: {0}
+Eliminate # PMC operatives at the smuggler's camp while wearing an {0} on {1}¦Elimina # operadores PMC en el campamento de contrabandistas de {1} llevando: {0}¦Уничтожить # бойцов ЧВК в лагере контрабандистов на локации {1} в экипировке: {0}
+Eliminate # PMC operatives near the Lighthouse peninsula¦Elimina # operadores PMC cerca de la península del faro¦Уничтожить # бойцов ЧВК у полуострова с маяком
+Eliminate # PMC operatives while dressed as Ded Moroz or Santa (hat and beard)¦Elimina # operadores PMC vestido de Ded Moroz o Santa (gorro y barba)¦Уничтожить # бойцов ЧВК в костюме Деда Мороза или Санты (шапка и борода)
+Eliminate # PMC operatives while wearing a painted CQCM mask (El Dia es Muertos, {0}, or {1})¦Elimina # operadores PMC con una máscara CQCM pintada (El Día de Muertos, {0} o {1})¦Уничтожить # бойцов ЧВК в раскрашенной маске CQCM (El Dia es Muertos, {0} или {1})
+Eliminate # PMC operatives while wearing a painted CQCM mask ({0}, {1}, {2})¦Elimina # operadores PMC con una máscara CQCM pintada ({0}, {1}, {2})¦Уничтожить # бойцов ЧВК в раскрашенной маске CQCM ({0}, {1}, {2})
+Eliminate # PMC operatives who are dressed in {0} or {1} hats¦Elimina # operadores PMC que lleven gorro {0} o {1}¦Уничтожить # бойцов ЧВК в шапке {0} или {1}
+Eliminate # PMC operatives who are wearing the Christmas armband¦Elimina # operadores PMC que lleven el brazalete navideño¦Уничтожить # бойцов ЧВК с новогодней повязкой
+Eliminate # PMC operatives without the Christmas armband in the Khorovod mode¦Elimina # operadores PMC sin brazalete navideño en el modo Khorovod¦Уничтожить # бойцов ЧВК без новогодней повязки в режиме «Хоровод»
+Eliminate # Povodyr's followers¦Elimina # seguidores de Povodyr¦Уничтожить # последователей Поводыря
+Eliminate # Raiders while equipped with RUAF uniform and weapons¦Elimina # Raiders con uniforme y armas de RUAF¦Уничтожить # рейдеров в форме и с оружием ВС РФ
+Eliminate # Reshala's guards while using a {0}¦Elimina # escoltas de Reshala con: {0}¦Уничтожить # охранников Решалы, используя: {0}
+Eliminate # Scavs at the city clinic on {0}¦Elimina # Scavs en la clínica de la ciudad en {0}¦Уничтожить # Диких в городской клинике на локации {0}
+Eliminate # Scavs at the train depot on {0}¦Elimina # Scavs en el depósito de trenes de {0}¦Уничтожить # Диких в депо на локации {0}
+Eliminate # Scavs at {0}'s charity checkpoints¦Elimina # Scavs en los puntos benéficos de {0}¦Уничтожить # Диких у благотворительных пунктов: {0}
+Eliminate # Scavs while using #x# caliber weapons¦Elimina # Scavs con armas de calibre #x#¦Уничтожить # Диких из оружия калибра #x#
+Eliminate # Scavs with any #x#R caliber weapon on {0}¦Elimina # Scavs con cualquier arma de calibre #x#R en {0}¦Уничтожить # Диких из любого оружия калибра #x#R на локации {0}
+Eliminate # Scavs with festive masks in the time period of #:#-#:# on {0}¦Elimina # Scavs con máscaras festivas de #:# a #:# en {0}¦Уничтожить # Диких в праздничных масках с #:# до #:# на локации {0}
+Eliminate # USEC PMC operatives while wearing a {0}¦Elimina # operadores USEC llevando: {0}¦Уничтожить # бойцов USEC в экипировке: {0}
+Eliminate # celebrating enemies while wearing the specified equipment on {0}¦Elimina # enemigos que celebran llevando el equipo indicado en {0}¦Уничтожить # празднующих врагов в указанном снаряжении на локации {0}
+Eliminate # enemies as Assault¦Elimina # enemigos como Assault¦Уничтожить # врагов за класс Assault
+Eliminate # enemies as Enforcer or Assault in CheckPoint mode¦Elimina # enemigos como Enforcer o Assault en el modo CheckPoint¦Уничтожить # врагов за класс Enforcer или Assault в режиме CheckPoint
+Eliminate # enemies as Enforcer¦Elimina # enemigos como Enforcer¦Уничтожить # врагов за класс Enforcer
+Eliminate # enemies as Marksman¦Elimina # enemigos como Marksman¦Уничтожить # врагов за класс Marksman
+Eliminate # enemies as Scout or Marksman¦Elimina # enemigos como Scout o Marksman¦Уничтожить # врагов за класс Scout или Marksman
+Eliminate # enemies as Scout¦Elimina # enemigos como Scout¦Уничтожить # врагов за класс Scout
+Eliminate # enemies celebrating around the Christmas tree on {0}¦Elimina # enemigos que celebran junto al árbol de Navidad en {0}¦Уничтожить # врагов, празднующих у ёлки на локации {0}
+Eliminate # enemies in BlastGang or TeamFight modes¦Elimina # enemigos en BlastGang o TeamFight¦Уничтожить # врагов в BlastGang или TeamFight
+Eliminate # enemies in CheckPoint mode on Gate¦Elimina # enemigos en Gate en el modo CheckPoint¦Уничтожить # врагов на Gate в режиме CheckPoint
+Eliminate # enemies in any game mode in Arena¦Elimina # enemigos en cualquier modo de Arena¦Уничтожить # врагов в любом режиме Арены
+Eliminate # enemies in one life # times¦Elimina # enemigos en una sola vida, # veces¦Уничтожить # врагов за одну жизнь, # раз
+Eliminate # enemies on Base, Dorms, or EMERCOM in LastHero mode¦Elimina # enemigos en Base, Dorms o EMERCOM en el modo LastHero¦Уничтожить # врагов на Base, Dorms или EMERCOM в режиме LastHero
+Eliminate # enemies on the objective while using a melee¦Elimina # enemigos en el objetivo cuerpo a cuerpo¦Уничтожить # врагов на точке холодным оружием
+Eliminate # enemies while playing as Assault or Enforcer in any game mode¦Elimina # enemigos como Assault o Enforcer en cualquier modo¦Уничтожить # врагов за класс Assault или Enforcer в любом режиме
+Eliminate # enemies while playing as Scout or Marksman in any game mode¦Elimina # enemigos como Scout o Marksman en cualquier modo¦Уничтожить # врагов за класс Scout или Marksman в любом режиме
+Eliminate # enemies while under the effect of a painkiller¦Elimina # enemigos bajo los efectos de un analgésico¦Уничтожить # врагов под действием обезболивающего
+Eliminate # enemies while under the effect of any stimulant or painkiller¦Elimina # enemigos bajo los efectos de cualquier estimulante o analgésico¦Уничтожить # врагов под действием стимулятора или обезболивающего
+Eliminate # enemies while under the influence of the Adrenaline stimulant on Dorms, EMERCOM, or Base in LastHero mode¦Elimina # enemigos bajo los efectos de la adrenalina en Dorms, EMERCOM o Base en el modo LastHero¦Уничтожить # врагов под адреналином на Dorms, EMERCOM или Base в режиме LastHero
+Eliminate # enemies while using a T-#M or RPDN in BlastGang or TeamFight mode¦Elimina # enemigos con un T-#M o RPDN en BlastGang o TeamFight¦Уничтожить # врагов из Т-#М или РПДН в режиме BlastGang или TeamFight
+Eliminate # enemies while using a melee¦Elimina # enemigos cuerpo a cuerpo¦Уничтожить # врагов холодным оружием
+Eliminate # enemies while using an RSh-#¦Elimina # enemigos con un RSh-#¦Уничтожить # врагов из РШ-#
+Eliminate # enemies while using assault carbines and wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con carabina de asalto y equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов из штурмового карабина в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while using assault rifles and wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con fusil de asalto y equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов из штурмовой винтовки в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while using bolt-action rifles and wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con fusil de cerrojo y equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов из снайперской винтовки в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while using machine guns and wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con ametralladora y equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов из пулемёта в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while using marksman rifles and wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con fusil de tirador y equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов из марксманской винтовки в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while using shotguns and wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con escopeta y equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов из дробовика в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while using submachine guns and wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con subfusil y equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов из пистолета-пулемёта в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while wearing a {0}/{1} hat and {2} in LastHero or CheckPoint¦Elimina # enemigos con gorro {0}/{1} y {2} en LastHero o CheckPoint¦Уничтожить # врагов в шапке {0}/{1} и {2} в LastHero или CheckPoint
+Eliminate # enemies while wearing a {0}/{1} hat and {2} in TeamFight or BlastGang¦Elimina # enemigos con gorro {0}/{1} y {2} en TeamFight o BlastGang¦Уничтожить # врагов в шапке {0}/{1} и {2} в TeamFight или BlastGang
+Eliminate # enemies while wearing any BattlePass # gear in LastHero or CheckPoint mode¦Elimina # enemigos con equipo del BattlePass # en LastHero o CheckPoint¦Уничтожить # врагов в снаряжении BattlePass # в LastHero или CheckPoint
+Eliminate # enemies while wearing any BattlePass # gear in TeamFight or BlastGang mode¦Elimina # enemigos con equipo del BattlePass # en TeamFight o BlastGang¦Уничтожить # врагов в снаряжении BattlePass # в TeamFight или BlastGang
+Eliminate # enemies while wearing any beret in CheckPoint mode¦Elimina # enemigos con cualquier boina en el modo CheckPoint¦Уничтожить # врагов в любом берете в режиме CheckPoint
+Eliminate # enemies while wearing the {0}, {1}, {2}, or {3} mask on Dorms, EMERCOM, or Base in LastHero mode¦Elimina # enemigos con la máscara {0}, {1}, {2} o {3} en Dorms, EMERCOM o Base en el modo LastHero¦Уничтожить # врагов в маске {0}, {1}, {2} или {3} на Dorms, EMERCOM или Base в режиме LastHero
+Eliminate # enemies with a headshot while using a melee¦Elimina # enemigos a la cabeza cuerpo a cuerpo¦Уничтожить # врагов ударом в голову холодным оружием
+Eliminate # enemies with any assault carbine as Wildcard¦Elimina # enemigos con carabina de asalto como Wildcard¦Уничтожить # врагов из штурмового карабина за класс Wildcard
+Eliminate # enemies with any assault rifle as Wildcard¦Elimina # enemigos con fusil de asalto como Wildcard¦Уничтожить # врагов из штурмовой винтовки за класс Wildcard
+Eliminate # enemies with any assault rifle while staying on the objective as Wildcard in CheckPoint mode¦Elimina # enemigos con fusil de asalto sin salir del objetivo como Wildcard en CheckPoint¦Уничтожить # врагов из штурмовой винтовки на точке за класс Wildcard в CheckPoint
+Eliminate # enemies with any bolt-action rifle as Wildcard¦Elimina # enemigos con fusil de cerrojo como Wildcard¦Уничтожить # врагов из снайперской винтовки за класс Wildcard
+Eliminate # enemies with any machine gun as Wildcard¦Elimina # enemigos con ametralladora como Wildcard¦Уничтожить # врагов из пулемёта за класс Wildcard
+Eliminate # enemies with any machine gun within one match as Wildcard in CheckPoint mode or Last Hero mode¦Elimina # enemigos con ametralladora en una misma partida como Wildcard en CheckPoint o Last Hero¦Уничтожить # врагов из пулемёта за один матч за класс Wildcard в CheckPoint или Last Hero
+Eliminate # enemies with any marksman rifle as Wildcard¦Elimina # enemigos con fusil de tirador como Wildcard¦Уничтожить # врагов из марксманской винтовки за класс Wildcard
+Eliminate # enemies with any shotgun as Wildcard¦Elimina # enemigos con escopeta como Wildcard¦Уничтожить # врагов из дробовика за класс Wildcard
+Eliminate # enemies with any shotgun while mid-air as Wildcard¦Elimina # enemigos con escopeta en pleno salto como Wildcard¦Уничтожить # врагов из дробовика в прыжке за класс Wildcard
+Eliminate # enemies with any submachine gun as Wildcard¦Elimina # enemigos con subfusil como Wildcard¦Уничтожить # врагов из пистолета-пулемёта за класс Wildcard
+Eliminate # enemies with headshots while using a Velociraptor, PKP or SR-#M¦Elimina # enemigos con disparos a la cabeza usando un Velociraptor, PKP o SR-#M¦Уничтожить # врагов выстрелами в голову из Velociraptor, ПКП или СР-#М
+Eliminate # enemies with headshots with any marksman rifle as Wildcard¦Elimina # enemigos a la cabeza con fusil de tirador como Wildcard¦Уничтожить # врагов в голову из марксманской винтовки за класс Wildcard
+Eliminate # enemies with point fire in GunGame mode¦Elimina # enemigos sin apuntar en el modo GunGame¦Уничтожить # врагов без прицеливания в режиме GunGame
+Eliminate # enemies with point fire in SBEU HERO mode¦Elimina # enemigos sin apuntar en el modo SBEU HERO¦Уничтожить # врагов без прицеливания в режиме SBEU HERO
+Eliminate # enemies with point fire while using light machine guns¦Elimina # enemigos sin apuntar con ametralladoras¦Уничтожить # врагов без прицеливания из пулемётов
+Eliminate # enemies with point shooting on Dorms, EMERCOM, or Base in LastHero mode¦Elimina # enemigos sin apuntar en Dorms, EMERCOM o Base en el modo LastHero¦Уничтожить # врагов без прицеливания на Dorms, EMERCOM или Base в режиме LastHero
+Eliminate # enemies within # seconds # times¦Elimina # enemigos en # segundos, # veces¦Уничтожить # врагов за # секунд, # раз
+Eliminate # enemies within # seconds in GunGame mode # times¦Elimina # enemigos en # segundos en el modo GunGame, # veces¦Уничтожить # врагов за # секунд в режиме GunGame, # раз
+Eliminate # enemies within # seconds while using a submachine gun # times¦Elimina # enemigos en # segundos con un subfusil, # veces¦Уничтожить # врагов за # секунд из пистолета-пулемёта, # раз
+Eliminate # enemies within # seconds with any submachine gun as Wildcard five times¦Elimina # enemigos en # segundos con subfusil como Wildcard cinco veces¦Уничтожить # врагов за # секунд из пистолета-пулемёта за класс Wildcard пять раз
+Eliminate # enemies within one life in GunGame mode¦Elimina # enemigos en una sola vida en el modo GunGame¦Уничтожить # врагов за одну жизнь в режиме GunGame
+Eliminate # enemies within one life with any bolt-action rifle as Wildcard in CheckPoint, TeamFight, or Last Hero mode¦Elimina # enemigos en una sola vida con fusil de cerrojo como Wildcard en CheckPoint, TeamFight o Last Hero¦Уничтожить # врагов за одну жизнь из винтовки с продольным затвором за класс Wildcard в CheckPoint, TeamFight или Last Hero
+Eliminate # enemies within one match in CheckPoint, BlastGang, LastHero or TeamFight¦Elimina # enemigos en una misma partida de CheckPoint, BlastGang, LastHero o TeamFight¦Уничтожить # врагов за один матч в CheckPoint, BlastGang, LastHero или TeamFight
+Eliminate # followers of Morana¦Elimina # seguidores de Morana¦Уничтожить # последователей Мораны
+Eliminate # hooded men¦Elimina # encapuchados¦Уничтожить # людей в капюшонах
+Eliminate # infected at the dorms area on {0}¦Elimina # infectados en la zona de las residencias de {0}¦Уничтожить # заражённых у общаг на локации {0}
+Eliminate # infected on Infected Factory or Infected Lab¦Elimina # infectados en Infected Factory o Infected Lab¦Уничтожить # заражённых на заражённом Заводе или в Лаборатории
+Eliminate # infected on Infected Factory¦Elimina # infectados en Infected Factory¦Уничтожить # заражённых на заражённом Заводе
+Eliminate # infected on Infected Lab¦Elimina # infectados en Infected Lab¦Уничтожить # заражённых в заражённой Лаборатории
+Eliminate # infected on night-time {0}¦Elimina # infectados de noche en {0}¦Уничтожить # заражённых ночью на локации {0}
+Eliminate # infected while they are under the effect of the experimental gas grenade¦Elimina # infectados bajo el efecto de la granada de gas experimental¦Уничтожить # заражённых под действием экспериментальной газовой гранаты
+Eliminate # infected while wearing a UN uniform (UN helmet, {0}, M#A# rifle) on {1}¦Elimina # infectados con uniforme de la ONU (casco de la ONU, {0}, fusil M#A#) en {1}¦Уничтожить # заражённых в форме ООН (шлем ООН, {0}, винтовка M#A#) на локации {1}
+Eliminate # infected with a headshot while using a shotgun on any location¦Elimina # infectados a la cabeza con escopeta en cualquier mapa¦Уничтожить # заражённых в голову из дробовика на любой локации
+Eliminate # members of the cleanup crew at Ref's camp on {0}¦Elimina # miembros del equipo de limpieza en el campamento de Ref de {0}¦Уничтожить # чистильщиков в лагере Рефа на локации {0}
+Eliminate # of Glukhar's guards on {0}¦Elimina # escoltas de Glukhar en {0}¦Уничтожить # охранников Глухаря на локации {0}
+Eliminate # of Ref's gladiators in {0}¦Elimina # gladiadores de Ref en {0}¦Уничтожить # гладиаторов Рефа: {0}
+Eliminate # of the group responsible for the marked circles¦Elimina # miembros del grupo que hace los círculos marcados¦Уничтожить # участников группы, оставляющей отмеченные круги
+Eliminate # opponents in CheckChamber mode¦Elimina # rivales en el modo CheckChamber¦Уничтожить # противников в режиме CheckChamber
+Eliminate # opponents while staying on the objective in CheckPoint: BloodLust¦Elimina # rivales sin salir del objetivo en CheckPoint: BloodLust¦Уничтожить # противников, находясь на точке, в CheckPoint: BloodLust
+Eliminate # opponents with a melee in CheckPoint: BloodLust¦Elimina # rivales cuerpo a cuerpo en CheckPoint: BloodLust¦Уничтожить # противников холодным оружием в CheckPoint: BloodLust
+Eliminate # opponents with headshots in CheckChamber mode¦Elimina # rivales a la cabeza en el modo CheckChamber¦Уничтожить # противников в голову в режиме CheckChamber
+Eliminate # opponents with hip-fire in CheckChamber mode¦Elimina # rivales sin apuntar en el modo CheckChamber¦Уничтожить # противников стрельбой от бедра в режиме CheckChamber
+Eliminate # opponents without dying in CheckPoint: BloodLust # times¦Elimina # rivales sin morir en CheckPoint: BloodLust, # veces¦Уничтожить # противников не умирая в CheckPoint: BloodLust, # раз
+Eliminate # or more enemies with headshots within one round # times¦Elimina # o más enemigos a la cabeza en una misma ronda, # veces¦Уничтожить # и более врагов в голову за раунд, # раз
+Eliminate # spirits of winter in one raid¦Elimina # espíritus del invierno en una sola raid¦Уничтожить # духов зимы за один рейд
+Eliminate # weird Scavs¦Elimina # Scavs raros¦Уничтожить # странных Диких
+Eliminate Killa # times¦Elimina a Killa # veces¦Уничтожить Киллу # раз
+Eliminate PMC operatives at the EMERCOM camp while wearing a {0} on {1}¦Elimina operadores PMC en el campamento EMERCOM de {1} llevando: {0}¦Уничтожить бойцов ЧВК в лагере МЧС на локации {1} в экипировке: {0}
+Eliminate PMC operatives at the EMERCOM camp while wearing an {0} on {1}¦Elimina operadores PMC en el campamento EMERCOM de {1} llevando: {0}¦Уничтожить бойцов ЧВК в лагере МЧС на локации {1} в экипировке: {0}
+Eliminate PMC operatives at the dorms while wearing a {0} on {1}¦Elimina operadores PMC en las residencias de {1} llevando: {0}¦Уничтожить бойцов ЧВК у общаг на локации {1} в экипировке: {0}
+Eliminate PMC operatives at the dorms while wearing an {0} on {1}¦Elimina operadores PMC en las residencias de {1} llevando: {0}¦Уничтожить бойцов ЧВК у общаг на локации {1} в экипировке: {0}
+Eliminate PMC operatives at the smuggler's camp while wearing a {0} on {1}¦Elimina operadores PMC en el campamento de contrabandistas de {1} llevando: {0}¦Уничтожить бойцов ЧВК в лагере контрабандистов на локации {1} в экипировке: {0}
+Eliminate PMC operatives at the smuggler's camp while wearing an {0} on {1}¦Elimina operadores PMC en el campamento de contrabandistas de {1} llevando: {0}¦Уничтожить бойцов ЧВК в лагере контрабандистов на локации {1} в экипировке: {0}
+Eliminate PMC operatives in {0}s while wearing a Ushanka ear flap hat¦Elimina operadores PMC vestidos con {0} llevando un gorro ushanka¦Уничтожать бойцов ЧВК в {0}, надев ушанку
+Eliminate PMC operatives in {0}s while wearing a {1}¦Elimina operadores PMC vestidos con {0} llevando {1}¦Уничтожать бойцов ЧВК в {0}, надев {1}
+Eliminate PMCs with your favorite weapon¦Elimina PMC con tu arma favorita¦Уничтожать ЧВК любимым оружием
+Eliminate a follower of Morana¦Elimina a un seguidor de Morana¦Уничтожить последователя Мораны
+Eliminate a smuggler on any location¦Elimina a un contrabandista en cualquier mapa¦Уничтожить контрабандиста на любой локации
+Eliminate an enemy armed with the {0} in GunGame mode¦Elimina a un enemigo armado con {0} en el modo GunGame¦Уничтожить врага с оружием {0} в режиме GunGame
+Eliminate an enemy while using a Bolt-action rifle and wearing a {0} / {1} hat and {2}¦Elimina a un enemigo con fusil de cerrojo llevando gorro {0} / {1} y {2}¦Уничтожить врага из снайперской винтовки в шапке {0} / {1} и {2}
+Eliminate an enemy while using a Marksman rifle and wearing a {0} / {1} hat and {2}¦Elimina a un enemigo con fusil de tirador llevando gorro {0} / {1} y {2}¦Уничтожить врага из марксманской винтовки в шапке {0} / {1} и {2}
+Eliminate an enemy while using a Pistol and wearing a {0} / {1} hat and {2}¦Elimina a un enemigo con pistola llevando gorro {0} / {1} y {2}¦Уничтожить врага из пистолета в шапке {0} / {1} и {2}
+Eliminate an enemy while using a Shotgun and wearing a {0} / {1} hat and {2}¦Elimina a un enemigo con escopeta llevando gorro {0} / {1} y {2}¦Уничтожить врага из дробовика в шапке {0} / {1} и {2}
+Eliminate an enemy while using a Submachine gun and wearing a {0} / {1} hat and {2}¦Elimina a un enemigo con subfusil llevando gorro {0} / {1} y {2}¦Уничтожить врага из пистолета-пулемёта в шапке {0} / {1} и {2}
+Eliminate an enemy while using an Assault carabine and wearing a {0} / {1} hat and {2}¦Elimina a un enemigo con carabina de asalto llevando gorro {0} / {1} y {2}¦Уничтожить врага из штурмового карабина в шапке {0} / {1} и {2}
+Eliminate an enemy while using an Assault rifle and wearing a {0} / {1} hat and {2}¦Elimina a un enemigo con fusil de asalto llevando gorro {0} / {1} y {2}¦Уничтожить врага из штурмовой винтовки в шапке {0} / {1} и {2}
+Eliminate any # targets at the smugglers' territories¦Elimina # objetivos en las zonas de los contrabandistas¦Уничтожить # любых целей на территориях контрабандистов
+Eliminate any # targets during night time on {0} (in one raid)¦Elimina # objetivos de noche en {0} (en una sola raid)¦Уничтожить # любых целей ночью на локации {0} (за один рейд)
+Eliminate any # targets except Black Division while completing the other objectives¦Elimina # objetivos que no sean de Black Division mientras haces el resto¦Уничтожить # любых целей, кроме Black Division, выполняя остальные цели
+Eliminate any # targets on any location with mortar strikes ({0}, {1}, {2}, {3})¦Elimina # objetivos con fuego de mortero ({0}, {1}, {2}, {3})¦Уничтожить # любых целей миномётным огнём ({0}, {1}, {2}, {3})
+Eliminate any # targets while using #x# caliber weapons¦Elimina # objetivos con armas de calibre #x#¦Уничтожить # любых целей из оружия калибра #x#
+Eliminate any # targets while using #x#R caliber weapons¦Elimina # objetivos con armas de calibre #x#R¦Уничтожить # любых целей из оружия калибра #x#R
+Eliminate any # targets while using Shotguns at the City School # on {0}¦Elimina # objetivos con escopeta en la escuela n.º # de {0}¦Уничтожить # любых целей из дробовика в школе № # на локации {0}
+Eliminate any # targets while using an AK-#N, Kora-Kulon DFL body armor and {0} on {1}¦Elimina # objetivos con un AK-#N, blindaje Kora-Kulon DFL y {0} en {1}¦Уничтожить # любых целей с АК-#Н, бронежилетом «Кора-Кулон» DFL и {0} на локации {1}
+Eliminate any # targets while using an M#A# {0} and {1} on {2}¦Elimina # objetivos con un M#A#, {0} y {1} en {2}¦Уничтожить # любых целей с M#A#, {0} и {1} на локации {2}
+Eliminate any # targets while using {0} in the car dealership area on {1}¦Elimina # objetivos con {0} en el concesionario de {1}¦Уничтожить # любых целей, используя {0}, в районе автосалона на локации {1}
+Eliminate any boss¦Elimina a cualquier jefe¦Уничтожить любого босса
+Eliminate as many targets as possible while using Russian weapons¦Elimina tantos objetivos como puedas con armas rusas¦Уничтожить как можно больше целей из российского оружия
+Eliminate as many targets as possible while using Western weapons¦Elimina tantos objetivos como puedas con armas occidentales¦Уничтожить как можно больше целей из западного оружия
+Eliminate the infected Tagilla¦Elimina a Tagilla infectado¦Уничтожить заражённого Тагиллу
+Eliminate {0}'s people on {1}¦Elimina a la gente de {0} en {1}¦Уничтожить людей ({0}) на локации {1}
+Enter the {0} superstructure from the roof of the engine room¦Entra en la superestructura de {0} desde el tejado de la sala de máquinas¦Войти в надстройку ({0}) с крыши машинного отделения
+Escape from Tarkov¦Escapa de Tarkov¦Сбежать из Таркова
+Escape {0}¦Escapa de {0}¦Сбежать с локации {0}
+Explore the {0}'s contents¦Explora el contenido de: {0}¦Изучить содержимое: {0}
+Extract from the location through the Nakatani Basement Stairs or Emercom Checkpoint exfil (in one raid)¦Sal por Nakatani Basement Stairs o Emercom Checkpoint (en una sola raid)¦Выйти через Nakatani Basement Stairs или Emercom Checkpoint (за один рейд)
+Extract from the location with the "Unknown toxin" status effect¦Sal del mapa con el efecto «Toxina desconocida»¦Выйти с локации с эффектом «Неизвестный токсин»
+Failure condition: Do not kill Ref's cleanup crew¦Se falla si matas al equipo de limpieza de Ref¦Условие провала: убийство чистильщиков Рефа
+Figure out how The Unheard are connected to Tarkov¦Averigua qué relación tienen The Unheard con Tarkov¦Выяснить, как Неслышимые связаны с Тарковом
+Figure out how the cultists are connected to the General¦Averigua qué relación tienen los sectarios con el General¦Выяснить, как сектанты связаны с Генералом
+Figure out how to restore power to the pumping station¦Averigua cómo devolver la luz a la estación de bombeo¦Выяснить, как восстановить питание насосной станции
+Figure out the cipher and hand over the found item¦Descifra la clave y entrega el objeto encontrado¦Разгадать шифр и сдать найденный предмет
+Figure out what happened to the BEAR squad¦Averigua qué le pasó al grupo BEAR¦Выяснить, что случилось с отрядом BEAR
+Figure out what happened to the Bogatyr squad¦Averigua qué le pasó al grupo Bogatyr¦Выяснить, что случилось с отрядом «Богатырь»
+Figure out where Kozlov lived¦Averigua dónde vivía Kozlov¦Выяснить, где жил Козлов
+Figure out where the Bogatyr squad got ambushed¦Averigua dónde emboscaron al grupo Bogatyr¦Выяснить, где отряд «Богатырь» попал в засаду
+Figure out where to get Kozlov's key¦Averigua dónde conseguir la llave de Kozlov¦Выяснить, где достать ключ Козлова
+Find Boris's last message¦Encuentra el último mensaje de Boris¦Найти последнее послание Бориса
+Find a lead on Item #¦Encuentra una pista sobre el Objeto #¦Найти зацепку об Объекте #
+Find a way inside the quarantined section in {0}¦Encuentra la forma de entrar en la sección en cuarentena de {0}¦Найти путь в карантинную зону: {0}
+Find a way into the {0} superstructure¦Encuentra la forma de entrar en la superestructura de {0}¦Найти путь в надстройку: {0}
+Find a way to contact the soldiers at the Terminal¦Encuentra la forma de contactar con los soldados de la Terminal¦Найти способ связаться с солдатами на Терминале
+Find a way to disconnect the station from external agents¦Encuentra la forma de desconectar la estación de los agentes externos¦Найти способ отключить станцию от внешних агентов
+Find a way to get behind the Health Resort bunker door on {0}¦Encuentra la forma de pasar la puerta del búnker del balneario en {0}¦Найти путь за дверь бункера санатория на локации {0}
+Find a way to make yourself warm without heat or shelter¦Encuentra la forma de calentarte sin calor ni refugio¦Найти способ согреться без тепла и укрытия
+Find a way to the upper decks of the {0} superstructure¦Encuentra la forma de subir a las cubiertas superiores de {0}¦Найти путь на верхние палубы: {0}
+Find a {0} or a box containing {1}¦Encuentra {0} o una caja con {1}¦Найти {0} или ящик с {1}
+Find an alternative transport to the {0}¦Busca otro transporte hasta: {0}¦Найти другой транспорт: {0}
+Find any # items in raid from the building materials category¦Encuentra en raid # materiales de construcción cualesquiera¦Найти в рейде # любых стройматериалов
+Find any additional clues¦Busca más pistas¦Найти дополнительные улики
+Find any clues about Prapor's people's intentions¦Busca pistas de lo que planea la gente de Prapor¦Найти улики о намерениях людей Прапора
+Find as much information as possible about the plans of The Unheard¦Encuentra toda la información posible sobre los planes de The Unheard¦Найти как можно больше сведений о планах Неслышимых
+Find in raid any # Scav backpack not associated with UNTAR¦Encuentra en raid # mochila de Scav sin relación con UNTAR¦Найти в рейде # рюкзак Диких, не связанный с UNTAR
+Find in raid any # Scav body armor not associated with UNTAR¦Encuentra en raid # blindaje de Scav sin relación con UNTAR¦Найти в рейде # бронежилет Диких, не связанный с UNTAR
+Find in raid any # Scav chest rig or plate carrier not associated with UNTAR¦Encuentra en raid # chaleco o portaplacas de Scav sin relación con UNTAR¦Найти в рейде # разгрузку или плитник Диких, не связанные с UNTAR
+Find in raid any # Scav weapon not associated with UNTAR¦Encuentra en raid # arma de Scav sin relación con UNTAR¦Найти в рейде # оружие Диких, не связанное с UNTAR
+Find in raid any # face masks¦Encuentra en raid # mascarillas o máscaras¦Найти в рейде # любые маски
+Find more information about the Bogatyr squad¦Encuentra más información sobre el grupo Bogatyr¦Найти больше сведений об отряде «Богатырь»
+Find more information about the special catalyst shipment¦Encuentra más información sobre el envío del catalizador especial¦Найти больше сведений о поставке особого катализатора
+Find out from traders more about the connection between TerraGroup and Paradigm Shipping/Ask {0} where the distress signal came from¦Averigua por los comerciantes qué une a TerraGroup y Paradigm Shipping, o pregunta a {0} de dónde salió la señal de socorro¦Узнать у торговцев о связи TerraGroup и Paradigm Shipping или спросить: {0}, откуда шёл сигнал бедствия
+Find out what Kozlov was involved in¦Averigua en qué estaba metido Kozlov¦Выяснить, чем занимался Козлов
+Find out which room A.P. was assigned to¦Averigua qué habitación tenía A.P.¦Выяснить, в какой комнате жил А.П.
+Find something to thaw the hatch on the roof of the bridge¦Busca algo para descongelar la escotilla del tejado del puente¦Найти, чем разморозить люк на крыше мостика
+Find the Bogatyr squad's personal notes¦Encuentra las notas personales del grupo Bogatyr¦Найти личные записи отряда «Богатырь»
+Find the KOSA UAV electronic jamming device in raid¦Encuentra en raid el inhibidor de drones KOSA¦Найти в рейде устройство РЭБ «Коса»
+Find the item in raid: NODE-# logistics hub invoices¦Encuentra en raid: facturas del centro logístico NODE-#¦Найти в рейде: накладные логистического узла NODE-#
+Find the key to the apartment¦Encuentra la llave del piso¦Найти ключ от квартиры
+Find the source of their abnormal behavior¦Encuentra la causa de su comportamiento¦Найти причину их странного поведения
+Find traces of Povodoyr at the transition areas between {0} and {1}¦Encuentra el rastro de Povodyr en las zonas de tránsito entre {0} y {1}¦Найти следы Поводыря у переходов между локациями {0} и {1}
+Fix the first reactor mixer with a {0} on {1}¦Repara el primer mezclador de reactor de {1} con: {0}¦Починить первый смеситель реактора на локации {1}: {0}
+Fix the second reactor mixer with a {0} on {1}¦Repara el segundo mezclador de reactor de {1} con: {0}¦Починить второй смеситель реактора на локации {1}: {0}
+Fix the third reactor mixer with a {0} on {1}¦Repara el tercer mezclador de reactor de {1} con: {0}¦Починить третий смеситель реактора на локации {1}: {0}
+Follow the symbols and find Boris¦Sigue los símbolos y encuentra a Boris¦Найти Бориса, следуя символам
+Gain access to NGO Cobalt's secret facility¦Entra en las instalaciones secretas de NPO Cobalt¦Попасть на секретный объект НПО «Кобальт»
+Gather more information about the squad¦Reúne más información sobre el grupo¦Собрать больше сведений об отряде
+Get # headshot kills in Last Hero or LH: Revolvers in a single match¦Consigue # bajas a la cabeza en una misma partida de Last Hero o LH: Revolvers¦Совершить # убийств в голову за один матч Last Hero или LH: Revolvers
+Get the first kill of the round # times in BlastGang or TeamFight mode¦Consigue la primera baja de la ronda # veces en BlastGang o TeamFight¦Совершить первое убийство раунда # раз в BlastGang или TeamFight
+Hand over # PMC {0} to {1}¦Entrega # {0} de PMC a {1}¦Сдать # {0} ЧВК: {1}
+Hand over # RUB to {0}¦Entrega # RUB a {0}¦Сдать # рублей: {0}
+Hand over # Radio transmitter body to {0}¦Entrega # carcasa de transmisor de radio a {0}¦Сдать # корпус радиопередатчика: {0}
+Hand over # USD to {0} to learn details about the right G-Wagon SUV¦Entrega # USD a {0} para saber cuál es el todoterreno G-Wagon¦Сдать # USD, чтобы узнать о нужном G-Wagon: {0}
+Hand over # USD to {0}¦Entrega # USD a {0}¦Сдать # USD: {0}
+Hand over # USD¦Entrega # USD¦Сдать # USD
+Hand over # any Black Division plate carriers¦Entrega # portaplacas cualesquiera de Black Division¦Сдать # любых плитников Black Division
+Hand over # class # or higher ballistic plates to the {0}¦Entrega # placas balísticas de clase # o más a {0}¦Сдать # бронепластин класса # и выше: {0}
+Hand over # found in raid "Obdolbos of Truth" injectors¦Entrega # inyectores «Obdolbos de la Verdad» encontrados en raid¦Сдать # найденных в рейде инъекторов «Обдолбос правды»
+Hand over # found in raid Santa bags to {0}¦Entrega # sacos de Santa encontrados en raid a {0}¦Сдать # найденных в рейде мешков Санты: {0}
+Hand over # found in raid cryptographic processors to {0}¦Entrega a {0} # procesadores criptográficos encontrados en raid¦Сдать {0d} # найденных в рейде криптографических процессора
+Hand over # found in raid level #+ dogtags¦Entrega # chapas de nivel # o más encontradas en raid¦Сдать # найденных в рейде жетонов уровня # и выше
+Hand over # found in raid painted CQCM masks¦Entrega # máscaras CQCM pintadas encontradas en raid¦Сдать # найденных в рейде раскрашенных масок CQCM
+Hand over # found in raid server RAM modules to {0}¦Entrega a {0} # módulos de RAM de servidor encontrados en raid¦Сдать {0d} # найденных в рейде модуля серверной памяти
+Hand over # found in raid western Scav weapons with very low durability¦Entrega # armas occidentales de Scav muy gastadas encontradas en raid¦Сдать # найденных в рейде сильно изношенных западных стволов Диких
+Hand over # new {0}¦Entrega # unidad nueva: {0}¦Сдать # новый экземпляр: {0}
+Hand over # of {0}'s {1} from the {2}¦Entrega # {1} de {0} sacados de: {2}¦Сдать # {1} ({0}) из: {2}
+Hand over # respirators to the {0}¦Entrega # respiradores a {0}¦Сдать # респираторов: {0}
+Hand over # weapon and armor repair kits to {0}¦Entrega # kits de reparación de armas y blindajes a {0}¦Сдать # ремнаборов для оружия и брони: {0}
+Hand over Case with dangerous cargo to {0}¦Entrega a {0} el maletín con carga peligrosa¦Сдать {0d} кейс с опасным грузом
+Hand over Elektronik's secure flash drive to {0}¦Entrega a {0} la memoria USB segura de Elektronik¦Сдать {0d} защищённую флешку Электроника
+Hand over Reagent Alpha¦Entrega el reactivo Alfa¦Сдать реагент «Альфа»
+Hand over Reagent Beta¦Entrega el reactivo Beta¦Сдать реагент «Бета»
+Hand over Reagent Omega¦Entrega el reactivo Omega¦Сдать реагент «Омега»
+Hand over any # #x# #x# or #x#R ammo packs¦Entrega # cajas de munición cualesquiera de #x#, #x# o #x#R¦Сдать # любых пачек патронов #x#, #x# или #x#R
+Hand over any # found in raid canned food¦Entrega # conservas cualesquiera encontradas en raid¦Сдать # любых найденных в рейде консервов
+Hand over any # found in raid medicine items¦Entrega # objetos médicos cualesquiera encontrados en raid¦Сдать # любых найденных в рейде медикаментов
+Hand over any UNTAR body armor¦Entrega: cualquier blindaje de UNTAR¦Сдать: любой бронежилет UNTAR
+Hand over any UNTAR helmet¦Entrega: cualquier casco de UNTAR¦Сдать: любой шлем UNTAR
+Hand over any military or advanced electronics to {0}¦Entrega cualquier electrónica militar o avanzada a {0}¦Сдать любую военную или сложную электронику: {0}
+Hand over clock dial painting ## to {0}¦Entrega a {0} el cuadro del reloj n.º #¦Сдать {0d} картину с циферблатом № #
+Hand over the # found in raid SVDS sniper rifles¦Entrega # fusiles SVDS encontrados en raid¦Сдать # найденные в рейде винтовки СВДС
+Hand over the # western Scav weapons with very low durability¦Entrega # armas occidentales de Scav muy gastadas¦Сдать # сильно изношенных западных стволов Диких
+Hand over the A.P. flash drive to {0}¦Entrega a {0} la memoria USB de A.P.¦Сдать {0d} флешку А.П.
+Hand over the AMG-# fluid to {0}¦Entrega a {0} el líquido AMG-#¦Сдать {0d} жидкость АМГ-#
+Hand over the V# Flash Drive to {0}¦Entrega a {0} la memoria USB V#¦Сдать {0d} флешку V#
+Hand over the blood sample¦Entrega la muestra de sangre¦Сдать образец крови
+Hand over the clues to {0}¦Entrega las pistas a {0}¦Сдать {0d} улики
+Hand over the clues¦Entrega las pistas¦Сдать улики
+Hand over the cure¦Entrega la cura¦Сдать лекарство
+Hand over the data from the {0}¦Entrega los datos de: {0}¦Сдать данные: {0}
+Hand over the data¦Entrega los datos¦Сдать данные
+Hand over the device¦Entrega el dispositivo¦Сдать устройство
+Hand over the drive with the game¦Entrega el disco con el juego¦Сдать диск с игрой
+Hand over the flash drive to {0}¦Entrega la memoria USB a {0}¦Сдать {0d} флешку
+Hand over the flash drive with data to {0}¦Entrega a {0} la memoria USB con los datos¦Сдать {0d} флешку с данными
+Hand over the flight crew's transcript to {0}¦Entrega a {0} la transcripción de la tripulación¦Сдать {0d} расшифровку переговоров экипажа
+Hand over the found clue¦Entrega la pista encontrada¦Сдать найденную улику
+Hand over the found info¦Entrega la información encontrada¦Сдать найденную информацию
+Hand over the found intel¦Entrega la información encontrada¦Сдать найденные сведения
+Hand over the found item¦Entrega el objeto encontrado¦Сдать найденный предмет
+Hand over the hard drive¦Entrega el disco duro¦Сдать жёсткий диск
+Hand over the infection data to {0}¦Entrega a {0} los datos de la infección¦Сдать {0d} данные о заражении
+Hand over the infection data¦Entrega los datos de la infección¦Сдать данные о заражении
+Hand over the item: {0} (#% resource)¦Entrega: {0} (con #% de carga)¦Сдать: {0} (ресурс #%)
+Hand over the item: {0}¦Entrega: {0}¦Сдать: {0}
+Hand over the item¦Entrega el objeto¦Сдать предмет
+Hand over the military flash drive with compiled data to {0}¦Entrega a {0} la memoria USB militar con los datos recopilados¦Сдать {0d} военную флешку с собранными данными
+Hand over the report¦Entrega el informe¦Сдать отчёт
+Hand over the stimulants¦Entrega los estimulantes¦Сдать стимуляторы
+Hand over vaccine shipment¦Entrega el cargamento de vacunas¦Сдать партию вакцины
+Help {0} make atonement¦Ayuda a {0} a redimirse¦Помочь искупить вину: {0}
+Inform the scientist about the captain's death¦Informa al científico de la muerte del capitán¦Сообщить учёному о смерти капитана
+Inform the scientist that everything is ready for his evacuation¦Avisa al científico de que todo está listo para su evacuación¦Сообщить учёному, что всё готово к эвакуации
+Inspect Moreman's body¦Examina el cuerpo de Moreman¦Осмотреть тело Моремана
+Inspect the crew living quarters in the {0} superstructure¦Inspecciona los camarotes de la tripulación en la superestructura de {0}¦Осмотреть каюты экипажа в надстройке: {0}
+Install a {0} at the GPS-marked location inside ULTRA mall on {1}¦Instala en el punto GPS dentro del centro comercial ULTRA de {1}: {0}¦Установить в точке GPS внутри ТЦ «Ультра» на локации {1}: {0}
+Install a {0} at the GPS-marked location near the Cardinal complex on {1}¦Instala en el punto GPS junto al complejo Cardinal de {1}: {0}¦Установить в точке GPS у комплекса «Кардинал» на локации {1}: {0}
+Install a {0} at the GPS-marked location near the med lab on {1}¦Instala en el punto GPS junto al laboratorio médico de {1}: {0}¦Установить в точке GPS у медлаборатории на локации {1}: {0}
+Install a {0} at the GPS-marked location near the road on {1}¦Instala en el punto GPS junto a la carretera de {1}: {0}¦Установить в точке GPS у дороги на локации {1}: {0}
+Install a {0} at the GPS-marked location on Razvedchikov St. on {1}¦Instala en el punto GPS de la calle Razvedchikov de {1}: {0}¦Установить в точке GPS на ул. Разведчиков на локации {1}: {0}
+Install a {0} at the mountain bunker on {1}¦Instala en el búnker de la montaña de {1}: {0}¦Установить у горного бункера на локации {1}: {0}
+Install a {0} at the mountain crate on {1}¦Instala en la caja de la montaña de {1}: {0}¦Установить у ящика в горах на локации {1}: {0}
+Install a {0} at the mountain ravine stash on {1}¦Instala en el alijo del barranco de {1}: {0}¦Установить у тайника в горном ущелье на локации {1}: {0}
+Install a {0} to download the data¦Instala {0} para descargar los datos¦Установить для загрузки данных: {0}
+Install a {0} to watch the first water treatment plant building entrance on {1}¦Instala vigilando la entrada del primer edificio de la depuradora de {1}: {0}¦Установить с видом на вход здания очистных (1) на локации {1}: {0}
+Install a {0} to watch the second water treatment plant building entrance on {1}¦Instala vigilando la entrada del segundo edificio de la depuradora de {1}: {0}¦Установить с видом на вход здания очистных (2) на локации {1}: {0}
+Install a {0} to watch the third water treatment plant building entrance on {1}¦Instala vigilando la entrada del tercer edificio de la depuradora de {1}: {0}¦Установить с видом на вход здания очистных (3) на локации {1}: {0}
+Install a {0}¦Instala: {0}¦Установить: {0}
+Install the {0} at the computer to download the files¦Instala en el ordenador para descargar los archivos: {0}¦Установить на компьютер для загрузки файлов: {0}
+Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard¦Pasa los archivos de la memoria de A.P. a una tarjeta de TerraGroup¦Записать файлы с флешки А.П. на ключ-карту TerraGroup
+Interrogate {0}¦Interroga a {0}¦Допросить: {0}
+Investigate A.P.'s apartment¦Investiga el piso de A.P.¦Осмотреть квартиру А.П.
+Investigate ARRS Station #-# KORD thoroughly¦Investiga a fondo la estación ARRS #-# KORD¦Тщательно осмотреть станцию АРРС #-# «Корд»
+Investigate Kozlov's room¦Investiga la habitación de Kozlov¦Осмотреть комнату Козлова
+Investigate Povodyr's torture room¦Investiga la sala de torturas de Povodyr¦Осмотреть пыточную Поводыря
+Investigate the # lab staff bodies¦Examina los # cuerpos del personal del laboratorio¦Осмотреть # тел сотрудников лаборатории
+Investigate the BEAR camp east of the Ultra mall on {0}¦Investiga el campamento BEAR al este del centro comercial Ultra en {0}¦Осмотреть лагерь BEAR к востоку от ТЦ «Ультра» на локации {0}
+Investigate the BEAR camp on {0}¦Investiga el campamento BEAR en {0}¦Осмотреть лагерь BEAR на локации {0}
+Investigate the BEAR squad regroup spot at Item #¦Investiga el punto de reagrupamiento del grupo BEAR en el Objeto #¦Осмотреть место сбора отряда BEAR на Объекте #
+Investigate the Rus Post office¦Investiga la oficina de Rus Post¦Осмотреть отделение «Рус Пост»
+Investigate the apartment¦Investiga el piso¦Осмотреть квартиру
+Investigate the area around the Sordi communications tower¦Investiga los alrededores de la torre de comunicaciones Sordi¦Осмотреть окрестности вышки связи Sordi
+Investigate the command bunker on {0}¦Investiga el búnker de mando en {0}¦Осмотреть командный бункер на локации {0}
+Investigate the cultists' house marked with the Eye of the World¦Investiga la casa de los sectarios marcada con el Ojo del Mundo¦Осмотреть дом сектантов с отметкой Ока Мира
+Investigate the entrance of Anastasia's building¦Investiga el portal de Anastasia¦Осмотреть подъезд Анастасии
+Investigate the first guard barracks on {0}¦Investiga el primer barracón de guardia en {0}¦Осмотреть первую караулку на локации {0}
+Investigate the hydroelectric power station on {0}¦Investiga la central hidroeléctrica en {0}¦Осмотреть ГЭС на локации {0}
+Investigate the place where Povodyr held his prisoners¦Investiga el lugar donde Povodyr tenía a sus prisioneros¦Осмотреть место, где Поводырь держал пленников
+Investigate the ransacked cultist room in the chalet¦Investiga la habitación saqueada de los sectarios en el chalet¦Осмотреть разграбленную комнату сектантов в шале
+Investigate the second floor of the weather station building on {0}¦Investiga la segunda planta de la estación meteorológica en {0}¦Осмотреть второй этаж метеостанции на локации {0}
+Investigate the second guard barracks on {0}¦Investiga el segundo barracón de guardia en {0}¦Осмотреть вторую караулку на локации {0}
+Investigate the shack next to the sordi tower on {0}¦Investiga la caseta junto a la torre Sordi en {0}¦Осмотреть будку у вышки Sordi на локации {0}
+Investigate the stash with new Arena rewards on {0}¦Investiga el alijo con las nuevas recompensas de Arena en {0}¦Осмотреть тайник с новыми наградами Арены на локации {0}
+Investigate the victim's apartment¦Investiga el piso de la víctima¦Осмотреть квартиру жертвы
+Investigate the {0} transit area on {1}¦Investiga la zona del tránsito a {0} en {1}¦Осмотреть зону перехода {0} на локации {1}
+Investigate {0}¦Investiga: {0}¦Осмотреть: {0}
+Keep the fragment of Item # for yourself or hand it over to {0}¦Quédate el fragmento del Objeto # o entrégaselo a {0}¦Оставить фрагмент Объекта # себе или передать {0d}
+Keep the reputation with {0} above #¦Mantén la reputación con {0} por encima de #¦Сохранить репутацию ({0}) выше #
+Keep the {0} for yourself or hand it over to {1}¦Quédate {0} o entrégaselo a {1}¦Оставить себе или передать: {0} ({1})
+Kill # PMC operators while being blinded by flashbang grenade¦Mata a # operadores PMC estando cegado por una granada aturdidora¦Убить # бойцов ЧВК, будучи ослеплённым светошумовой гранатой
+Launch a red signal flare at the abandoned mountain lake cabin on {0}¦Lanza una bengala roja en la cabaña abandonada del lago de montaña en {0}¦Запустить красную ракету у заброшенного домика на горном озере на локации {0}
+Launch a signal flare at the roof of the radar station on {0}¦Lanza una bengala en el tejado de la estación de radar en {0}¦Запустить сигнальную ракету на крыше радиолокационной станции на локации {0}
+Launch a signal flare at the weather station¦Lanza una bengala en la estación meteorológica¦Запустить сигнальную ракету у метеостанции
+Launch a yellow signal flare at the tram that collapsed into the sewers on {0} (In one raid)¦Lanza una bengala amarilla en el tranvía hundido en las alcantarillas de {0} (en una sola raid)¦Запустить жёлтую ракету у провалившегося в канализацию трамвая на локации {0} (за один рейд)
+Launch a yellow signal flare at the {0} transit on {1}¦Lanza una bengala amarilla en el tránsito a {0} de {1}¦Запустить жёлтую ракету у перехода {0} на локации {1}
+Launch a yellow signal flare in front of ULTRA's main entrance on {0}¦Lanza una bengala amarilla frente a la entrada principal de ULTRA en {0}¦Запустить жёлтую ракету перед главным входом «Ультры» на локации {0}
+Launch a {0} in the appropriate spot¦Lanza en el sitio adecuado: {0}¦Запустить в подходящем месте: {0}
+Learn how to escape Tarkov¦Averigua cómo escapar de Tarkov¦Узнать, как выбраться из Таркова
+Learn more about Anastasia¦Averigua más sobre Anastasia¦Узнать больше об Анастасии
+Learn more about Strelets¦Averigua más sobre Strelets¦Узнать больше о Стрельце
+Learn more about Taran¦Averigua más sobre Taran¦Узнать больше о Таране
+Learn more about TerraGroup's activities¦Averigua más sobre las actividades de TerraGroup¦Узнать больше о деятельности TerraGroup
+Learn more about The Unheard's protocol¦Averigua más sobre el protocolo de The Unheard¦Узнать больше о протоколе Неслышимых
+Learn more about The Unheard¦Averigua más sobre The Unheard¦Узнать больше о Неслышимых
+Learn more about Voevoda¦Averigua más sobre Voevoda¦Узнать больше о Воеводе
+Learn more about the "fuel" mentioned in the note¦Averigua más sobre el «combustible» que menciona la nota¦Узнать больше о «топливе» из записки
+Learn more about the Bogatyr squad from the traders¦Pregunta a los comerciantes por el grupo Bogatyr¦Расспросить торговцев об отряде «Богатырь»
+Learn more about the Bogatyr squad's activities¦Averigua más sobre lo que hacía el grupo Bogatyr¦Узнать больше о действиях отряда «Богатырь»
+Learn more about the Bogatyr squad's members¦Averigua más sobre los miembros del grupo Bogatyr¦Узнать больше о бойцах отряда «Богатырь»
+Learn more about the cultist's victim from the torture room¦Averigua más sobre la víctima de la sala de torturas de los sectarios¦Узнать больше о жертве сектантов из пыточной
+Learn more about the hooded men/Learn more about the people leaving strange symbols in Tarkov¦Averigua más sobre los encapuchados y los símbolos extraños de Tarkov¦Узнать больше о людях в капюшонах и странных символах в Таркове
+Learn more about {0}'s accomplice¦Averigua más sobre el cómplice de {0}¦Узнать больше о сообщнике ({0})
+Learn more about {0}¦Averigua más sobre: {0}¦Узнать больше: {0}
+Leave the flight recorder in the specified spot¦Deja la caja negra en el lugar indicado¦Оставить самописец в указанном месте
+Light up the bonfire on any location¦Enciende la hoguera en cualquier mapa¦Разжечь костёр на любой локации
+Listen to the {0} from the office¦Escucha lo que encuentres en la oficina: {0}¦Прослушать из кабинета: {0}
+Locate A.P.'s room in the Health Resort¦Localiza la habitación de A.P. en el balneario¦Найти комнату А.П. в санатории
+Locate Anastasia's apartment¦Localiza el piso de Anastasia¦Найти квартиру Анастасии
+Locate Kozlov's hideout¦Localiza el escondite de Kozlov¦Найти тайник Козлова
+Locate Rzhevsky's service vehicle and obtain his personal belongings¦Localiza el vehículo de servicio de Rzhevsky y consigue sus pertenencias¦Найти служебную машину Ржевского и его личные вещи
+Locate Sanitar's letter on {0}¦Localiza la carta de Sanitar en {0}¦Найти письмо Санитара на локации {0}
+Locate a place connected to the Eye of the World¦Localiza un lugar relacionado con el Ojo del Mundo¦Найти место, связанное с Оком Мира
+Locate an alternative path to the bridge¦Localiza otro camino al puente¦Найти другой путь на мостик
+Locate and access Container # on {0} (In one raid)¦Localiza y abre el contenedor # en {0} (en una sola raid)¦Найти и открыть контейнер # на локации {0} (за один рейд)
+Locate and eliminate Glukhar # times¦Localiza y elimina a Glukhar # veces¦Найти и уничтожить Глухаря # раз
+Locate and eliminate Killa # times¦Localiza y elimina a Killa # veces¦Найти и уничтожить Киллу # раз
+Locate and eliminate Reshala # times¦Localiza y elimina a Reshala # veces¦Найти и уничтожить Решалу # раз
+Locate and eliminate Sanitar # times¦Localiza y elimina a Sanitar # veces¦Найти и уничтожить Санитара # раз
+Locate and eliminate Shturman # times¦Localiza y elimina a Shturman # veces¦Найти и уничтожить Штурмана # раз
+Locate and eliminate Tagilla # times¦Localiza y elimina a Tagilla # veces¦Найти и уничтожить Тагиллу # раз
+Locate and hand over # {0}¦Localiza y entrega # {0}¦Найти и сдать # {0}
+Locate and mark the first bunker with an MS# marker on {0}¦Localiza y marca con un MS# el primer búnker de {0}¦Найти первый бункер и отметить маяком MS# на локации {0}
+Locate and mark the first motorcycle with an {0} on {1}¦Localiza la primera moto de {1} y márcala con: {0}¦Найти первый мотоцикл на локации {1} и отметить: {0}
+Locate and mark the first spot from Skier's route with an {0}¦Localiza el primer punto de la ruta de Skier y márcalo con: {0}¦Найти первое место на маршруте Лыжника и отметить: {0}
+Locate and mark the fourth bunker with an MS# marker on {0}¦Localiza y marca con un MS# el cuarto búnker de {0}¦Найти четвёртый бункер и отметить маяком MS# на локации {0}
+Locate and mark the fourth spot from Skier's route with an {0}¦Localiza el cuarto punto de la ruta de Skier y márcalo con: {0}¦Найти четвёртое место на маршруте Лыжника и отметить: {0}
+Locate and mark the motorcycle with an {0} on {1}¦Localiza la moto de {1} y márcala con: {0}¦Найти мотоцикл на локации {1} и отметить: {0}
+Locate and mark the second bunker with an MS# marker on {0}¦Localiza y marca con un MS# el segundo búnker de {0}¦Найти второй бункер и отметить маяком MS# на локации {0}
+Locate and mark the second motorcycle with an {0} on {1}¦Localiza la segunda moto de {1} y márcala con: {0}¦Найти второй мотоцикл на локации {1} и отметить: {0}
+Locate and mark the second spot from Skier's route with an {0}¦Localiza el segundo punto de la ruta de Skier y márcalo con: {0}¦Найти второе место на маршруте Лыжника и отметить: {0}
+Locate and mark the third bunker with an MS# marker on {0}¦Localiza y marca con un MS# el tercer búnker de {0}¦Найти третий бункер и отметить маяком MS# на локации {0}
+Locate and mark the third spot from Skier's route with an {0}¦Localiza el tercer punto de la ruta de Skier y márcalo con: {0}¦Найти третье место на маршруте Лыжника и отметить: {0}
+Locate and neutralize a Cultist priest¦Localiza y elimina a un sacerdote sectario¦Найти и уничтожить жреца сектантов
+Locate and neutralize any Boss with a headshot¦Localiza y elimina a cualquier jefe con un disparo a la cabeza¦Найти и уничтожить любого босса выстрелом в голову
+Locate and neutralize infected Tagilla¦Localiza y elimina a Tagilla infectado¦Найти и уничтожить заражённого Тагиллу
+Locate and neutralize the Ghost¦Localiza y elimina al Fantasma¦Найти и уничтожить Призрака
+Locate and neutralize the Harbinger¦Localiza y elimina al Heraldo¦Найти и уничтожить Предвестника
+Locate and neutralize the Oni¦Localiza y elimina al Oni¦Найти и уничтожить Они
+Locate and obtain Kozlov's evidence¦Consigue las pruebas de Kozlov¦Добыть улики Козлова
+Locate and obtain Moreman's phone¦Consigue el teléfono de Moreman¦Добыть телефон Моремана
+Locate and obtain Skier and Peacekeeper correspondence in the village on {0}¦Consigue la correspondencia de Skier y Peacekeeper en el pueblo de {0}¦Добыть переписку Лыжника и Миротворца в деревне на локации {0}
+Locate and obtain Skier's reports on {0}¦Consigue los informes de Skier en {0}¦Добыть отчёты Лыжника на локации {0}
+Locate and obtain The Unheard's laptop at the smugglers' base on {0}¦Consigue el portátil de The Unheard en la base de los contrabandistas de {0}¦Добыть ноутбук Неслышимых на базе контрабандистов на локации {0}
+Locate and obtain The Unheard's laptop on {0}¦Consigue el portátil de The Unheard en {0}¦Добыть ноутбук Неслышимых на локации {0}
+Locate and obtain The Unheard's phone on {0}¦Consigue el teléfono de The Unheard en {0}¦Добыть телефон Неслышимых на локации {0}
+Locate and obtain a clue about where the documents might be¦Consigue una pista de dónde pueden estar los documentos¦Добыть зацепку о том, где могут быть документы
+Locate and obtain a dogtag of one of the Bogatyrs¦Consigue la chapa de uno de los Bogatyr¦Добыть жетон одного из «Богатырей»
+Locate and obtain a keepsake of one of the Bogatyrs¦Consigue un recuerdo de uno de los Bogatyr¦Добыть памятную вещь одного из «Богатырей»
+Locate and obtain a personal item of one of the Bogatyrs¦Consigue un objeto personal de uno de los Bogatyr¦Добыть личную вещь одного из «Богатырей»
+Locate and obtain a tunnel map providing direct access to the bunker¦Consigue un mapa de túneles con acceso directo al búnker¦Добыть карту туннелей с прямым доступом в бункер
+Locate and obtain anything that could help with the investigation at the Health Resort on {0}¦Consigue en el balneario de {0} cualquier cosa que ayude a la investigación¦Добыть в санатории что-нибудь полезное для расследования на локации {0}
+Locate and obtain clock dial painting ## in {0}¦Consigue el cuadro del reloj n.º # en {0}¦Добыть картину с циферблатом № #: {0}
+Locate and obtain clock dial painting ## on {0}¦Consigue el cuadro del reloj n.º # en {0}¦Добыть картину с циферблатом № # на локации {0}
+Locate and obtain the BEAR operative's personnel file on {0}¦Consigue el expediente del operador BEAR en {0}¦Добыть личное дело бойца BEAR на локации {0}
+Locate and obtain the Bogatyr squad patch¦Consigue el parche del grupo Bogatyr¦Добыть нашивку отряда «Богатырь»
+Locate and obtain the Case with dangerous cargo¦Consigue el maletín con carga peligrosa¦Добыть кейс с опасным грузом
+Locate and obtain the Rostekhnadzor report on the facility beneath the mountain¦Consigue el informe de Rostekhnadzor sobre las instalaciones bajo la montaña¦Добыть отчёт Ростехнадзора об объекте под горой
+Locate and obtain the TG-y blood sample from the experiment room in {0}¦Consigue la muestra de sangre TG-y de la sala de experimentos de {0}¦Добыть образец крови TG-y из экспериментальной: {0}
+Locate and obtain the TG-y blood sample from the second floor laboratory block in {0}¦Consigue la muestra de sangre TG-y del bloque de laboratorios de la segunda planta de {0}¦Добыть образец крови TG-y из лабораторного блока на втором этаже: {0}
+Locate and obtain the UNTAR mobile unit's intelligence reports on {0}¦Consigue los informes de inteligencia de la unidad móvil de UNTAR en {0}¦Добыть разведданные мобильной группы UNTAR на локации {0}
+Locate and obtain the Wi-Fi Camera from the Ural truck near the hydroelectric power station on {0}¦Consigue la cámara Wi-Fi del camión Ural junto a la central hidroeléctrica de {0}¦Добыть Wi-Fi-камеру из «Урала» у ГЭС на локации {0}
+Locate and obtain the Wi-Fi Camera from the cargo truck cabin near Mira Ave on {0}¦Consigue la cámara Wi-Fi de la cabina del camión junto a la avenida Mira de {0}¦Добыть Wi-Fi-камеру из кабины грузовика у проспекта Мира на локации {0}
+Locate and obtain the Wi-Fi Camera from the excavator at the stream near the smugglers' base on {0}¦Consigue la cámara Wi-Fi de la excavadora del arroyo junto a la base de los contrabandistas de {0}¦Добыть Wi-Fi-камеру из экскаватора у ручья возле базы контрабандистов на локации {0}
+Locate and obtain the Wi-Fi Camera from yellow bus in the underground tunnel on {0}¦Consigue la cámara Wi-Fi del autobús amarillo del túnel subterráneo de {0}¦Добыть Wi-Fi-камеру из жёлтого автобуса в подземном туннеле на локации {0}
+Locate and obtain the case with military equipment¦Consigue el maletín con equipo militar¦Добыть кейс с военным снаряжением
+Locate and obtain the case with new Arena reward templates on {0}¦Consigue el maletín con las nuevas plantillas de recompensas de Arena en {0}¦Добыть кейс с новыми образцами наград Арены на локации {0}
+Locate and obtain the cryptographic processors on the {0}¦Consigue los procesadores criptográficos en {0}¦Добыть криптографические процессоры: {0}
+Locate and obtain the cure¦Consigue la cura¦Добыть лекарство
+Locate and obtain the decommissioned stimulants on {0} or {1}¦Consigue los estimulantes retirados en {0} o {1}¦Добыть списанные стимуляторы на локации {0} или {1}
+Locate and obtain the diary inside the room¦Consigue el diario dentro de la sala¦Добыть дневник в комнате
+Locate and obtain the documents from Sanitar's room in {0}¦Consigue los documentos de la habitación de Sanitar en {0}¦Добыть документы из комнаты Санитара: {0}
+Locate and obtain the documents on the Blue Ice fuel catalyst research¦Consigue los documentos sobre el catalizador Blue Ice¦Добыть документы об исследовании катализатора «Голубой лёд»
+Locate and obtain the hard drive inside the cottage hideout on {0}¦Consigue el disco duro del escondite de la casa de {0}¦Добыть жёсткий диск в убежище в коттедже на локации {0}
+Locate and obtain the infected blood sample in {0}¦Consigue la muestra de sangre infectada en {0}¦Добыть образец заражённой крови на локации {0}
+Locate and obtain the internal TerraGroup data on the facility¦Consigue los datos internos de TerraGroup sobre las instalaciones¦Добыть внутренние данные TerraGroup об объекте
+Locate and obtain the key mentioned in the {0}¦Consigue la llave que menciona: {0}¦Добыть ключ, упомянутый здесь: {0}
+Locate and obtain the laptop from Fence's stash on {0}¦Consigue el portátil del alijo de Fence en {0}¦Добыть ноутбук из тайника Скупщика на локации {0}
+Locate and obtain the new charity recruiters' notes¦Consigue las notas de los nuevos reclutadores benéficos¦Добыть записи новых вербовщиков-благотворителей
+Locate and obtain the server RAM modules on the {0}¦Consigue los módulos de RAM de servidor en {0}¦Добыть модули серверной памяти: {0}
+Locate and obtain the squad commander's recorder¦Consigue la grabadora del jefe del grupo¦Добыть диктофон командира отряда
+Locate and obtain the true vaccine in Sanitar's office on {0}¦Consigue la vacuna verdadera en el despacho de Sanitar en {0}¦Добыть настоящую вакцину в кабинете Санитара на локации {0}
+Locate and obtain the vaccine shipment at the water treatment plant on {0}¦Consigue el cargamento de vacunas en la depuradora de {0}¦Добыть партию вакцины на очистных на локации {0}
+Locate and obtain the vaccine vial in {0}¦Consigue el vial de vacuna en {0}¦Добыть ампулу вакцины: {0}
+Locate and obtain the virus sample in {0}¦Consigue la muestra del virus en {0}¦Добыть образец вируса: {0}
+Locate and obtain the {0} with access to compartment C-#¦Consigue {0} con acceso al compartimento C-#¦Добыть: {0} с доступом в отсек C-#
+Locate and obtain {0} friend's diary¦Consigue el diario del amigo de {0}¦Добыть дневник друга ({0})
+Locate and shoot down all the # toy ducks on {0}¦Localiza y abate los # patos de juguete de {0}¦Найти и сбить всех # игрушечных уток на локации {0}
+Locate and visit the Christmas tree on {0}¦Localiza y visita el árbol de Navidad de {0}¦Найти и посетить ёлку на локации {0}
+Locate any information on Ref's plan in the EMERCOM camp on {0}¦Busca datos del plan de Ref en el campamento EMERCOM de {0}¦Найти сведения о плане Рефа в лагере МЧС на локации {0}
+Locate courier Pasha¦Localiza al mensajero Pasha¦Найти курьера Пашу
+Locate the Carousel outpost¦Localiza el puesto Carousel¦Найти пост «Карусель»
+Locate the Gnezdo outpost¦Localiza el puesto Gnezdo¦Найти пост «Гнездо»
+Locate the Ryabina outpost¦Localiza el puesto Ryabina¦Найти пост «Рябина»
+Locate the SSD with delivery routes on {0}¦Localiza el SSD con las rutas de reparto en {0}¦Найти SSD с маршрутами доставки на локации {0}
+Locate the ambush spot¦Localiza el lugar de la emboscada¦Найти место засады
+Locate the area where the documents are stashed¦Localiza la zona donde están escondidos los documentos¦Найти место, где спрятаны документы
+Locate the armory with the confiscated equipment¦Localiza la armería con el equipo confiscado¦Найти оружейную с изъятым снаряжением
+Locate the camp of Prapor's people on {0}¦Localiza el campamento de la gente de Prapor en {0}¦Найти лагерь людей Прапора на локации {0}
+Locate the dead scientist in a hazmat suit on Infected Lab or Infected Factory¦Localiza al científico muerto con traje de protección en Infected Lab o Infected Factory¦Найти мёртвого учёного в костюме химзащиты в заражённой Лаборатории или на Заводе
+Locate the effigy of Morana on any location¦Localiza la efigie de Morana en cualquier mapa¦Найти чучело Мораны на любой локации
+Locate the eighth forklift on {0}¦Localiza la carretilla elevadora n.º 8 en {0}¦Найти погрузчик № 8 на локации {0}
+Locate the eleventh forklift on {0}¦Localiza la carretilla elevadora n.º 11 en {0}¦Найти погрузчик № 11 на локации {0}
+Locate the emergency access code in {0}¦Localiza el código de emergencia en {0}¦Найти аварийный код доступа: {0}
+Locate the entrance to the bridge¦Localiza la entrada al puente¦Найти вход на мостик
+Locate the entrance to the port Terminal¦Localiza la entrada a la Terminal del puerto¦Найти вход в портовый Терминал
+Locate the entrance to the {0} beneath the Health Resort¦Localiza la entrada a {0} bajo el balneario¦Найти вход под санаторием: {0}
+Locate the entrance to the {0} on {1}¦Localiza la entrada a {0} en {1}¦Найти вход: {0} на локации {1}
+Locate the equipment under the cellular tower on {0}¦Localiza el equipo bajo la torre de telefonía en {0}¦Найти оборудование под вышкой связи на локации {0}
+Locate the escape path through the drainage system in {0}¦Localiza la huida por el sistema de drenaje de {0}¦Найти путь отхода через дренаж: {0}
+Locate the exit leading to the Terminal loading zone¦Localiza la salida a la zona de carga de la Terminal¦Найти выход в зону погрузки Терминала
+Locate the exit leading to the pier¦Localiza la salida hacia el muelle¦Найти выход к пирсу
+Locate the fallen plane¦Localiza el avión caído¦Найти упавший самолёт
+Locate the fifth forklift on {0}¦Localiza la carretilla elevadora n.º 5 en {0}¦Найти погрузчик № 5 на локации {0}
+Locate the first forklift on {0}¦Localiza la carretilla elevadora n.º 1 en {0}¦Найти погрузчик № 1 на локации {0}
+Locate the fourth forklift on {0}¦Localiza la carretilla elevadora n.º 4 en {0}¦Найти погрузчик № 4 на локации {0}
+Locate the hidden TerraGroup saferoom on {0} (In one raid)¦Localiza la sala segura oculta de TerraGroup en {0} (en una sola raid)¦Найти скрытое убежище TerraGroup на локации {0} (за один рейд)
+Locate the hidden keycard panel in the Burger Spot bathroom on {0} (In one raid)¦Localiza el panel de tarjetas oculto en el baño de Burger Spot en {0} (en una sola raid)¦Найти скрытую панель для карты в туалете Burger Spot на локации {0} (за один рейд)
+Locate the hideout at the cottages on {0}¦Localiza el escondite de las casas de {0}¦Найти убежище в коттеджах на локации {0}
+Locate the ninth forklift on {0}¦Localiza la carretilla elevadora n.º 9 en {0}¦Найти погрузчик № 9 на локации {0}
+Locate the place marked with the Eye of the World on {0}¦Localiza el lugar marcado con el Ojo del Mundo en {0}¦Найти место с отметкой Ока Мира на локации {0}
+Locate the place mentioned in the cipher¦Localiza el lugar que indica la clave¦Найти место, указанное в шифре
+Locate the place of Rogues' meeting spot on {0}¦Localiza el punto de reunión de los Rogues en {0}¦Найти место встречи Отступников на локации {0}
+Locate the poisoned area on {0}¦Localiza la zona envenenada de {0}¦Найти отравленную зону на локации {0}
+Locate the position of Ref's mercenaries on {0}¦Localiza la posición de los mercenarios de Ref en {0}¦Найти позицию наёмников Рефа на локации {0}
+Locate the required computer at TerraGroup's Cardinal office on {0}¦Localiza el ordenador en las oficinas Cardinal de TerraGroup en {0}¦Найти нужный компьютер в офисе TerraGroup в «Кардинале» на локации {0}
+Locate the second forklift on {0}¦Localiza la carretilla elevadora n.º 2 en {0}¦Найти погрузчик № 2 на локации {0}
+Locate the seventh forklift on {0}¦Localiza la carretilla elevadora n.º 7 en {0}¦Найти погрузчик № 7 на локации {0}
+Locate the sixth forklift on {0}¦Localiza la carretilla elevadora n.º 6 en {0}¦Найти погрузчик № 6 на локации {0}
+Locate the smuggler's camp on {0}¦Localiza el campamento del contrabandista en {0}¦Найти лагерь контрабандиста на локации {0}
+Locate the source of rumors of the living dead in {0}¦Localiza el origen de los rumores sobre muertos vivientes en {0}¦Найти источник слухов о живых мертвецах: {0}
+Locate the source of the signal on {0}¦Localiza el origen de la señal en {0}¦Найти источник сигнала на локации {0}
+Locate the specified zone on {0}¦Localiza la zona indicada en {0}¦Найти указанную зону на локации {0}
+Locate the squad leader¦Localiza al jefe del grupo¦Найти командира отряда
+Locate the tenth forklift on {0}¦Localiza la carretilla elevadora n.º 10 en {0}¦Найти погрузчик № 10 на локации {0}
+Locate the testing area blueprint flash drive in {0}¦Localiza la memoria USB con los planos de la zona de pruebas en {0}¦Найти флешку с чертежом испытательной зоны: {0}
+Locate the third forklift on {0}¦Localiza la carretilla elevadora n.º 3 en {0}¦Найти погрузчик № 3 на локации {0}
+Locate the traces of the BEAR special squad¦Localiza el rastro del grupo especial de BEAR¦Найти следы спецотряда BEAR
+Locate the traces of the BEAR squad in {0}¦Localiza el rastro del grupo BEAR en {0}¦Найти следы отряда BEAR: {0}
+Locate the traces of the traitors¦Localiza el rastro de los traidores¦Найти следы предателей
+Locate the transit to {0} on {1}¦Localiza el tránsito a {0} en {1}¦Найти переход {0} на локации {1}
+Locate the twelfth forklift on {0}¦Localiza la carretilla elevadora n.º 12 en {0}¦Найти погрузчик № 12 на локации {0}
+Locate the way into the fuel depot¦Localiza la entrada al depósito de combustible¦Найти путь на топливный склад
+Locate {0}'s men who went missing on {1}¦Localiza a los hombres de {0} desaparecidos en {1}¦Найти пропавших людей ({0}) на локации {1}
+Mark the passage to {0} with an {1} in {2}¦Marca el paso a {0} en {2} con: {1}¦Отметить переход {0} на локации {2}: {1}
+Mark the passage to {0} with an {1} on {2}¦Marca el paso a {0} en {2} con: {1}¦Отметить переход {0} на локации {2}: {1}
+Mark the stash with new Arena rewards with # {0}s¦Marca el alijo con las nuevas recompensas de Arena con # {0}¦Отметить тайник с новыми наградами Арены: # {0}
+Modify an M#A# to comply with the given specifications¦Modifica un M#A# según lo que piden¦Модифицировать M#A# по заданным требованиям
+Modify an {0} to comply with the given specifications¦Modifica según lo que piden: {0}¦Модифицировать по заданным требованиям: {0}
+Negotiate with Mr. Kerman¦Negocia con Mr. Kerman¦Договориться с мистером Керманом
+Observe a boss meeting and extract from location with "Survived" status"¦Observa una reunión de jefes y sal del mapa con el estado «Superviviente»¦Понаблюдать за встречей боссов и выйти со статусом «Выжил»
+Obtain # PMC {0}¦Consigue # {0} de PMC¦Добыть # {0} ЧВК
+Obtain # Radio transmitter body on {0}¦Consigue # carcasa de transmisor de radio en {0}¦Добыть # корпус радиопередатчика на локации {0}
+Obtain # new {0}¦Consigue # unidad nueva: {0}¦Добыть # новый экземпляр: {0}
+Obtain # weapon and armor repair kits with full durability¦Consigue # kits de reparación de armas y blindajes sin gastar¦Добыть # целых ремнаборов для оружия и брони
+Obtain # {0}s to pay for Elektronik's services¦Consigue # {0} para pagar a Elektronik¦Добыть # {0} для оплаты услуг Электроника
+Obtain A.P.'s data storage device¦Consigue el dispositivo de datos de A.P.¦Добыть накопитель данных А.П.
+Obtain A.P.'s personal belongings¦Consigue las pertenencias de A.P.¦Добыть личные вещи А.П.
+Obtain Bitcoin Farm level #¦Granja de bitcoins a nivel #¦Биткоин-ферма, уровень #
+Obtain Intelligence Center level #¦Centro de inteligencia a nivel #¦Разведцентр, уровень #
+Obtain Reagent Alpha from the laboratory testing area in {0}¦Consigue el reactivo Alfa de la zona de pruebas del laboratorio de {0}¦Добыть реагент «Альфа» из испытательной зоны лаборатории: {0}
+Obtain Reagent Beta from the laboratory zone in {0}¦Consigue el reactivo Beta de la zona de laboratorios de {0}¦Добыть реагент «Бета» из лабораторной зоны: {0}
+Obtain Reagent Omega from the testing area in {0}¦Consigue el reactivo Omega de la zona de pruebas de {0}¦Добыть реагент «Омега» из испытательной зоны: {0}
+Obtain Solar Power level #¦Energía solar a nivel #¦Солнечная батарея, уровень #
+Obtain a {0} or access codes to enter the {1}¦Consigue {0} o códigos de acceso para entrar en {1}¦Добыть {0} или коды доступа: {1}
+Obtain an RFID card encryption device¦Consigue un codificador de tarjetas RFID¦Добыть устройство кодирования RFID-карт
+Obtain and hand over # locked smugglers' weapon cases¦Consigue y entrega # cajas de armas cerradas de los contrabandistas¦Добыть и сдать # запертых оружейных кейса контрабандистов
+Obtain and hand over the case with military equipment¦Consigue y entrega el maletín con equipo militar¦Добыть и сдать кейс с военным снаряжением
+Obtain and hand over the {0} to the locked case¦Consigue y entrega para el maletín cerrado: {0}¦Добыть и сдать к закрытому кейсу: {0}
+Obtain and read the {0} that the cultists planted with Igor¦Consigue y lee lo que los sectarios dejaron a Igor: {0}¦Добыть и прочитать то, что сектанты подбросили Игорю: {0}
+Obtain any # military or advanced electronics¦Consigue # piezas cualesquiera de electrónica militar o avanzada¦Добыть # любых единиц военной или сложной электроники
+Obtain any clues in the area¦Consigue pistas en la zona¦Добыть улики в этом районе
+Obtain any information on the diary from the Scavs¦Consigue de los Scavs cualquier dato sobre el diario¦Добыть у Диких любые сведения о дневнике
+Obtain class #+ ballistic plates for the {0}¦Consigue placas balísticas de clase # o más para {0}¦Добыть бронепластины класса # и выше: {0}
+Obtain courier Pasha's belongings¦Consigue las pertenencias del mensajero Pasha¦Добыть вещи курьера Паши
+Obtain more information about the Bogatyr squad¦Consigue más información sobre el grupo Bogatyr¦Добыть больше сведений об отряде «Богатырь»
+Obtain more information about the Eye of the World¦Consigue más información sobre el Ojo del Mundo¦Добыть больше сведений об Оке Мира
+Obtain respirators for the {0}¦Consigue respiradores para {0}¦Добыть респираторы: {0}
+Obtain the "Ticket"¦Consigue el «Billete»¦Добыть «Билет»
+Obtain the Experimental signal jammer¦Consigue el inhibidor de señal experimental¦Добыть экспериментальный глушитель сигнала
+Obtain the Frostbite status effect¦Sufre el efecto de congelación¦Получить эффект обморожения
+Obtain the Laboratory master pass¦Consigue el pase maestro del laboratorio¦Добыть мастер-пропуск лаборатории
+Obtain the RDA-# experimental CS gas grenade¦Consigue la granada de gas CS experimental RDA-#¦Добыть экспериментальную газовую гранату RDA-#
+Obtain the V# Flash Drive on {0}¦Consigue la memoria USB V# en {0}¦Добыть флешку V# на локации {0}
+Obtain the amulet from the first marked room on {0}¦Consigue el amuleto de la primera habitación marcada en {0}¦Добыть амулет из первой меченой комнаты на локации {0}
+Obtain the amulet from the marked room on {0}¦Consigue el amuleto de la habitación marcada en {0}¦Добыть амулет из меченой комнаты на локации {0}
+Obtain the amulet from the second marked room on {0}¦Consigue el amuleto de la segunda habitación marcada en {0}¦Добыть амулет из второй меченой комнаты на локации {0}
+Obtain the amulet from the third marked room on {0}¦Consigue el amuleto de la tercera habitación marcada en {0}¦Добыть амулет из третьей меченой комнаты на локации {0}
+Obtain the blood sample on Infected Lab or Infected Factory¦Consigue la muestra de sangre en Infected Lab o Infected Factory¦Добыть образец крови в заражённой Лаборатории или на Заводе
+Obtain the carbon fiber case from Container # on {0} (In one raid)¦Consigue el maletín de fibra de carbono del contenedor # en {0} (en una sola raid)¦Добыть карбоновый кейс из контейнера # на локации {0} (за один рейд)
+Obtain the diagram of the electrical panels¦Consigue el esquema de los cuadros eléctricos¦Добыть схему электрощитов
+Obtain the documents in the car dealership on {0}¦Consigue los documentos del concesionario en {0}¦Добыть документы в автосалоне на локации {0}
+Obtain the encrypted drive¦Consigue el disco cifrado¦Добыть зашифрованный диск
+Obtain the evidence of the smugglers' ties to Edward¦Consigue pruebas de los tratos de los contrabandistas con Edward¦Добыть доказательства связи контрабандистов с Эдвардом
+Obtain the first flash drive on {0}¦Consigue la primera memoria USB en {0}¦Добыть первую флешку на локации {0}
+Obtain the first part of the encoded intel on {0}¦Consigue la primera parte de la información cifrada en {0}¦Добыть первую часть зашифрованных данных на локации {0}
+Obtain the fourth flash drive on {0}¦Consigue la cuarta memoria USB en {0}¦Добыть четвёртую флешку на локации {0}
+Obtain the intel from Scourge¦Consigue la información de Scourge¦Добыть сведения у Scourge
+Obtain the item: Folder with TerraGroup Labs evidence (Developments)¦Consigue: carpeta con pruebas de TerraGroup Labs (desarrollos)¦Добыть: папка с уликами TerraGroup Labs (разработки)
+Obtain the item: Folder with TerraGroup Labs evidence (Reports)¦Consigue: carpeta con pruebas de TerraGroup Labs (informes)¦Добыть: папка с уликами TerraGroup Labs (отчёты)
+Obtain the item: Folder with TerraGroup evidence (Finances)¦Consigue: carpeta con pruebas de TerraGroup (finanzas)¦Добыть: папка с уликами TerraGroup (финансы)
+Obtain the item: Folder with TerraGroup evidence (Staff)¦Consigue: carpeta con pruebas de TerraGroup (personal)¦Добыть: папка с уликами TerraGroup (персонал)
+Obtain the mysterious laptop at the water treatment plant¦Consigue el portátil misterioso de la depuradora¦Добыть загадочный ноутбук на очистных
+Obtain the second flash drive on {0}¦Consigue la segunda memoria USB en {0}¦Добыть вторую флешку на локации {0}
+Obtain the second part of the encoded intel on {0}¦Consigue la segunda parte de la información cifrada en {0}¦Добыть вторую часть зашифрованных данных на локации {0}
+Obtain the special item to use the exfil¦Consigue el objeto especial para usar la salida¦Добыть особый предмет для выхода
+Obtain the testing area blueprint flash drive in {0}¦Consigue la memoria USB con los planos de la zona de pruebas en {0}¦Добыть флешку с чертежом испытательной зоны: {0}
+Obtain the third flash drive on {0}¦Consigue la tercera memoria USB en {0}¦Добыть третью флешку на локации {0}
+Obtain the topographic intel documents on {0}¦Consigue los documentos topográficos en {0}¦Добыть топографические документы на локации {0}
+Obtain the victim's first audio tape¦Consigue la primera cinta de la víctima¦Добыть первую аудиокассету жертвы
+Obtain the virus clue¦Consigue la pista sobre el virus¦Добыть улику о вирусе
+Obtain the {0} for the {1}¦Consigue {0} para {1}¦Добыть: {0} (для: {1})
+Obtain the {0} to the apartment¦Consigue {0} del piso¦Добыть: {0} от квартиры
+Obtain the {0} to the gate blocking the road to the pier¦Consigue {0} de la verja que corta el camino al muelle¦Добыть: {0} от ворот на дороге к пирсу
+Obtain the {0} to unlock the service passage¦Consigue {0} para abrir el pasillo de servicio¦Добыть: {0}, чтобы открыть служебный проход
+Open the scientist's body using {0}¦Abre el cuerpo del científico con: {0}¦Вскрыть тело учёного, используя: {0}
+Pass the security check¦Pasa el control de seguridad¦Пройти проверку безопасности
+Place #th or higher in BlastGang or TeamFight mode¦Queda entre los # primeros en BlastGang o TeamFight¦Занять место не ниже #-го в BlastGang или TeamFight
+Place #th or higher in CheckPoint mode¦Queda entre los # primeros en CheckPoint¦Занять место не ниже #-го в CheckPoint
+Place #th or higher in LastHero mode¦Queda entre los # primeros en LastHero¦Занять место не ниже #-го в LastHero
+Place a {0} at Kaban's office on the second floor of the car dealership on {1}¦Coloca en el despacho de Kaban, en la segunda planta del concesionario de {1}: {0}¦Установить в кабинете Кабана на втором этаже автосалона на локации {1}: {0}
+Place a {0} at the fenced area on the second floor of the car dealership on {1}¦Coloca en la zona vallada de la segunda planta del concesionario de {1}: {0}¦Установить в огороженной зоне на втором этаже автосалона на локации {1}: {0}
+Place a {0} to watch the sliding gate in the supply warehouse on {1}¦Coloca vigilando la puerta corredera del almacén de {1}: {0}¦Установить с видом на раздвижные ворота склада на локации {1}: {0}
+Plant a signal jammer in the central security monitoring room in {0}¦Coloca un inhibidor de señal en la sala central de vigilancia de {0}¦Установить глушитель сигнала в центральной комнате наблюдения: {0}
+Plant a signal jammer in the garage gate control room in {0}¦Coloca un inhibidor de señal en la sala de control de la puerta del garaje de {0}¦Установить глушитель сигнала в комнате управления воротами гаража: {0}
+Plant a signal jammer in the {0} in {1}¦Coloca un inhibidor de señal en {0} de {1}¦Установить глушитель сигнала: {0} ({1})
+Plant a {0} at the Health Resort east side fence breach on {1}¦Coloca en el hueco de la valla este del balneario de {1}: {0}¦Заложить у пролома в восточном заборе санатория на локации {1}: {0}
+Plant a {0} at the Health Resort north side fence breach on {1}¦Coloca en el hueco de la valla norte del balneario de {1}: {0}¦Заложить у пролома в северном заборе санатория на локации {1}: {0}
+Plant a {0} at the Health Resort west side fence breach on {1}¦Coloca en el hueco de la valla oeste del balneario de {1}: {0}¦Заложить у пролома в западном заборе санатория на локации {1}: {0}
+Plant a {0} at the waterside cottage on {1}¦Coloca en la casa junto al agua de {1}: {0}¦Заложить в коттедже у воды на локации {1}: {0}
+Plant a {0} at the weather station on {1}¦Coloca en la estación meteorológica de {1}: {0}¦Заложить на метеостанции на локации {1}: {0}
+Plant a {0} in Room # of the three-story dorm on {1}¦Coloca en la habitación # de la residencia de tres plantas de {1}: {0}¦Заложить в комнате # трёхэтажной общаги на локации {1}: {0}
+Plant a {0} in Room # of the two-story dorm on {1}¦Coloca en la habitación # de la residencia de dos plantas de {1}: {0}¦Заложить в комнате # двухэтажной общаги на локации {1}: {0}
+Plant a {0} in the Ural truck near the hydroelectric power station on {1}¦Coloca en el camión Ural junto a la central hidroeléctrica de {1}: {0}¦Заложить в «Урал» у ГЭС на локации {1}: {0}
+Plant a {0} in the beds in the upper hangar at the smugglers' camp on {1}¦Coloca en las camas del hangar superior del campamento de contrabandistas de {1}: {0}¦Заложить в кроватях верхнего ангара лагеря контрабандистов на локации {1}: {0}
+Plant a {0} in the cargo truck cabin near Mira Ave on {1}¦Coloca en la cabina del camión junto a la avenida Mira de {1}: {0}¦Заложить в кабину грузовика у проспекта Мира на локации {1}: {0}
+Plant a {0} in the excavator at the stream near the smugglers' base on {1}¦Coloca en la excavadora del arroyo junto a la base de los contrabandistas de {1}: {0}¦Заложить в экскаватор у ручья возле базы контрабандистов на локации {1}: {0}
+Plant a {0} in the tables in the bottom hangar at the smugglers' camp on {1}¦Coloca en las mesas del hangar inferior del campamento de contrabandistas de {1}: {0}¦Заложить на столах нижнего ангара лагеря контрабандистов на локации {1}: {0}
+Plant a {0} inside the Mi-# helicopter at the water treatment plant on {1}¦Coloca en el helicóptero Mi-# de la depuradora de {1}: {0}¦Заложить в вертолёт Ми-# на очистных на локации {1}: {0}
+Plant a {0} inside the abandoned USEC cottage on {1}¦Coloca en la casa abandonada de USEC de {1}: {0}¦Заложить в заброшенном коттедже USEC на локации {1}: {0}
+Plant a {0} inside the white shipping container at the EMERCOM camp on {1}¦Coloca en el contenedor blanco del campamento EMERCOM de {1}: {0}¦Заложить в белом контейнере лагеря МЧС на локации {1}: {0}
+Plant a {0} inside the yellow bus in the underground tunnel on {1}¦Coloca en el autobús amarillo del túnel subterráneo de {1}: {0}¦Заложить в жёлтый автобус в подземном туннеле на локации {1}: {0}
+Plant a {0} on the hill in front of the {1} island¦Coloca en la colina frente a la isla de {1}: {0}¦Заложить на холме перед островом на локации {1}: {0}
+Plant a {0} on the roof of the landing stage on {1}¦Coloca en el tejado del embarcadero de {1}: {0}¦Заложить на крыше причала на локации {1}: {0}
+Plant or deactivate the device # times in BlastGang mode¦Coloca o desactiva el dispositivo # veces en el modo BlastGang¦Установить или обезвредить устройство # раз в режиме BlastGang
+Plant the {0} in the server room in {1}¦Coloca en la sala de servidores de {1}: {0}¦Установить в серверной на локации {1}: {0}
+Plant {0} on the second floor of the car dealership near Kaban's office¦Coloca {0} en la segunda planta del concesionario, junto al despacho de Kaban¦Заложить {0} на втором этаже автосалона у кабинета Кабана
+Play # match in CheckChamber mode¦Juega # partida en el modo CheckChamber¦Сыграть # матч в режиме CheckChamber
+Play # matches in the Last Hero or LH: Revolvers game mode¦Juega # partidas en Last Hero o LH: Revolvers¦Сыграть # матчей в Last Hero или LH: Revolvers
+Play a game of Checkpoint¦Juega una partida de CheckPoint¦Сыграть матч в CheckPoint
+Play a game of LastHero¦Juega una partida de LastHero¦Сыграть матч в LastHero
+Play a game of SniperPoint¦Juega una partida de SniperPoint¦Сыграть матч в SniperPoint
+Play a game of TeamFight or BlastGang¦Juega una partida de TeamFight o BlastGang¦Сыграть матч в TeamFight или BlastGang
+Play a match as the new Wildcard class¦Juega una partida con la nueva clase Wildcard¦Сыграть матч за новый класс Wildcard
+Play a match in any game mode on Bay #¦Juega una partida en cualquier modo en Bay #¦Сыграть матч в любом режиме на Bay #
+Play a match in any game mode on Block¦Juega una partida en cualquier modo en Block¦Сыграть матч в любом режиме на Block
+Play a match in any game mode on Chop Shop¦Juega una partida en cualquier modo en Chop Shop¦Сыграть матч в любом режиме на Chop Shop
+Play a match in any game mode on Fort¦Juega una partida en cualquier modo en Fort¦Сыграть матч в любом режиме на Fort
+Play a match of CheckPoint: Bloodlust¦Juega una partida de CheckPoint: Bloodlust¦Сыграть матч в CheckPoint: Bloodlust
+Play a match on Base in LastHero mode¦Juega una partida en Base en el modo LastHero¦Сыграть матч на Base в режиме LastHero
+Play a match on Dorms in LastHero mode¦Juega una partida en Dorms en el modo LastHero¦Сыграть матч на Dorms в режиме LastHero
+Play a match on EMERCOM in LastHero mode¦Juega una partida en EMERCOM en el modo LastHero¦Сыграть матч на EMERCOM в режиме LastHero
+Purchase and equip a {0}¦Compra y equipa: {0}¦Купить и надеть: {0}
+Reach # reputation with {0}¦Llega a # de reputación con {0}¦Достичь репутации #: {0}
+Reach the Assault Rifles skill level #¦Habilidad «Fusiles de asalto» a nivel #¦Навык «Штурмовые винтовки», уровень #
+Reach the Light Machine Guns skill level #¦Habilidad «Ametralladoras ligeras» a nivel #¦Навык «Ручные пулемёты», уровень #
+Reach the Strength skill level #¦Habilidad «Fuerza» a nivel #¦Навык «Сила», уровень #
+Reach the Stress Resistance skill level #¦Habilidad «Resistencia al estrés» a nivel #¦Навык «Стрессоустойчивость», уровень #
+Reach the code-locked door¦Llega a la puerta con código¦Добраться до двери с кодовым замком
+Reach the damaged door on the roof of the engine room¦Llega a la puerta dañada del tejado de la sala de máquinas¦Добраться до повреждённой двери на крыше машинного отделения
+Reach the east wing of the Health Resort on {0}¦Llega al ala este del balneario en {0}¦Добраться до восточного крыла санатория на локации {0}
+Reach the engine room¦Llega a la sala de máquinas¦Добраться до машинного отделения
+Reach the evacuation area at the pier¦Llega a la zona de evacuación del muelle¦Добраться до зоны эвакуации на пирсе
+Reach the roof of the three-story dorm on {0}¦Sube al tejado de la residencia de tres plantas en {0}¦Подняться на крышу трёхэтажной общаги на локации {0}
+Reach the upper decks¦Llega a las cubiertas superiores¦Добраться до верхних палуб
+Reach the {0}¦Llega a: {0}¦Добраться: {0}
+Reach {0} in the Khorovod mode¦Llega a {0} en el modo Khorovod¦Достичь в режиме «Хоровод»: {0}
+Read S.I. Tretyakov's personnel file¦Lee el expediente de S.I. Tretyakov¦Прочитать личное дело С. И. Третьякова
+Read the data recovered from Fence's laptop¦Lee los datos recuperados del portátil de Fence¦Прочитать данные с ноутбука Скупщика
+Read the documents in {0}'s accomplice's apartment¦Lee los documentos del piso del cómplice de {0}¦Прочитать документы в квартире сообщника ({0})
+Read the instructions from the {0}¦Lee las instrucciones de: {0}¦Прочитать инструкцию: {0}
+Read the transcript of Rzhevsky's conversation¦Lee la transcripción de la conversación de Rzhevsky¦Прочитать расшифровку разговора Ржевского
+Read the {0} on Kozlov's door¦Lee en la puerta de Kozlov: {0}¦Прочитать на двери Козлова: {0}
+Read the {0}¦Lee: {0}¦Прочитать: {0}
+Recon the area around the Lighthouse¦Explora los alrededores del faro¦Разведать местность вокруг маяка
+Record the compiled data to a military flash drive¦Graba los datos recopilados en una memoria USB militar¦Записать собранные данные на военную флешку
+Reflash the {0}¦Reprograma: {0}¦Перепрошить: {0}
+Repair the Sordi tower¦Repara la torre Sordi¦Починить вышку Sordi
+Repair the equipment under the cellular tower on {0}¦Repara el equipo bajo la torre de telefonía en {0}¦Починить оборудование под вышкой связи на локации {0}
+Rescue the {0} captain¦Rescata al capitán de {0}¦Спасти капитана: {0}
+Restore Arshavin's keycard¦Restaura la tarjeta de acceso de Arshavin¦Восстановить ключ-карту Аршавина
+Restore power at the station¦Devuelve la luz a la estación¦Восстановить питание станции
+Restore the ARRS station to backup settings¦Devuelve la estación ARRS a la configuración de respaldo¦Вернуть станцию АРРС к резервным настройкам
+Retrieve more information about the ambush from Moreman's phone¦Saca más datos de la emboscada del teléfono de Moreman¦Извлечь сведения о засаде из телефона Моремана
+Retrieve the Secure container Alpha-#¦Recupera el contenedor seguro Alpha-#¦Вернуть защищённый контейнер Альфа-#
+Retrieve the data from the hard drive in Rzhevsky's car¦Recupera los datos del disco duro del coche de Rzhevsky¦Извлечь данные с жёсткого диска в машине Ржевского
+Retrieve the flash drive from one of the G-Wagon SUVs¦Recupera la memoria USB de uno de los todoterrenos G-Wagon¦Забрать флешку из одного из G-Wagon
+Retrieve the plane's flight recorder¦Recupera la caja negra del avión¦Забрать бортовой самописец
+Retrieve the {0}¦Recupera: {0}¦Забрать: {0}
+Return to the Hideout¦Vuelve al Refugio¦Вернуться в убежище
+Score # points by holding an objective in SniperPoint game mode¦Consigue # puntos manteniendo un objetivo en el modo SniperPoint¦Набрать # очков, удерживая точку в режиме SniperPoint
+Score a melee kill on Tagilla¦Mata a Tagilla cuerpo a cuerpo¦Убить Тагиллу холодным оружием
+Scout the Rogues' checkpoint with the guard tower in the southwestern part of the water treatment plant on {0}¦Explora el control de los Rogues con torre, al suroeste de la depuradora de {0}¦Разведать блокпост Отступников с вышкой в юго-западной части очистных на локации {0}
+Scout the Rogues' position near the BRDM car in the northern part of the water treatment plant on {0}¦Explora la posición de los Rogues junto al BRDM, al norte de la depuradora de {0}¦Разведать позицию Отступников у БРДМ в северной части очистных на локации {0}
+Scout the Scav checkpoints on {0}, {1} or {2}¦Explora los controles de Scavs de {0}, {1} o {2}¦Разведать блокпосты Диких на локации {0}, {1} или {2}
+Scout the UN checkpoint at the main road on {0}¦Explora el control de la ONU en la carretera principal de {0}¦Разведать блокпост ООН на главной дороге на локации {0}
+Scout the command bunker offices on {0}¦Explora las oficinas del búnker de mando en {0}¦Разведать кабинеты командного бункера на локации {0}
+Scout the educational building offices on {0}¦Explora los despachos del edificio de instrucción en {0}¦Разведать кабинеты учебного корпуса на локации {0}
+Scout the intersection at the village on {0}¦Explora el cruce del pueblo en {0}¦Разведать перекрёсток в деревне на локации {0}
+Scout the medical building commander's office on {0}¦Explora el despacho del comandante del edificio médico en {0}¦Разведать кабинет начальника медкорпуса на локации {0}
+Scout the parking between the two main buildings at the water treatment plant on {0}¦Explora el aparcamiento entre los dos edificios principales de la depuradora en {0}¦Разведать парковку между двумя главными зданиями очистных на локации {0}
+Scout the water treatment plant territory from the roof of any of the plant buildings on {0}¦Explora la depuradora desde el tejado de cualquiera de sus edificios en {0}¦Разведать территорию очистных с крыши любого из зданий на локации {0}
+Search for any mention of A.P. in {0}¦Busca cualquier mención de A.P. en {0}¦Найти упоминания А.П.: {0}
+Search the Gnezdo outpost¦Registra el puesto Gnezdo¦Обыскать пост «Гнездо»
+Search the ambush spot¦Registra el lugar de la emboscada¦Обыскать место засады
+Search the area near the workstation in {0}¦Registra la zona junto al puesto de trabajo de: {0}¦Обыскать место у рабочего стола: {0}
+Search the laboratory checkpoint on End of the Line¦Registra el control de acceso del laboratorio en End of the Line¦Обыскать КПП лаборатории на End of the Line
+Search the laboratory lobby on End of the Line¦Registra el vestíbulo del laboratorio en End of the Line¦Обыскать вестибюль лаборатории на End of the Line
+Search the laboratory operating room on End of the Line¦Registra el quirófano del laboratorio en End of the Line¦Обыскать операционную лаборатории на End of the Line
+Search the server room in {0}¦Registra la sala de servidores de {0}¦Обыскать серверную: {0}
+Search the servers in {0}¦Registra los servidores de: {0}¦Обыскать серверы: {0}
+Search the shelves in {0}¦Registra las estanterías de: {0}¦Обыскать полки: {0}
+Search the top management offices in {0}¦Registra los despachos de dirección de {0}¦Обыскать кабинеты руководства: {0}
+Sell # barter items to {0}¦Vende # objetos de intercambio a {0}¦Продать {0d} # предметов для обмена
+Sell any # weapons to {0}¦Vende # armas cualesquiera a {0}¦Продать {0d} # любых единиц оружия
+Send a signal with a flare from the top of the small lighthouse on the coast to the ship waiting in the bay (in one raid)¦Haz una señal con una bengala desde el faro pequeño de la costa al barco de la bahía (en una sola raid)¦Подать сигнал ракетой с малого маяка на берегу кораблю в бухте (за один рейд)
+Set up the {0} at a high elevation overlooking the lighthouse on {1}¦Instala en un punto alto con vistas al faro de {1}: {0}¦Установить на возвышенности с видом на маяк на локации {1}: {0}
+Set up the {0} inside the MI-# helicopter at the water treatment plant on {1}¦Instala en el helicóptero MI-# de la depuradora de {1}: {0}¦Установить в вертолёте Ми-# на очистных на локации {1}: {0}
+Set up the {0} inside the abandoned USEC cottage on {1}¦Instala en la casa abandonada de USEC de {1}: {0}¦Установить в заброшенном коттедже USEC на локации {1}: {0}
+Set up the {0} on the roof of the sunken building at the shore on {1}¦Instala en el tejado del edificio hundido de la orilla de {1}: {0}¦Установить на крыше затонувшего здания у берега на локации {1}: {0}
+Share your feedback with the {0}¦Dale tu opinión a {0}¦Поделиться отзывом: {0}
+Shoot a yellow signal flare from the dorms courtyard on {0}¦Lanza una bengala amarilla desde el patio de las residencias en {0}¦Запустить жёлтую ракету во дворе общаг на локации {0}
+Stash # #L# magazines in the specified spot on {0}¦Esconde # cargadores #L# en el lugar indicado de {0}¦Спрятать # магазинов 6Л# в указанном месте на локации {0}
+Stash # class # ballistic plates on the roof of the specified repair workshop on {0}¦Esconde # placas balísticas de clase # en el tejado del taller indicado de {0}¦Спрятать # бронепластины класса # на крыше указанной мастерской на локации {0}
+Stash # painted CQCM masks in the specified spot on {0}¦Esconde # máscaras CQCM pintadas en el lugar indicado de {0}¦Спрятать # раскрашенных масок CQCM в указанном месте на локации {0}
+Stash # {0} at Prapor's new camp on {1}¦Esconde # {0} en el nuevo campamento de Prapor de {1}¦Спрятать # {0} в новом лагере Прапора на локации {1}
+Stash # {0} at the abandoned village marked circle on {1}¦Esconde # {0} en el círculo marcado del pueblo abandonado de {1}¦Спрятать # {0} в отмеченном круге в заброшенной деревне на локации {1}
+Stash # {0} at the weather station on {1}¦Esconde # {0} en la estación meteorológica de {1}¦Спрятать # {0} на метеостанции на локации {1}
+Stash # {0} in the Revis store on {1}¦Esconde # {0} en la tienda Revis de {1}¦Спрятать # {0} в магазине «Ревис» на локации {1}
+Stash # {0} in the marked circle in Nikitskaya St. # second floor apartment on {1}¦Esconde # {0} en el círculo marcado del piso de la segunda planta de la calle Nikitskaya # en {1}¦Спрятать # {0} в отмеченном круге в квартире на втором этаже, ул. Никитская, #, на локации {1}
+Stash # {0} in the marked room on {1}¦Esconde # {0} en la habitación marcada de {1}¦Спрятать # {0} в меченой комнате на локации {1}
+Stash # {0} in the specified bunkhouse on {1}¦Esconde # {0} en el barracón indicado de {1}¦Спрятать # {0} в указанном бараке на локации {1}
+Stash # {0} in the specified spot on {1}¦Esconde # {0} en el lugar indicado de {1}¦Спрятать # {0} в указанном месте на локации {1}
+Stash # {0} near the green shipping container at the sawmill on {1}¦Esconde # {0} junto al contenedor verde del aserradero de {1}¦Спрятать # {0} у зелёного контейнера на лесопилке на локации {1}
+Stash # {0}s at the new gas station on {1}¦Esconde # {0} en la gasolinera nueva de {1}¦Спрятать # {0} на новой заправке на локации {1}
+Stash # {0}s in the sawmill guard post on {1}¦Esconde # {0} en el puesto de guardia del aserradero de {1}¦Спрятать # {0} на посту охраны лесопилки на локации {1}
+Stash # {0}s in the specified spot on {1}¦Esconde # {0} en el lugar indicado de {1}¦Спрятать # {0} в указанном месте на локации {1}
+Stash Therapist's letter at the reception desk on the second floor of the TerraGroup office on {0} (in one raid)¦Deja la carta de Therapist en la recepción de la segunda planta de la oficina de TerraGroup de {0} (en una sola raid)¦Оставить письмо Терапевта на ресепшене второго этажа офиса TerraGroup на локации {0} (за один рейд)
+Stash a {0} at Prapor's new camp on {1}¦Esconde en el nuevo campamento de Prapor de {1}: {0}¦Спрятать в новом лагере Прапора на локации {1}: {0}
+Stash a {0} at the Path to River shack on {1}¦Esconde en la caseta de Path to River de {1}: {0}¦Спрятать в сарае у Path to River на локации {1}: {0}
+Stash a {0} at the Scav house on {1}¦Esconde en la casa de Scavs de {1}: {0}¦Спрятать в доме Диких на локации {1}: {0}
+Stash a {0} at the TerraGroup HQ barricaded stairway on {1}¦Esconde en la escalera atrincherada de la sede de TerraGroup de {1}: {0}¦Спрятать на забаррикадированной лестнице штаб-квартиры TerraGroup на локации {1}: {0}
+Stash a {0} at the TerraGroup HQ office ## bookshelf on {1}¦Esconde en la estantería de la oficina n.º # de la sede de TerraGroup: {0} ({1})¦Спрятать на книжной полке офиса № # штаб-квартиры TerraGroup: {0} ({1})
+Stash a {0} at the TerraGroup HQ office ## corner window on {1}¦Esconde en la ventana de la esquina de la oficina n.º # de la sede de TerraGroup: {0} ({1})¦Спрятать у углового окна офиса № # штаб-квартиры TerraGroup: {0} ({1})
+Stash a {0} at the TerraGroup HQ parking doorway on {1}¦Esconde en la puerta del aparcamiento de la sede de TerraGroup de {1}: {0}¦Спрятать у двери парковки штаб-квартиры TerraGroup на локации {1}: {0}
+Stash a {0} at the designated place on {1}¦Esconde en el lugar indicado de {1}: {0}¦Спрятать в указанном месте на локации {1}: {0}
+Stash a {0} at the first spot from Skier's route¦Esconde en el primer punto de la ruta de Skier: {0}¦Спрятать в указанном месте маршрута Лыжника (1): {0}
+Stash a {0} at the fourth spot from Skier's route¦Esconde en el cuarto punto de la ruta de Skier: {0}¦Спрятать в указанном месте маршрута Лыжника (4): {0}
+Stash a {0} at the guard barrack on {1}¦Esconde en el barracón de guardia de {1}: {0}¦Спрятать в караулке на локации {1}: {0}
+Stash a {0} at the red sand container near the Cliff Descent exit on {1}¦Deja junto al contenedor de arena rojo cerca de la salida Cliff Descent de {1}: {0}¦Спрятать у красного ящика с песком возле выхода Cliff Descent на локации {1}: {0}
+Stash a {0} at the sandbags near the Mountain Pass exit on {1}¦Deja junto a los sacos terreros cerca de la salida Mountain Pass de {1}: {0}¦Спрятать у мешков с песком возле выхода Mountain Pass на локации {1}: {0}
+Stash a {0} at the second spot from Skier's route¦Esconde en el segundo punto de la ruta de Skier: {0}¦Спрятать в указанном месте маршрута Лыжника (2): {0}
+Stash a {0} at the spruce tree next to the Climber's Trail exit on {1}¦Deja junto al abeto al lado de la salida Climber's Trail de {1}: {0}¦Спрятать у ели рядом с выходом Climber's Trail на локации {1}: {0}
+Stash a {0} at the third spot from Skier's route¦Esconde en el tercer punto de la ruta de Skier: {0}¦Спрятать в указанном месте маршрута Лыжника (3): {0}
+Stash a {0} in dorm room # on {1}¦Esconde en la habitación # de la residencia de {1}: {0}¦Спрятать в комнате # общаги на локации {1}: {0}
+Stash a {0} in the locker inside the worker's shack¦Esconde en la taquilla de la caseta de obreros: {0}¦Спрятать в шкафчике в бытовке рабочих: {0}
+Stash a {0} inside the pumping station on {1}¦Esconde en la estación de bombeo de {1}: {0}¦Спрятать в насосной станции на локации {1}: {0}
+Stash an {0} at the Path to River shack on {1}¦Esconde en la caseta de Path to River de {1}: {0}¦Спрятать в сарае у Path to River на локации {1}: {0}
+Stash an {0} at the Scav house on {1}¦Esconde en la casa de Scavs de {1}: {0}¦Спрятать в доме Диких на локации {1}: {0}
+Stash an {0} at the guard barrack on {1}¦Esconde en el barracón de guardia de {1}: {0}¦Спрятать в караулке на локации {1}: {0}
+Stash an {0} or {1} in the lockers between the PSP Warehouse on {2}¦Deja {0} o {1} en las taquillas junto al almacén PSP en {2}¦Спрятать {0} или {1} в шкафчиках у склада ПСП на локации {2}
+Stash an {0} or {1} in the yellow forklift near the PSV# Warehouse on {2}¦Deja {0} o {1} en la carretilla amarilla junto al almacén PSV# en {2}¦Спрятать {0} или {1} в жёлтом погрузчике у склада ПСВ# на локации {2}
+Stash any energy element item at the UN Checkpoint extract on {0}¦Deja cualquier pila o batería en la salida del control de la ONU en {0}¦Спрятать любой элемент питания у выхода «Блокпост ООН» на локации {0}
+Stash any energy element item at the tables near the Ural truck at the Customs transit on {0}¦Deja cualquier pila o batería en las mesas junto al camión Ural del tránsito a Customs en {0}¦Спрятать любой элемент питания на столах у «Урала» возле перехода на Таможню на локации {0}
+Stash any energy element item in the shack at the UNTAR observation post above new gas station on {0}¦Deja cualquier pila o batería en la caseta del puesto de observación de UNTAR sobre la gasolinera nueva en {0}¦Спрятать любой элемент питания в будке наблюдательного поста UNTAR над новой заправкой на локации {0}
+Stash any energy element item in the storage area of the UNTAR camp south of ULTRA mall on {0}¦Deja cualquier pila o batería en el almacén del campamento de UNTAR al sur del centro comercial ULTRA en {0}¦Спрятать любой элемент питания на складе лагеря UNTAR к югу от ТЦ «Ультра» на локации {0}
+Stash the KOSA device on the second floor of the yacht club cottage on {0}¦Esconde el KOSA en la segunda planta de la casa del club náutico en {0}¦Спрятать «Косу» на втором этаже коттеджа яхт-клуба на локации {0}
+Stash the carbon fiber case on the #rd floor balcony of the Pinewood Hotel restaurant on {0} (In one raid)¦Esconde el maletín de fibra de carbono en el balcón de la planta # del restaurante del hotel Pinewood en {0} (en una sola raid)¦Спрятать карбоновый кейс на балконе #-го этажа ресторана отеля «Pinewood» на локации {0} (за один рейд)
+Stash the copy of the diary in the specified location¦Esconde la copia del diario en el lugar indicado¦Спрятать копию дневника в указанном месте
+Stash the documents at the marked room inside dorms on {0}¦Esconde los documentos en la habitación marcada de la residencia en {0}¦Спрятать документы в меченой комнате общаги на локации {0}
+Stash the fifth amulet in Lightkeeper's stash room on {0}¦Deja el quinto amuleto en el alijo del Lightkeeper en {0}¦Спрятать пятый амулет в тайнике Смотрителя на локации {0}
+Stash the first amulet in Lightkeeper's stash room on {0}¦Deja el primer amuleto en el alijo del Lightkeeper en {0}¦Спрятать первый амулет в тайнике Смотрителя на локации {0}
+Stash the first flash drive by the car extraction on {0}¦Esconde la primera memoria USB junto a la salida en coche de {0}¦Спрятать первую флешку у выхода на машине на локации {0}
+Stash the fourth amulet in Lightkeeper's stash room on {0}¦Deja el cuarto amuleto en el alijo del Lightkeeper en {0}¦Спрятать четвёртый амулет в тайнике Смотрителя на локации {0}
+Stash the fourth flash drive by the car extraction on {0}¦Esconde la cuarta memoria USB junto a la salida en coche de {0}¦Спрятать четвёртую флешку у выхода на машине на локации {0}
+Stash the second amulet in Lightkeeper's stash room on {0}¦Deja el segundo amuleto en el alijo del Lightkeeper en {0}¦Спрятать второй амулет в тайнике Смотрителя на локации {0}
+Stash the second flash drive by the car extraction on {0}¦Esconde la segunda memoria USB junto a la salida en coche de {0}¦Спрятать вторую флешку у выхода на машине на локации {0}
+Stash the sixth amulet in Lightkeeper's stash room on {0}¦Deja el sexto amuleto en el alijo del Lightkeeper en {0}¦Спрятать шестой амулет в тайнике Смотрителя на локации {0}
+Stash the third amulet in Lightkeeper's stash room on {0}¦Deja el tercer amuleto en el alijo del Lightkeeper en {0}¦Спрятать третий амулет в тайнике Смотрителя на локации {0}
+Stash the third flash drive by the car extraction on {0}¦Esconde la tercera memoria USB junto a la salida en coche de {0}¦Спрятать третью флешку у выхода на машине на локации {0}
+Stash the vaccine shipment in room # of the two-story dorm on {0}¦Esconde el cargamento de vacunas en la habitación # de la residencia de dos plantas de {0}¦Спрятать партию вакцины в комнате # двухэтажной общаги на локации {0}
+Stash the vaccine under Kaban's office on {0}¦Esconde la vacuna bajo el despacho de Kaban en {0}¦Спрятать вакцину под кабинетом Кабана на локации {0}
+Stash the {0} in the large barn at the old sawmill on {1}¦Esconde en el granero grande del aserradero viejo de {1}: {0}¦Спрятать в большом сарае старой лесопилки на локации {1}: {0}
+Stash the {0} inside the old sawmill hangar on {1}¦Esconde en el hangar del aserradero viejo de {1}: {0}¦Спрятать в ангаре старой лесопилки на локации {1}: {0}
+Stash the {0} inside the weather station tower on {1}¦Esconde en la torre de la estación meteorológica de {1}: {0}¦Спрятать в башне метеостанции на локации {1}: {0}
+Stash {0} in the third structure of the railroad warehouse on {1}¦Esconde {0} en el tercer edificio del almacén ferroviario de {1}¦Спрятать {0} в третьем здании железнодорожного склада на локации {1}
+Stay on good terms with {0}¦Mantén buena relación con {0}¦Сохранить хорошие отношения с {0c}
+Study the TerraGroup documentation in A.P.'s office¦Estudia la documentación de TerraGroup en el despacho de A.P.¦Изучить документы TerraGroup в кабинете А.П.
+Study the role of the Blue Ice catalyst in The Unheard's protocol¦Estudia el papel del catalizador Blue Ice en el protocolo de The Unheard¦Изучить роль «Голубого льда» в протоколе Неслышимых
+Survive and extract from Infected Factory or Infected Lab¦Sobrevive y sal de Infected Factory o Infected Lab¦Выжить и выйти с заражённого Завода или Лаборатории
+Survive and extract from Infected Factory¦Sobrevive y sal de Infected Factory¦Выжить и выйти с заражённого Завода
+Survive and extract from Infected Lab¦Sobrevive y sal de Infected Lab¦Выжить и выйти из заражённой Лаборатории
+Survive and extract from {0} through the Exit to Woods¦Sobrevive y sal de {0} por la salida a Woods¦Выжить и выйти с локации {0} через выход в Лес
+Swipe the keycard at the intercom reader¦Pasa la tarjeta por el lector del interfono¦Приложить карту к считывателю домофона
+Swipe the {0} at the intercom reader¦Pasa por el lector del interfono: {0}¦Приложить к считывателю домофона: {0}
+Take at least #rd place in LastHero mode in Arena¦Queda entre los # primeros en el modo LastHero de Arena¦Занять место не ниже #-го в режиме LastHero на Арене
+Take part in the Morana followers' ritual on {0}¦Participa en el ritual de los seguidores de Morana en {0}¦Принять участие в ритуале последователей Мораны на локации {0}
+Talk to Mr. Kerman¦Habla con Mr. Kerman¦Поговорить с мистером Керманом
+Talk to {0} about the EMP blast¦Habla con {0} sobre la explosión de PEM¦Поговорить с {0c} об ЭМИ-взрыве
+Tell {0} about "Boreas"¦Habla con {0} del «Boreas»¦Рассказать {0d} о «Борее»
+Tell {0} that the assignment is complete¦Di a {0} que el encargo está hecho¦Сообщить {0d}, что задание выполнено
+Tell {0} that you found transport to the {1}¦Cuéntale a {0} que has encontrado transporte hasta: {1}¦Сообщить {0d}, что транспорт найден: {1}
+Tell {0} what you found during the recon¦Cuéntale a {0} lo que has visto en el reconocimiento¦Рассказать {0d}, что удалось разведать
+Thaw the hatch on the roof of the bridge¦Descongela la escotilla del tejado del puente¦Разморозить люк на крыше мостика
+Transfer the first part of the data from the manager's terminal in {0}¦Transfiere la primera parte de los datos desde el terminal del gerente de {0}¦Передать первую часть данных с терминала управляющего: {0}
+Transfer the second part of the data from the USEC terminal on {0}¦Transfiere la segunda parte de los datos desde el terminal de USEC de {0}¦Передать вторую часть данных с терминала USEC на локации {0}
+Turn on the cooling system in the server room¦Enciende la refrigeración de la sala de servidores¦Включить охлаждение в серверной
+Unlock the service passage inside the seaport building¦Abre el pasillo de servicio del edificio del puerto¦Открыть служебный проход в здании порта
+Unlock the {0}¦Abre: {0}¦Открыть: {0}
+Use the Experimental signal jammer to unlock the {0}¦Usa el inhibidor de señal experimental para abrir: {0}¦Открыть экспериментальным глушителем сигнала: {0}
+Use the Laboratory master pass to activate {0}¦Usa el pase maestro del laboratorio para activar: {0}¦Активировать мастер-пропуском лаборатории: {0}
+Use the correct access code¦Usa el código correcto¦Ввести верный код
+Use the intercom to contact the port garrison¦Usa el interfono para contactar con la guarnición del puerto¦Связаться с гарнизоном порта по домофону
+Visit an active mortar strike area on any specified location ({0}, {1}, {2}, {3})¦Visita una zona bajo fuego de mortero ({0}, {1}, {2}, {3})¦Посетить зону миномётного обстрела ({0}, {1}, {2}, {3})
+Visit the Infected Factory¦Visita Infected Factory¦Посетить заражённый Завод
+Visit the Infected Lab¦Visita Infected Lab¦Посетить заражённую Лабораторию
+Visit the lighthouse building¦Visita el edificio del faro¦Посетить здание маяка
+Visit {0}¦Visita {0}¦Посетить: {0}
+Wait for Mr. Kerman to reach out¦Espera a que Mr. Kerman se ponga en contacto¦Дождаться связи от мистера Кермана
+Wait for Mr. Kerman's trusted contact to get in touch¦Espera a que te llame el contacto de confianza de Mr. Kerman¦Дождаться связи от доверенного лица мистера Кермана
+Wait for Voevoda to reach out¦Espera a que Voevoda se ponga en contacto¦Дождаться связи от Воеводы
+Wait for a response from {0}¦Espera la respuesta de {0}¦Дождаться ответа: {0}
+Wait for information from {0}¦Espera la información de {0}¦Дождаться сведений: {0}
+Wait for the info from {0}¦Espera la información de {0}¦Дождаться сведений: {0}
+Wait for the news from Elektronik¦Espera noticias de Elektronik¦Дождаться новостей от Электроника
+Wait for {0} to gather the keycards¦Espera a que {0} reúna las tarjetas de acceso¦Дождаться, пока {0} соберёт ключ-карты
+Wait for {0} to prepare the documents on The Unheard¦Espera a que {0} prepare los documentos sobre The Unheard¦Дождаться, пока {0} подготовит документы о Неслышимых
+Wait until {0} contacts {1}¦Espera a que {0} contacte con {1}¦Дождаться, пока {0} свяжется с {1c}
+Win # matches claiming at least #th place in CheckPoint mode¦Gana # partidas quedando entre los # primeros en CheckPoint¦Выиграть # матчей, заняв не ниже #-го места в CheckPoint
+Win # matches claiming at least #th place in TeamFight or BlastGang mode¦Gana # partidas quedando entre los # primeros en TeamFight o BlastGang¦Выиграть # матчей, заняв не ниже #-го места в TeamFight или BlastGang
+Win # matches of CheckPoint: Bloodlust¦Gana # partidas de CheckPoint: Bloodlust¦Выиграть # матчей в CheckPoint: Bloodlust
+Win # matches while wearing a {0} or {1} plate carrier¦Gana # partidas llevando {0} o {1}¦Выиграть # матчей в экипировке: {0} или {1}
+Win # matches while wearing the Hexgrid armor in CheckPoint mode¦Gana # partidas con el blindaje Hexgrid en el modo CheckPoint¦Выиграть # матча в броне Hexgrid в режиме CheckPoint
+Win # rounds as attackers after the device is planted in BlastGang mode¦Gana # rondas como atacante con el dispositivo colocado en el modo BlastGang¦Выиграть # раундов за атаку после установки устройства в режиме BlastGang
+Win a CheckChamber match while placing #th or higher on your team¦Gana una partida de CheckChamber quedando entre los # primeros de tu equipo¦Выиграть матч CheckChamber, заняв не ниже #-го места в команде
+Win a match as Wildcard¦Gana una partida como Wildcard¦Выиграть матч за класс Wildcard
+Win a match claiming at least #th place in the team in BlastGang or TeamFight mode¦Gana una partida quedando entre los # primeros del equipo en BlastGang o TeamFight¦Выиграть матч, заняв не ниже #-го места в команде в BlastGang или TeamFight
+Win a match in CheckPoint mode on Gate¦Gana una partida en Gate en el modo CheckPoint¦Выиграть матч на Gate в режиме CheckPoint
+Win a match in any game mode or claim the First place in Last Hero once¦Gana una partida en cualquier modo o queda primero en Last Hero una vez¦Выиграть матч в любом режиме или раз занять первое место в Last Hero
+Win a match on Bay #¦Gana una partida en Bay #¦Выиграть матч на арене Bay #
+Win a match on Bowl¦Gana una partida en Bowl¦Выиграть матч на арене Bowl
+Win a match on Chop Shop¦Gana una partida en Chop Shop¦Выиграть матч на арене Chop Shop
+Win a match on Equator¦Gana una partida en Equator¦Выиграть матч на арене Equator
+Win a match on Fort¦Gana una partida en Fort¦Выиграть матч на арене Fort
+Win a round after eliminating # enemies in TeamFight or BlastGang¦Gana una ronda tras eliminar # enemigos en TeamFight o BlastGang¦Выиграть раунд, уничтожив # врагов в TeamFight или BlastGang
+Win a round after eliminating # or more enemies yourself in TeamFight or BlastGang mode¦Gana una ronda tras eliminar tú # o más enemigos en TeamFight o BlastGang¦Выиграть раунд, лично уничтожив # и более врагов в TeamFight или BlastGang
+Win a round as Assault in BlastGang or TeamFight mode¦Gana una ronda como Assault en BlastGang o TeamFight¦Выиграть раунд за класс Assault в BlastGang или TeamFight
+Win a round as Enforcer in BlastGang or TeamFight mode¦Gana una ronda como Enforcer en BlastGang o TeamFight¦Выиграть раунд за класс Enforcer в BlastGang или TeamFight
+Win a round as Marksman in BlastGang or TeamFight mode¦Gana una ronda como Marksman en BlastGang o TeamFight¦Выиграть раунд за класс Marksman в BlastGang или TeamFight
+Win a round as Scout in BlastGang or TeamFight mode¦Gana una ronda como Scout en BlastGang o TeamFight¦Выиграть раунд за класс Scout в BlastGang или TeamFight

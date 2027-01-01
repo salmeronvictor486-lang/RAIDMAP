@@ -3,8 +3,9 @@ name: Publicar RAIDMAP
 on:
   push:
   schedule:
-    # Datos frescos cada 6 horas (precios, jefes, misiones y avistamientos de los Goons)
-    - cron: "17 */6 * * *"
+    # Datos frescos cada hora (jefes, misiones, comerciantes, trueques y avistamientos de los Goons).
+    # Los precios del Mercadillo los pide la propia página cada 5 minutos.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:

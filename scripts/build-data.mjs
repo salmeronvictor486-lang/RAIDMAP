@@ -318,7 +318,7 @@ async function genera(LANG, planos, OUT) {
   const geometry = traduceGeo(planos, LANG), mio = propio(LANG);
   const itemIndex = new Map();
   const itemMeta = [];
-  const prices = {};
+  const prices = {}, venta = {}; // venta: lo que paga el mejor comerciante; -1 si no se puede vender en el Mercadillo
   const index = { built: new Date().toISOString(), maps: [], goons: {}, containers: {} };
   const files = [];
   const summary = {};
@@ -334,7 +334,7 @@ async function genera(LANG, planos, OUT) {
     if (mode.id === "season") guia.temporada(await load(mode.api, "season", LANG).catch(() => null)); // entre temporadas puede no existir
     const all = items.data.items;
     const cats = items.data.handbookCategories;
-    prices[mode.id] ??= {};
+    prices[mode.id] ??= {}; venta[mode.id] ??= {};
 
     const item = (id) => {
       const it = all[id];
@@ -349,6 +349,7 @@ async function genera(LANG, planos, OUT) {
       const trader = Math.max(0, ...(it.sellToTrader ?? []).map((s) => s.priceRUB));
       const flea = it.types?.includes("noFlea") ? 0 : (it.avg24hPrice ?? 0);
       prices[mode.id][i] = Math.round(Math.max(trader, flea));
+      venta[mode.id][i] = it.types?.includes("noFlea") ? -1 : Math.round(trader);
       return i;
     };
 
@@ -429,7 +430,7 @@ async function genera(LANG, planos, OUT) {
   const save = async (name, value) => { const s = JSON.stringify(value); bytes += s.length; await writeFile(path.join(OUT, name), s); };
   for (const [name, d] of files) await save(name, d);
   for (const [name, d] of guia.files) await save(name, d);
-  await save("items.json", { items: itemMeta, prices });
+  await save("items.json", { items: itemMeta, prices, venta });
   await save("index.json", index);
   console.log(`Listo ${LANG}: ${files.length} mapas, ${itemMeta.length} objetos, ${(bytes / 1e6).toFixed(1)} MB`);
 }

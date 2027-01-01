@@ -40,10 +40,10 @@ Atajos del mapa: `1`–`4` vistas rápidas, `/` buscar, `M` mapas, `H` ocultar e
 ## Publicarlo en GitHub Pages
 
 1. **Settings → Pages → Source: GitHub Actions**. Con una cuenta gratuita el repositorio tiene que ser público.
-2. **Settings → General → Default branch: `main`**. Si no, GitHub no ejecuta la actualización de cada 6 horas.
+2. **Settings → General → Default branch: `main`**. Si no, GitHub no ejecuta la actualización de cada hora.
 3. Sube cualquier cambio a `main` o lanza a mano el flujo «Publicar RAIDMAP».
 
-El flujo vuelve a descargar los datos cada 6 horas.
+El flujo vuelve a descargar los datos cada hora. Los precios del Mercadillo los pide la propia página al entrar y cada 5 minutos mientras está a la vista.
 
 Al publicar, `scripts/paginas.mjs` crea una página real por cada mapa, jefe, misión, comerciante y objeto en los tres idiomas (`/es/jefe/reshala/`, `/en/mapa/customs/`…), con su título, resumen, imagen para compartir y `sitemap.xml`. Así las encuentran los buscadores. La app arranca encima de esa página y funciona igual; los enlaces antiguos con `#` siguen valiendo. Si se cambia de dominio, se indica con la variable `SITIO`.
 

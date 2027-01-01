@@ -384,7 +384,7 @@ body.guia #ui-guia{display:grid}
 .caras{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:14px}.carta{background:var(--panel);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;padding-bottom:14px;transition:background .15s}.carta:hover{background:var(--panel2)}.carta>img,.carta .sinf{width:100%;aspect-ratio:1;object-fit:cover;background:var(--alto);display:grid;place-items:center;font-size:60px;color:var(--filo)}
 .carta>img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.carta:hover>img{transform:scale(1.04)}
 .carta strong{font:800 26px/1 var(--cond);padding:13px 16px 5px;position:relative;background:inherit}.carta span{font-size:13.5px;line-height:1.45;color:var(--tenue);padding:0 16px}.carta b{color:var(--tinta);font-weight:600;font-variant-numeric:tabular-nums}
-.vent .carta{background:var(--panel2)}.vent .carta:hover{background:var(--alto)}
+.bars.juntas{margin:0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.vent .bar{background:var(--panel2)}.vent .carta{background:var(--panel2)}.vent .carta:hover{background:var(--alto)}
 .comer{align-items:flex-start;flex-wrap:nowrap;gap:22px}.comer img{flex:none;width:132px;height:132px;object-fit:cover;border-radius:16px}.comer h1{margin-bottom:10px}.comer p{max-width:76ch;margin:4px 0}.comer+.tabla{margin-bottom:22px;max-width:760px}
 .pres{display:grid;grid-template-columns:220px 1fr;gap:20px}.pres>img{width:100%}
 .perks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.perk{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:var(--panel);border-radius:var(--r);padding:14px}.vent .perk{background:var(--panel2)}.perk img{width:52px;height:52px;object-fit:contain;flex:none}a.perk{align-items:center}a.perk:hover{background:var(--panel2)}
@@ -397,11 +397,16 @@ body.guia #ui-guia{display:grid}
 #ui-graf .pest{margin-bottom:10px}#ui-graf .pest>*{line-height:32px;font-size:13.5px;background:var(--panel2)}#ui-graf .pest>[aria-pressed=true]{background:var(--tinta)}
 /* Wiki */
 .textow{line-height:1.65;overflow-wrap:break-word}.textow>p,.textow>ul,.textow>ol,.textow>dl{max-width:74ch}
-.textow h2{font:800 34px/1 var(--cond);margin:36px 0 12px;clear:both}.textow h3{font:650 18px/1.3 var(--texto);color:var(--tinta);margin:22px 0 8px}.textow a{text-underline-offset:3px;text-decoration-color:var(--filo)}
+.textow h2{font:800 34px/1 var(--cond);margin:36px 0 12px}.textow h3{font:650 18px/1.3 var(--texto);color:var(--tinta);margin:22px 0 8px}.textow a{text-underline-offset:3px;text-decoration-color:var(--filo)}
 .textow img{max-width:100%;height:auto;vertical-align:middle}.fotow{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 14px;border-radius:19px;background:var(--panel2);font-size:14px;line-height:1.25;margin:2px 0;text-decoration:none}.fotow:hover{background:var(--alto)}.fotow .i{flex:none;width:18px;height:18px;color:var(--luz)}
 .textow figure{margin:12px 0}.textow figcaption{font-size:13.5px;color:var(--tenue)}
 .tabw{overflow-x:auto;margin:12px 0}.textow table{border-collapse:collapse}.textow th,.textow td{border-bottom:1px solid var(--linea);padding:9px 12px;text-align:left}.textow th{color:var(--tenue);font-weight:550}
-.infow dt{flex:none}.infow{float:right;width:min(330px,100%);margin:0 0 18px 24px;border-radius:16px;background:var(--panel);padding:18px;font-size:14.5px}.infow h2{font-size:28px;margin:0 0 8px}.infow h3{font-size:13.5px;color:var(--tenue);margin:10px 0 2px}
+.artw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.artw>*{grid-column:1/-1;margin:0!important;min-width:0}.artw>.med{grid-column:auto}.artw>#ui-wmas{display:contents}.artw>#ui-wmas>.vent{grid-column:1/-1;margin:0}
+.dentro.textow>p,.dentro.textow>ul,.dentro.textow>ol,.dentro.textow>dl{max-width:none}.dentro.textow>:first-child{margin-top:0}.dentro.textow>:last-child{margin-bottom:0}.textow.colw{columns:2 340px;column-gap:44px}.textow.colw>*{break-inside:avoid-column}.textow.colw>:is(p,ul,ol){break-inside:auto}.textow.colw li{break-inside:avoid}.textow ul,.textow ol{padding-left:20px;margin:8px 0}.textow li{margin:5px 0}.textow .tabw table{width:100%}
+.miniw{width:34px;height:34px;object-fit:contain;border-radius:8px;background:var(--f,var(--panel2));vertical-align:middle;flex:none}.obw .miniw{margin-right:8px}.obw.solo .miniw{width:48px;height:48px;margin:0}
+.rejw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px;margin:8px 0 14px;list-style:none;padding:0}.rejw a{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 10px;border-radius:10px;background:var(--panel2);text-decoration:none;font-weight:500;font-size:14px;line-height:1.3}.rejw a:hover{background:var(--alto)}.rejw a .miniw{width:40px;height:40px;margin:0}
+.tjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}.tj{display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 14px 8px 8px;border-radius:12px;background:var(--panel2);text-decoration:none;min-width:0}.tj:hover{background:var(--alto)}.tj img{width:84px;height:56px;object-fit:cover;border-radius:8px;flex:none;background:var(--f,var(--alto))}.tj.ob img{width:56px;object-fit:contain}.tj b{display:block;font-weight:600;line-height:1.3}.tj small{display:block;color:var(--tenue);font-size:13px;margin-top:2px}.izq .vent+.vent{margin-top:16px}.izq .tjs{grid-template-columns:minmax(0,1fr)}.izq .tj{min-height:0}.izq .tj img{width:60px;height:40px}.izq .tj.ob img{width:40px}
+.munis{display:grid;grid-template-columns:minmax(0,1120px) minmax(290px,1fr);gap:16px;align-items:start}.munis .vent{margin:0 0 16px}.munis .lin{padding:5px 0}@media(max-width:1240px){.munis{grid-template-columns:minmax(0,1fr)}}
 .galw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.galw:has(.fotop){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px 10px}.fotop{margin:0;min-width:0}.textow p .fotop,.textow td .fotop,.textow th .fotop{display:inline-block;width:min(240px,100%)}.fotop figcaption{padding-top:6px;line-height:1.35}.galw .fotow{margin:0}
 .planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.plano{margin:0}.plano figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-weight:550}.planito{display:block;width:100%;height:auto;background:var(--hondo);border-radius:var(--r)}.planito circle{fill:#ff6a3d;stroke:#0c0f11;stroke-width:2.5}.planito rect{fill:var(--luz);stroke:#0c0f11;stroke-width:3}.planito text{font:800 22px var(--cond);text-anchor:middle;fill:#0c0f11}.ley{margin:10px 0 0;padding-left:22px;columns:2;color:var(--tenue);font-size:14px}.tabla{overflow-x:auto;container-type:inline-size}@container (max-width:820px){.op{display:none}}
 /* Índice de secciones (menú del móvil) */
@@ -475,7 +480,7 @@ body.guia #ui-guia{display:grid}
   .fsel{flex:1 1 130px}.fsel select,.fsel .campo{max-width:none;width:100%}.filtros>.campo{flex-basis:100%;max-width:none}
   .menu{grid-template-columns:1fr 1fr}
   .graf text{font-size:17px}.graf.mun{overflow-x:auto;overflow-y:hidden}.graf.mun svg{width:640px}.graf.mun text{font-size:13px}
-  .infow{float:none;margin:0 0 16px;width:100%}.ley{columns:1}
+  .artw>.med{grid-column:1/-1}.artf>.izq{display:contents}.artf .seguir{order:3}.tjs,.izq .tjs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tj,.izq .tj{gap:10px;min-height:62px;padding:7px;font-size:14px}.tj img,.tj.ob img,.izq .tj img,.izq .tj.ob img{width:46px;height:46px}.tj span{min-width:0;overflow-wrap:anywhere}.vent>.bars,.gguia .bars,#ui-gcuerpo>.bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar{padding:11px 12px 13px}.ley{columns:1}
 }
 @media(min-width:861px) and (max-width:1360px){#ui-horas,#ui-cabeza #ui-busca kbd{display:none}#ui-cabeza{gap:8px}#ui-cabeza .seg button{padding:0 8px;font-size:13px}}
 @media(min-width:861px) and (max-width:1120px){#ui-reloj .btn{padding:0 10px}#ui-reloj .btn span{display:none}#ui-reloj>button:not(.btn){display:none}#ui-mapa strong{font-size:28px}body{grid-template-columns:320px 1fr}}
@@ -1439,6 +1444,7 @@ async function cargaGuia() {
   }).catch((e) => { G.base = null; throw e; });
   await G.base;
   if (G.modo === modo) return;
+  pidePrecios(modo);
   const [precios, com, mis, jefes, donde] = await Promise.all(["precios", "comercio", "misiones", "jefes", "donde"].map((f) => json(`data/guia/${modo}/${f}.json`)));
   if (modo !== E.modo) return cargaGuia();
   Object.assign(G, { modo, pr: precios, t: com.t, h: com.h, b: com.b, f: com.f, flea: com.flea, q: mis, jefes, donde, hechas: new Set(perfil().hechas) });
@@ -1446,18 +1452,54 @@ async function cargaGuia() {
   G.jefesO = [...G.jefes].sort((a, b) => a.z.every((z) => z.con) - b.z.every((z) => z.con) || a.pred - b.pred); // los slugs se repiten entre mapas
   G.sigue = G.q.map(() => []); for (const q of G.q) for (const [p] of q.pre || []) G.sigue[p].push(q.i);
   G.rub = G.porId.get("5449016a4bdc2d6f028b456f").i;
-  fresca(modo);
+  // Si los precios del momento tardan, se enseña la página con los guardados y se cambian al llegar.
+  let tarde = false; const p = fresca(modo).then((c) => { if (c && tarde) { porPintar ||= true; pintaNuevo(); } });
+  await Promise.race([p, new Promise((r) => setTimeout(r, 700))]); tarde = true;
 }
-/* Los precios del repo tienen horas: se piden los del momento y, si no llegan, valen los guardados. */
-const vivos = {};
+/* ── Datos al día ────────────────────────────────────────────
+   Los precios del repo tienen horas: se piden los del momento al entrar y cada 5 minutos con la página a la vista.
+   tarkov.dev deja guardarlos 8 días, así que hay que pedir siempre la versión nueva («no-cache»: si no ha
+   cambiado contesta con un 304 vacío). El resto de datos los rehace GitHub cada hora: aquí solo se mira si hay nuevos. */
+const directo = (u) => fetch(API + u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+const vivos = {}, CADA = 5 * 6e4; let miradoI = Date.now(), porPintar = false;
+function pidePrecios(modo) {
+  const v = vivos[modo]; if (v && (v.t > Date.now() - CADA || v.ya)) return v.p;
+  const n = (vivos[modo] = { t: Date.now(), ya: true }); // mientras llega no se vuelve a pedir
+  return (n.p = directo(RED[modo] + "/prices").then((r) => {
+    const d = r.data.prices, l = (n.l = new Map()); n.scan = 0;
+    for (const id in d) { const x = d[id].RUB; if (x) { l.set(id, x); n.scan = Math.max(n.scan, Date.parse(x.lastScan) || 0); } }
+    const m = OBJ.venta?.[modo]; if (m) OBJ.forEach((o, i) => { const x = l.get(o[0]); if (x?.avg24hPrice && m[i] >= 0) OBJ.precios[modo][i] = Math.max(x.avg24hPrice, m[i]); });
+    return n;
+  }).catch(() => { n.t = Date.now() - CADA + 6e4; return v?.l ? Object.assign(n, { l: v.l, scan: v.scan }) : null; }).finally(() => { n.ya = false; }));
+}
+/** Pone en la guía los precios del momento. Dice si ha cambiado alguno. */
 async function fresca(modo) {
-  try {
-    const d = (vivos[modo] ??= await fetch(API + RED[modo] + "/prices").then((r) => r.json())).data.prices;
-    if (G.modo !== modo) return;
-    for (const [id, p] of Object.entries(d)) { const o = G.porId.get(id), r = p.RUB; if (o && r && G.pr[o.i]) { const x = G.pr[o.i]; x[0] = r.avg24hPrice || x[0]; x[1] = r.lastLowPrice || x[1]; x[2] = r.changeLast48hPercent ?? x[2]; x[5] = Date.parse(r.lastScan); } }
-    G.vivo = 1;
-  } catch { /* sin conexión: precios guardados */ }
+  const v = await pidePrecios(modo); if (!v?.l || G.modo !== modo || !G.pr) return false; let c = false;
+  for (const [id, r] of v.l) { const o = G.porId.get(id), x = o && G.pr[o.i]; if (!x) continue; const a = [r.avg24hPrice || x[0], r.lastLowPrice || x[1], r.changeLast48hPercent ?? x[2]]; if (a.some((y, i) => y !== x[i])) { c = true; x.splice(0, 3, ...a); } x[5] = Date.parse(r.lastScan); }
+  G.vivo = v.scan; return c;
 }
+const CONPRECIO = new Set(["objetos", "objeto", "municion", "llaves", "valor", "trueques", "fabricacion", "calculadoras", "comerciante", "pendientes", "refugio"]);
+/** Repinta la página si enseña precios, pero nunca mientras se escribe o se mira una foto. */
+function pintaNuevo() {
+  if (!porPintar || !guiaAbierta()) return; const a = document.activeElement; if ((/^(INPUT|SELECT|TEXTAREA)$/.test(a?.tagName) && $("gcuerpo").contains(a)) || document.querySelector("dialog[open]")) return;
+  const todo = porPintar === "todo"; porPintar = false; if (todo || CONPRECIO.has(rutaG.split("/")[0])) repinta();
+}
+async function datosNuevos() {
+  try {
+    const i = await json("data/index.json"); if (i.built === IDX.built) return;
+    const o = await json("data/items.json"), m = guiaAbierta() ? null : MAPA?.slug; IDX = i; OBJ = o.items; OBJ.precios = o.prices; OBJ.venta = o.venta;
+    for (const k of Object.keys(unaVezM)) delete unaVezM[k]; for (const k of Object.keys(vivos)) delete vivos[k];
+    G.base = G.modo = G.wk = G.prog = null; if (m) MAPA = IDX.maps.find((x) => x.slug === m) || MAPA; porPintar = "todo"; // en un mapa no se toca nada a media raid: lo nuevo entra al volver a abrirlo
+  } catch { /* sin conexión: se vuelve a mirar luego */ }
+}
+async function alDia() {
+  if (document.hidden || !OBJ) return;
+  if (Date.now() - miradoI > 15 * 6e4) { miradoI = Date.now(); await datosNuevos(); }
+  const modo = E.modo; if (await fresca(modo)) porPintar ||= true;
+  pintaNuevo();
+}
+setInterval(alDia, 6e4); document.addEventListener("visibilitychange", alDia);
+const frescor = () => { const t = G.modo === E.modo && G.vivo; return t ? `Precios del Mercadillo ${haceRato(t)}, se actualizan solos` : "Precios guardados: sin conexión con tarkov.dev"; };
 const unaVezM = {}, unaVez = (u) => (unaVezM[u] ??= json(u).catch((e) => { delete unaVezM[u]; throw e; }));
 const API = "https://json.tarkov.dev/";
 
@@ -1537,7 +1579,7 @@ const PADRE = { objeto: "objetos", mision: "misiones", comerciante: "comerciante
 P[""] = () => {
   despues = async () => {
     const c = $("estado"), pinta = () => { pintaPlan(V.portada); pintaCuentas(); pintaAhora(); }; if (!c) return; if (G.q && G.modo === E.modo) pinta();
-    const [s, t] = await Promise.all([fetch(API + "status").then((r) => r.json()).catch(() => null), cargaGuia().then(() => relojes()).catch(() => null)]);
+    const [s, t] = await Promise.all([directo("status").catch(() => null), cargaGuia().then(() => relojes()).catch(() => null)]);
     if (!c.isConnected) return;
     if (G.q) pinta();
     const mal = s?.data?.currentStatuses?.filter((x) => x.status) ?? [], g = IDX.goons[E.modo]?.[0];
@@ -1605,7 +1647,7 @@ document.addEventListener("pointerover", asomate); document.addEventListener("fo
 const SERVICIO = { Website: "web", Forum: "foro", Authentication: "inicio de sesión", Launcher: "launcher", "Group lobby": "grupos", Trading: "comercio", Matchmaking: "búsqueda de partida", "Friends and msg.": "amigos y mensajes", "Inventory operations": "inventario" };
 /** Pide las horas de reposición del momento; devuelve el comerciante que repone antes. */
 async function relojes() {
-  try { const d = (await fetch(API + RED[E.modo] + "/traders").then((r) => r.json())).data; for (const t of Object.values(d.traders ?? d)) { const x = G.t.find((y) => y.id === t.id); if (x) x.r = Date.parse(t.resetTime); } } catch { /* quedan las guardadas */ }
+  try { const d = (await directo(RED[E.modo] + "/traders")).data; for (const t of Object.values(d.traders ?? d)) { const x = G.t.find((y) => y.id === t.id); if (x) x.r = Date.parse(t.resetTime); } } catch { /* quedan las guardadas */ }
   return G.t.filter((t) => t.r > Date.now()).sort((a, b) => a.r - b.r)[0];
 }
 const late = () => { for (const n of document.querySelectorAll("[data-rep]")) { const s = (G.t[n.dataset.rep].r - Date.now()) / 1000; n.textContent = s > 0 ? [s / 3600, (s % 3600) / 60, s % 60].map((x) => String(Math.floor(x)).padStart(2, "0")).join(":") : "un momento"; } };
@@ -1637,7 +1679,7 @@ P.objetos = (cat) => {
     lista: () => {
       const ok = buscaTxt("oq"), c = catS(V.sub || V.cat);
       const l = G.o.filter((o) => (!c || o.cats.includes(c.i)) && (V.pres || !o.preset) && ok(o.bus) && (!V.venta || (V.venta === "flea" ? !o.noflea && flea(o.i) : o.noflea)));
-      return `<p class="cuenta">${num(l.length)} objetos</p>` + tabla("o" + V.cat, [{ k: "n", n: "Objeto", v: (o) => o.n, h: (o) => objeto1(o.i, esc(o.c)) }, ...(COLT[V.cat] || []).map((c, i) => (i ? { ...c, op: 1 } : c)), ...colPrecio, colCas], l, ["flea", 1]);
+      return `<p class="cuenta"><span>${num(l.length)} objetos</span> · <span>${frescor()}</span></p>` + tabla("o" + V.cat, [{ k: "n", n: "Objeto", v: (o) => o.n, h: (o) => objeto1(o.i, esc(o.c)) }, ...(COLT[V.cat] || []).map((c, i) => (i ? { ...c, op: 1 } : c)), ...colPrecio, colCas], l, ["flea", 1]);
     } };
 };
 
@@ -1660,7 +1702,8 @@ function propiedades(o) {
 }
 const usoQ = (i) => G.q.filter((q) => q.o.some((x) => x.i?.includes(i) && /giveItem|plantItem|mark|sellItem/.test(x.t)));
 P.objeto = (s) => {
-  const o = G.slug.get(s) || G.porId.get(s); if (!o) return `<div class="cab"><h1>No existe ese objeto</h1></div>` + vacio('Puede que haya cambiado de nombre. <a class="en" href="#/objetos">Buscar en objetos</a>.');
+  const o = G.slug.get(s) || G.porId.get(s);
+  if (!o) { const w = plano(s).split(/[^a-z0-9]+/).filter((x) => x.length > 1), l = G.o.filter((x) => !x.preset).map((x) => [x, w.filter((y) => x.s.includes(y)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1] || vale(b[0].i) - vale(a[0].i)).slice(0, 24); return `<div class="cab"><h1>No existe ese objeto</h1></div>` + vacio('Puede que haya cambiado de nombre. <a class="en" href="#/objetos">Buscar en objetos</a>.') + (l.length ? ventana("¿Buscabas uno de estos?", `<div class="tjs">${l.map(([x]) => tarjetaO(x)).join("")}</div>`) : ""); }
   const i = o.i, pr = G.pr[i] || [0, 0, 0, [], []], f = flea(i), fee = comision(o.base, f), mejor = vende(i);
   const bd = cambio(G.b.filter((b) => b.o[0] === i)), bu = cambio(G.b.filter((b) => b.p?.some((x) => x[0] === i))), fd = cambio(G.f.filter((b) => b.o[0] === i)), fu = cambio(G.f.filter((b) => b.p?.some((x) => x[0] === i)));
   const qs = usoQ(i), ql = G.q.filter((q) => q.o.some((x) => x.k?.some((g) => g.includes(i)))), qr = G.q.filter((q) => q.fin.o?.some((x) => x[0] === i)), hs = G.h.flatMap((h, hi) => h.l.filter((l) => l.o?.some((x) => x[0] === i)).map((l) => [hi, l, l.o.find((x) => x[0] === i)]));
@@ -1681,7 +1724,7 @@ P.objeto = (s) => {
   return cabF([["#/objetos", "Objetos"], raiz && ["#/objetos/" + raiz[0], raiz[1]]].filter(Boolean), o.n, o.en ? esc(o.en) : "", (loot.length ? `<button class="btn fuerte" data-ver="obj" data-id="${o.id}" data-en="${loot[0][0]}">Ver en ${esc(nombreMapa(loot[0][0]))}</button>` : "") + (o.wiki ? leerW(o.wiki) : "")) + `<div class="ficha">
   <div class="izq"><section class="vent insp"><div class="gran" style="--f:${COLF[o.col] || COLF.default}"><img src="${foto2(o, "512")}" alt="${esc(o.n)}" ${SINFOTO}></div><div class="dentro"><p class="migas">${o.cats.slice().reverse().filter((c) => G.cats[c].s).map((c) => esc(G.cats[c].n)).join(" / ")}</p><p id="ui-texto"></p>${datos(propiedades(o))}${o.p.rej ? `<div class="rejillas">${o.p.rej.slice(0, 30).map(([w, h]) => `<i style="width:${w * 17 + 1}px;height:${h * 17 + 1}px" title="${w}×${h}"></i>`).join("")}</div>` : ""}</div></section></div>
   <div class="dcha">
-  ${ventana("Precio", `<div class="precios"><div><small>Lo mejor al vender</small><b>${mejor.v ? dinero(mejor.v) : "—"}</b><span>${esc(mejor.q)}${mejor.q === "Mercadillo" ? ", ya sin comisión" : ""}</span></div><div><small>Mercadillo, media 24 h</small><b>${f ? dinero(f) : "—"}</b><span>${f ? `mínimo ${dinero(pr[1])} · ${signo(pr[2], (x) => num(x, 1) + " %")} en 48 h` : o.noflea ? "no se puede vender ahí" : "sin ofertas"}</span></div><div><small>Por casilla</small><b>${dinero(vale(i) / casillas(o))}</b><span>${f ? `comisión ${dinero(fee)}` : ""}</span></div></div>${f ? '<div id="ui-graf"></div>' : ""}
+  ${ventana("Precio", `<div class="precios"><div><small>Lo mejor al vender</small><b>${mejor.v ? dinero(mejor.v) : "—"}</b><span>${esc(mejor.q)}${mejor.q === "Mercadillo" ? ", ya sin comisión" : ""}</span></div><div><small>Mercadillo, media 24 h</small><b>${f ? dinero(f) : "—"}</b><span>${f ? `mínimo ${dinero(pr[1])} · ${signo(pr[2], (x) => num(x, 1) + " %")} en 48 h` : o.noflea ? "no se puede vender ahí" : "sin ofertas"}</span>${f && pr[5] ? `<span>visto ${haceRato(pr[5])}</span>` : ""}</div><div><small>Por casilla</small><b>${dinero(vale(i) / casillas(o))}</b><span>${f ? `comisión ${dinero(fee)}` : ""}</span></div></div>${f ? '<div id="ui-graf"></div>' : ""}
     <div class="dos2"><div><h3>Vender a</h3>${pr[3]?.length ? pr[3].map(([t, v]) => `<p class="lin">${cara(t)}<b>${dinero(v)}</b></p>`).join("") : vacio("Ningún comerciante lo compra.")}</div><div><h3>Comprar a</h3>${pr[4]?.length ? pr[4].map((c) => `<p class="lin">${cara(c[0], c[3])}<b>${c[2] === "RUB" ? dinero(c[1]) : num(c[1]) + ({ USD: " $", EUR: " €" }[c[2]] || " " + c[2])}</b></p>${c[4] >= 0 || c[5] ? `<p class="nota">${[c[4] >= 0 && "Tras " + enlaceQ(G.q[c[4]]), c[5] && `máximo ${c[5]} por reposición`].filter(Boolean).join(" · ")}</p>` : ""}`).join("") : vacio("Nadie lo vende por dinero.")}</div></div>`)}
   ${usos.length ? `<p class="aviso2">Antes de venderlo: se usa en ${usos.map(([n, c]) => `<b>${c}</b> ${{ Trueques: c === 1 ? "trueque" : "trueques", Fabricación: c === 1 ? "receta" : "recetas", Misiones: c === 1 ? "misión" : "misiones", Refugio: c === 1 ? "mejora del refugio" : "mejoras del refugio" }[n]}`).join(", ")}.</p>` : ""}
   ${ab.length ? ventana("Abre en", ab.map(([m, n]) => `<p class="lin"><span>${esc(nombreMapa(m))}</span>${n ? `<button class="btn" data-ver="llave" data-id="${o.id}" data-en="${m}">Ver ${n === 1 ? "la puerta" : n + " cerraduras"} en el mapa</button>` : "<span>Hace falta para entrar</span>"}</p>`).join("")) : ""}
@@ -1700,7 +1743,7 @@ const receta = (b) => `<div class="cambio">${celdas(b.p, (x) => celda(x[0], x[1]
 
 /* Histórico del Mercadillo */
 async function historico(o) {
-  let d; try { d = (await fetch(`${API}${RED[E.modo]}/prices/${o.id}`).then((r) => r.json())).data; } catch { return; }
+  let d; try { d = (await directo(`${RED[E.modo]}/prices/${o.id}`)).data; } catch { return; }
   const z = $("graf"); if (!z || !d?.length) return;
   const dias = new Map(); // el histórico mezcla puntos diarios y por horas: se deja la media de cada día
   for (const x of d) if (x.currency === "RUB" && x.price) { const k = Math.floor(x.timestamp / 864e5), y = dias.get(k) || dias.set(k, []).get(k); y.push(x.price); }
@@ -1737,8 +1780,9 @@ P.municion = (cal) => {
     const ok = buscaTxt("mq"), todo = balas(), l = todo.filter((o) => (!V.cal || o.p.cal === V.cal) && ok(o.bus) && (!V.mcom || compra(o.i))), si = new Set(l);
     const W = 760, H = 330, X = (d) => 44 + (Math.min(d, 260) / 260) * (W - 60), Y = (p) => H - 34 - (Math.min(p, 80) / 80) * (H - 50);
     const nombra = l.length <= 14;
-    return `<div class="graf mun"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daño y penetración de cada cartucho; la tabla de debajo tiene los mismos datos">${[1, 2, 3, 4, 5, 6].map((c) => `<line x1="44" x2="${W - 16}" y1="${Y(c * 10)}" y2="${Y(c * 10)}" class="reja"/><text x="50" y="${Y(c * 10) - 4}" >clase ${c}</text>`).join("")}${[0, 20, 40, 60, 80].map((p) => `<text x="36" y="${Y(p) + 4}" text-anchor="end">${p}</text>`).join("")}${[50, 100, 150, 200, 250].map((d) => `<text x="${X(d)}" y="${H - 16}" text-anchor="middle">${d === 250 ? "250+" : d}</text>`).join("")}<text x="${W / 2}" y="${H - 2}" text-anchor="middle">Daño</text><text x="50" y="${Y(80) + 4}">Penetración</text>
-      ${[...todo.filter((o) => !si.has(o)), ...l].map((o) => { const d = o.p.dan * (o.p.per || 1); return `<a href="${enlaceO(o)}" class="${si.has(o) ? "" : "fondo"}" data-pun="${esc(o.c)} · ${esc(o.p.cal)} · daño ${o.p.per ? o.p.per + "×" : ""}${o.p.dan}, penetración ${o.p.penp}"><circle cx="${X(d)}" cy="${Y(o.p.penp)}" r="11" class="toca"/><circle cx="${X(d)}" cy="${Y(o.p.penp)}" r="4.5"/>${nombra && si.has(o) ? `<text x="${X(d) + 8}" y="${Y(o.p.penp) + 4}">${esc(o.c)}</text>` : ""}</a>`; }).join("")}</svg><output hidden></output></div>
+    const top = l.filter((o) => compra(o.i)).sort((a, b) => b.p.penp - a.p.penp).slice(0, 9);
+    return `<div class="munis"><div class="graf mun"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daño y penetración de cada cartucho; la tabla de debajo tiene los mismos datos">${[1, 2, 3, 4, 5, 6].map((c) => `<line x1="44" x2="${W - 16}" y1="${Y(c * 10)}" y2="${Y(c * 10)}" class="reja"/><text x="50" y="${Y(c * 10) - 4}" >clase ${c}</text>`).join("")}${[0, 20, 40, 60, 80].map((p) => `<text x="36" y="${Y(p) + 4}" text-anchor="end">${p}</text>`).join("")}${[50, 100, 150, 200, 250].map((d) => `<text x="${X(d)}" y="${H - 16}" text-anchor="middle">${d === 250 ? "250+" : d}</text>`).join("")}<text x="${W / 2}" y="${H - 2}" text-anchor="middle">Daño</text><text x="50" y="${Y(80) + 4}">Penetración</text>
+      ${[...todo.filter((o) => !si.has(o)), ...l].map((o) => { const d = o.p.dan * (o.p.per || 1); return `<a href="${enlaceO(o)}" class="${si.has(o) ? "" : "fondo"}" data-pun="${esc(o.c)} · ${esc(o.p.cal)} · daño ${o.p.per ? o.p.per + "×" : ""}${o.p.dan}, penetración ${o.p.penp}"><circle cx="${X(d)}" cy="${Y(o.p.penp)}" r="11" class="toca"/><circle cx="${X(d)}" cy="${Y(o.p.penp)}" r="4.5"/>${nombra && si.has(o) ? `<text x="${X(d) + 8}" y="${Y(o.p.penp) + 4}">${esc(o.c)}</text>` : ""}</a>`; }).join("")}</svg><output hidden></output></div>${top.length ? ventana("Las que más penetran de las que puedes comprar", top.map((o) => `<p class="lin">${objeto1(o.i, `${esc(o.p.cal)} · ${dinero(compra(o.i).v)}`)}<b>${o.p.penp}</b></p>`).join("")) : ""}</div>
       <p class="nota">C1 a C6: probabilidad aproximada (%) de atravesar al primer tiro una placa nueva de esa clase. Es un cálculo de la comunidad, no un dato oficial.</p>${tabla("munp", colsMun, l, ["pen", 1])}`;
   } };
 };
@@ -1779,6 +1823,15 @@ P.misiones = () => {
   } };
 };
 const mapasQ = (q) => { const m = [...new Set(q.o.flatMap((o) => o.m || []))]; return m.length > 6 ? [] : m.length ? m : q.m ? [q.m] : []; };
+const tarjeta = (h, img, n, x = "", c = "", f = "") => `<a class="tj ${c}" href="${h}"${f ? ` style="--f:${f}"` : ""}>${img ? `<img src="${img}" alt="" loading="lazy" ${SINFOTO}>` : ""}<span><b>${esc(n)}</b>${x ? `<small>${x}</small>` : ""}</span></a>`;
+const tarjetaO = (o, x = esc(o.c)) => tarjeta(enlaceO(o), foto2(o), o.n, x, "ob", COLF[o.col] || COLF.default);
+const tarjetasQ = (l) => `<div class="tjs">${l.map((q) => tarjeta("#/mision/" + q.s, q.img ? `${IMG}${q.id}.webp` : G.t[q.c].img, (hecha(q) ? "✓ " : "") + q.n, `${esc(G.t[q.c].n)} · nivel ${q.l || 1}`)).join("")}</div>`;
+/** Otras misiones que encajan con una: en los mismos mapas y, si no llegan, del mismo comerciante. */
+function otrasQ(q, n = 8) {
+  const ms = mapasQ(q), vale = (x) => x !== q && sirve(x) && !hecha(x), pto = (x) => (disponible(x) ? 0 : 50) + Math.abs((x.l || 1) - (q.l || 1)), ord = (l) => l.sort((a, b) => pto(a) - pto(b));
+  const a = ms.length ? ord(G.q.filter((x) => vale(x) && mapasQ(x).some((m) => ms.includes(m)))).slice(0, n) : [], b = ord(G.q.filter((x) => vale(x) && x.c === q.c && !a.includes(x))).slice(0, n);
+  return (a.length ? ventana("Más misiones en los mismos mapas", tarjetasQ(a)) : "") + (b.length ? ventana("Más misiones del mismo comerciante", tarjetasQ(b)) : "");
+}
 const premios = (r) => { const x = [r.rep && r.rep.map(([t, v]) => `<p class="lin">${cara(t)}<b>${signo(v, (y) => num(y, 2))}</b></p>`).join(""), r.o && celdas(r.o), r.com && r.com.map((t) => `<p class="lin"><span>Desbloquea a</span>${cara(t)}</p>`).join(""), r.ofe && `<h3>Desbloquea a la venta</h3>${celdas(r.ofe, (y) => celda(y[2], 0, `${esc(G.t[y[0]].n.slice(0, 7))} ${y[1]}`))}`, r.fab && `<h3>Desbloquea en el refugio</h3>${celdas(r.fab, (y) => celda(y[2]))}`, r.hab && r.hab.map(([n, l]) => `<p class="lin"><span>${esc(n)}</span><b>+${l}</b></p>`).join(""), r.per && `<p class="lin"><span>Personalización</span><span>${r.per.map(esc).join(", ")}</span></p>`].filter(Boolean); return x.join(""); };
 P.mision = (s) => {
   const q = G.q.find((x) => x.s === s || x.id === s); if (!q) return `<div class="cab"><h1>Esa misión no está en ${MODOS[E.modo]}</h1></div>` + vacio('Prueba con otro modo de juego o <a class="en" href="#/misiones">mira la lista</a>.');
@@ -1793,7 +1846,7 @@ P.mision = (s) => {
   <div class="dcha">${ventana("Objetivos", `<ol class="obj">${q.o.map((o) => `<li>${esc(o.d)}${o.c ? ` <b>×${num(o.c)}</b>` : ""}${o.fir ? ' <span class="marca">encontrado en raid</span>' : ""}${o.op ? ' <span class="tenue">(opcional)</span>' : ""}${o.qi ? `<p class="lin"><span><img class="mini" src="${IMG}${o.qi[1]}" alt="" ${SINFOTO}> ${esc(o.qi[0])}</span></p>` : ""}${o.i?.length ? celdas(o.i.slice(0, 16).map((i) => [i, o.i.length === 1 ? o.c : 0])) + (o.i.length > 1 ? `<p class="nota">Vale cualquiera${o.i.length > 16 ? ` de los ${o.ni || o.i.length}` : ""}.</p>` : "") : ""}${o.ma >= 0 ? celdas([[o.ma]]) : ""}${o.k ? `<p class="nota">Llave: ${o.k.map((g) => g.map((k) => `<a class="en" href="${enlaceO(G.o[k])}">${esc(G.o[k].n)}</a>`).join(" o ")).join("; ")}</p>` : ""}${o.ar ? `<details class="pl"><summary>Armas que valen<small>${o.ar.length}</small></summary>${celdas(o.ar.map((x) => [x]))}</details>` : ""}</li>`).join("")}</ol>${q.fallo ? `<h3>Se falla si</h3>${q.fallo.map((f) => `<p>${esc(f)}</p>`).join("")}` : ""}`)}<div id="ui-planos"></div>
   ${ventana("Premio", premios(q.fin) || vacio("Solo experiencia."))}${Object.keys(q.ini).length ? ventana("Al aceptarla te dan", premios(q.ini)) : ""}
   <section class="vent" id="ui-guiaw" hidden></section>
-  ${q.pre || sig.length ? ventana("Cadena", `${q.pre ? `<h3>Antes hay que</h3>${q.pre.map(([i, s]) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">${/failed/.test(s) && !/complete/.test(s) ? "fallarla" : /active/.test(s) ? "tenerla aceptada" : "completarla"} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}${faltan.length > 1 ? `<p class="nota">En total te quedan ${faltan.length} misiones por delante.</p>` : ""}` : ""}${sig.length ? `<h3>Abre el paso a</h3>${sig.map((i) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">nivel ${G.q[i].l || 1} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}` : ""}`) : ""}</div></div>`;
+  ${q.pre || sig.length ? ventana("Cadena", `${q.pre ? `<h3>Antes hay que</h3>${q.pre.map(([i, s]) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">${/failed/.test(s) && !/complete/.test(s) ? "fallarla" : /active/.test(s) ? "tenerla aceptada" : "completarla"} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}${faltan.length > 1 ? `<p class="nota">En total te quedan ${faltan.length} misiones por delante.</p>` : ""}` : ""}${sig.length ? `<h3>Abre el paso a</h3>${sig.map((i) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">nivel ${G.q[i].l || 1} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}` : ""}`) : ""}${otrasQ(q)}</div></div>`;
 };
 /** Todas las misiones que hay que completar antes de una. */
 function previas(q, vistas = new Set()) { for (const [i, s] of q.pre || []) if (/complete/.test(s) && !vistas.has(G.q[i])) { vistas.add(G.q[i]); previas(G.q[i], vistas); } return [...vistas]; }
@@ -1829,10 +1882,14 @@ const bono = ([, v, t]) => (t === "StashSize" ? num(v) + " casillas" : /Slots/.t
 const reqH = (l) => { const x = [...(l.h || []).map(([h, n]) => `<span class="${nivelH(h) >= n ? "bien" : ""}">${esc(G.h[h].n)} ${n}</span>`), ...(l.c || []).map(([t, v]) => `<span class="${nivelT(t) >= v ? "bien" : ""}">${esc(G.t[t].n)} ${num(v, 2)}</span>`), ...(l.sk || []).map(([s, n]) => `<span>${esc(s)} ${n}</span>`), l.t && `<span>${tiempo(l.t)} de obra</span>`, l.o?.length && `<span>${dinero(coste(l.o))}</span>`].filter(Boolean); return x.length ? `<p class="reqs">${x.join("")}</p>` : ""; };
 
 /* ── Mi PMC ── */
+const avance = () => { const q = G.q.filter(sirve), k = q.filter((x) => x.kp), n = (l) => l.filter(hecha).length; return barra("Misiones", n(q), q.length) + barra("Kappa", n(k), k.length) + barra("Refugio", G.h.reduce((s, h, i) => s + nivelH(i), 0), G.h.reduce((s, h) => s + h.l.length, 0)) + (G.prog ? barra("Logros", perfil().logros.length, G.prog.logros.length) : ""); };
 P.perfil = () => {
   const p = perfil(); return `<div class="cab"><h1>Mi PMC</h1></div><p class="intro">Se guarda en este navegador, por separado en ${Object.values(MODOS).join(", ")}. Ahora: <b>${MODOS[E.modo]}</b>.</p>
   ${ventana("Personaje", `<div class="filtros"><label class="fsel"><span>Nivel</span><input class="campo" type="number" min="1" max="79" value="${p.nivel}" data-pf="nivel"></label><label class="fsel"><span>Facción</span><select data-pf="fac">${["", "USEC", "BEAR"].map((f) => `<option ${p.fac === f ? "selected" : ""} value="${f}">${f || "Sin elegir"}</option>`).join("")}</select></label></div>`)}
+  <div class="bars">${avance()}</div>
+  ${(() => { const l = G.q.filter((q) => sirve(q) && disponible(q)).sort((a, b) => (b.kp || 0) - (a.kp || 0) || (a.l || 0) - (b.l || 0)).slice(0, 12); return l.length ? ventana("Lo que puedes hacer ya", tarjetasQ(l) + '<p><a class="btn" href="#/misiones" data-pone="qe" data-v="disp">Ver todas las disponibles</a></p>') : ""; })()}
   ${ventana("Lealtad de los comerciantes", `<div class="leal">${G.t.map((t, i) => (t.l.length > 1 && t.s !== "fence" ? `<div class="lin">${cara(i)}<div class="seg niveles">${t.l.map((l) => `<button data-lt="${t.s}" data-v="${l[0]}" aria-pressed="${nivelT(i) === l[0]}">${l[0]}</button>`).join("")}</div></div>` : "")).join("")}</div>`)}
+  ${ventana("Misiones por comerciante", `<div class="bars juntas">${G.t.map((t, i) => { const l = G.q.filter((q) => q.c === i && sirve(q)); return l.length ? barra(esc(t.n), l.filter(hecha).length, l.length) : ""; }).join("")}</div>`)}
   ${ventana("Copia de seguridad", `<p>Descarga tu progreso para pasarlo a otro ordenador o al móvil.</p><div class="chips"><button class="btn" data-copia="baja">Descargar progreso</button><button class="btn" data-copia="sube">Cargar un archivo</button></div>`)}`;
 };
 function copia(que) {
@@ -2022,19 +2079,110 @@ P.mapa = (s) => {
   ${qs.length ? ventana("Misiones", qs.sort((a, b) => hecha(a) - hecha(b) || (a.l || 0) - (b.l || 0)).map((q) => `<p class="lin">${enlaceQ(q)}<span class="tenue">nivel ${q.l || 1} · ${esc(G.t[q.c].n)}</span></p>`).join(""), qs.length) : ""}</div></div>`;
 };
 const PORTADA2 = { es: ["Como jugar", "Misiones", "Balística", "Botín", "Armas", "Llaves e inteligencia", "Refugio", "Scavs", "Provisiones", "Medicamentos", "Habilidades", "Comercio", "Sistema de salud", "Saqueo", "Mochilas", "Modos de juego", "Mapa de Tarkov", "Región de Norvinsk"], ru: ["Как играть в Escape from Tarkov", "Локации", "Баллистика", "Оружие", "Ключи", "Убежище", "Достижения", "Система здоровья", "Торговля", "Дикие", "Сектанты", "Бронежилеты", "Рюкзаки", "Провизия", "Ивенты", "Пасхалки и отсылки", "Тарков"] };
-const PORTADA = [["Aprender", ["Ballistics", "Health system", "Character skills", "Weapon mods", "Looting", "Trading", "Hideout", "Quests", "Story chapters", "Bosses", "Scavs"]], ["Mapas", ["Customs", "Factory", "Ground Zero", "Interchange", "Lighthouse", "Reserve", "Shoreline", "Streets of Tarkov", "The Lab", "Terminal", "The Labyrinth", "Woods"]], ["Equipo", ["Weapons", "Ammunition", "Armor vests", "Headwear", "Chest rigs", "Backpacks", "Medical", "Provisions", "Containers", "Keys & Intel"]]];
+/** Portada: [título en español, [[página, foto]]]. La foto es el slug de un objeto, «m:mapa» o «j:jefe». */
+const PORTADA = [["Aprender", [["Ballistics", "545x39mm-bs-gs", "Balística"], ["Health system", "grizzly-medical-kit", "Salud y heridas"], ["Character skills", "intelligence-folder", "Habilidades del personaje"], ["Weapon mods", "ops-core-picatinny-rail-adapter-mount", "Accesorios de armas"], ["Looting", "graphics-card", "Lootear"], ["Trading", "roubles", "Comercio"], ["Hideout", "metal-fuel-tank", "Refugio"], ["Quests", "secure-container-kappa", "Misiones"], ["Story chapters", "secure-container-alpha", "Historia"], ["Events", "ded-moroz-hat", "Eventos"], ["Bosses", "j:reshala", "Jefes"], ["Scavs", "j:tagilla", "Scavs"]]],
+  ["Equipo", [["Weapons", "kalashnikov-ak-74m-545x39-assault-rifle", "Armas"], ["Ammunition", "762x39mm-bp-gzh", "Munición"], ["Armor vests", "6b43-zabralo-sh-body-armor-emr", "Chalecos"], ["Headwear", "ops-core-fast-xp-high-cut-helmet-black", "Cascos y gorros"], ["Chest rigs", "ana-tactical-alpha-chest-rig-olive-drab", "Chalecos portacargadores"], ["Backpacks", "ana-tactical-beta-2-battle-backpack-olive-drab", "Mochilas"], ["Medical", "salewa-first-aid-kit", "Medicina"], ["Provisions", "can-of-beef-stew-large", "Comida y bebida"], ["Containers", "item-case", "Contenedores"], ["Keys & Intel", "dorm-room-314-marked-key", "Llaves e información"]]]];
+const fotoP = (k) => { const [t, x] = k.split(":"); return t === "m" ? `assets/mapas/${x}.webp` : t === "j" ? G.jefes.find((b) => b.s === x)?.img : G.slug.get(k) && foto2(G.slug.get(k)); };
+/** Lo que ya sabe RAIDMAP de un título de la wiki: { n, img, h (su ficha), t (tipo) }. */
+function deWiki(t) {
+  if (!G.o) return null;
+  if (!G.wk || G.wk.modo !== E.modo) {
+    const m = new Map(), pon = (ks, v) => { for (const k of ks) if (k && !m.has(k.toLowerCase())) m.set(k.toLowerCase(), v); };
+    G.t.forEach((t, i) => pon([t.n, t.s.replace(/-/g, " ")], { t: "t", n: t.n, img: t.img, h: "#/comerciante/" + t.s, x: i }));
+    for (const b of G.jefes) pon([(b.en || b.n).replace(/ \(.*/, ""), b.n], { t: "j", n: b.n, img: b.img, h: enlaceJ(b), x: b });
+    for (const x of IDX.maps) pon([tituloW(x.wiki || x.slug), x.name], { t: "m", n: x.name, img: `assets/mapas/${x.slug}.webp`, h: "#/mapa/" + x.slug, x });
+    for (const p of [0, 1]) for (const o of G.o) if (!!o.preset === !!p) pon([tituloW(o.wiki), o.en, o.n], { t: "o", n: o.n, img: foto2(o), h: enlaceO(o), x: o, col: COLF[o.col] || COLF.default });
+    for (const q of G.q) pon([q.w && tituloW(q.w), q.en, q.n], { t: "q", n: q.n, img: q.img ? `${IMG}${q.id}.webp` : G.t[q.c].img, h: "#/mision/" + q.s, x: q });
+    G.wk = { modo: E.modo, m };
+  }
+  return G.wk.m.get(t.replace(/#.*/, "").trim().toLowerCase()) || null;
+}
+/** Copia del artículo con las fotos de los objetos que nombra y las listas largas en rejilla. */
+function vistaW(cuerpo) {
+  const c = cuerpo.cloneNode(true), nuevo = (t, k) => Object.assign(document.createElement(t), { className: k }), titA = (a) => tituloW((a.getAttribute("href") || "").replace(/^#\/wiki\/(?:(?:es|ru)(?::|%3A))?/, ""));
+  const mini = (k) => { const i = nuevo("img", "miniw"); i.src = k.img; i.alt = ""; i.loading = "lazy"; if (k.col) i.style.setProperty("--f", k.col); i.onerror = () => i.remove(); return i; };
+  // Los iconos de la wiki no se pueden enseñar desde fuera: se cambian por los nuestros.
+  for (const f of c.querySelectorAll(".fotow")) {
+    const pa = f.parentElement.closest("a"), n = f.textContent.replace(/[ _]icon$/i, "").trim(), k = (pa && deWiki(titA(pa))) || deWiki(n);
+    if (k?.img) { f.replaceWith(mini(k)); pa?.classList.add("obw", "solo"); } else if (pa || (/icon$/i.test(f.textContent) && f.closest("td,th"))) { f.remove(); if (pa && !pa.textContent.trim()) pa.remove(); }
+  }
+  for (const a of c.querySelectorAll('a[href^="#/wiki/"]')) {
+    const z = a.closest("li,td,th,details"), k = z && !a.querySelector("img") && deWiki(titA(a)); if (!k?.img || (z.tagName === "LI" && z.textContent.length > 170)) continue;
+    if ([...(a.closest("tr") || z).querySelectorAll(".miniw")].some((i) => i.getAttribute("src") === k.img)) continue;
+    a.prepend(mini(k)); a.classList.add("obw");
+  }
+  const enlaces = (z) => [...z.querySelectorAll('a[href^="#/wiki/"]')], rejilla = (l) => { const d = nuevo("div", "rejw"); d.append(...l); return d; };
+  for (const d of c.querySelectorAll("details")) {
+    if (d.querySelector("details,table,figure,ul")) continue; const s = d.querySelector("summary"), l = enlaces(d), suelto = d.textContent.length - s.textContent.length - l.reduce((n, a) => n + a.textContent.length, 0); if (l.length < 2 || suelto > 60 + l.length * 12) continue;
+    const g = [["", []]]; (function anda(n) { for (const h of n.childNodes) { if (h === s) continue; if (h.nodeName === "A") g.at(-1)[1].push(h); else if (/^(B|STRONG|H[2-6])$/.test(h.nodeName) && !h.querySelector("a")) g.push([h.textContent.trim(), []]); else if (h.nodeType === 1) anda(h); } })(d);
+    d.replaceChildren(s, ...g.filter((x) => x[1].length).flatMap(([t, l]) => [...(t && t !== s.textContent.trim() ? [Object.assign(nuevo("h3", ""), { textContent: t })] : []), rejilla(l)]));
+  }
+  for (const u of c.querySelectorAll("ul")) { const l = [...u.children].map((x) => { const a = enlaces(x); return a.length === 1 && a[0].textContent.trim() === x.textContent.trim() ? a[0] : null; }); if (l.length > 2 && l.every(Boolean)) u.replaceWith(rejilla(l)); }
+  // Columnas que se han quedado sin nada (las de los iconos que no tenemos).
+  for (const t of c.querySelectorAll("table")) {
+    const f = [...t.rows]; if (f.length < 2 || t.querySelector("[colspan],[rowspan],table")) continue;
+    for (let i = f[0].cells.length - 1; i >= 0; i--) if (f.slice(1).every((r) => !r.cells[i] || (!r.cells[i].textContent.trim() && !r.cells[i].querySelector("img,.cfoto,figure")))) f.forEach((r) => r.cells[i]?.remove());
+  }
+  return c;
+}
+/* Títulos y datos que más salen en la wiki inglesa. Van en español porque la interfaz se traduce después. */
+const TITW = { Description: "Descripción", Quests: "Misiones", "Quest rewards": "Premio de misiones", Mods: "Accesorios", Locations: "Dónde aparece", Location: "Dónde está", Trading: "Trueques", "See also": "Mira también", Notes: "Notas", Biography: "Biografía", Behavior: "Cómo se comporta", Followers: "Sus guardias", Strategy: "Cómo ganarle", Equipment: "Equipo", "Follower Equipment": "Equipo de sus guardias", Gallery: "Fotos", Trivia: "Curiosidades", Dialogue: "Diálogo", Objectives: "Objetivos", Rewards: "Premios", Guide: "Guía", Crafting: "Fabricación", Hideout: "Refugio", "Usable Keys": "Llaves que se usan", Bosses: "Jefes", Extractions: "Salidas", Transits: "Tránsitos", Maps: "Planos", Wares: "Qué vende", "Loyalty Level Requirements": "Niveles de lealtad", Barters: "Trueques", "Items for sale": "A la venta", "Key Location": "Dónde está la llave", "Lock Location": "Qué abre", "Behind the Lock": "Qué hay dentro", Modules: "Módulos", Requirements: "Requisitos", Features: "Características", Variants: "Variantes",
+  Type: "Tipo", Slot: "Ranura", Weight: "Peso", "Grid size": "Casillas", "Sold by": "Lo vende", Recoil: "Retroceso", "Effective distance": "Alcance eficaz", Ergonomics: "Ergonomía", "Firing modes": "Modos de fuego", "Rate of fire (RPM)": "Cadencia (disparos/min)", "Accuracy (MOA)": "Precisión (MOA)", "Sighting range": "Alcance de la mira", Caliber: "Calibre", "Default ammo": "Munición de serie", "Muzzle velocity": "Velocidad de salida", "Default mag": "Cargador de serie", "Accepted ammunition": "Munición que acepta", Faction: "Facción", "Real name": "Nombre real", "Given by": "La da", "Loyalty level": "Lealtad", Duration: "Duración", "PMC players": "Jugadores PMC", Enemies: "Enemigos", Origin: "Origen", Services: "Servicios", Currencies: "Monedas", "Projectile speed": "Velocidad", Damage: "Daño", "Penetration power": "Penetración", "Armor damage %": "Daño al blindaje (%)", "Accuracy %": "Precisión (%)", "Recoil %": "Retroceso (%)", "Durability burn %": "Desgaste (%)", "Heat %": "Calor (%)", "Armor class": "Clase de blindaje", "Armor class #": "Clase de blindaje", Material: "Material", Durability: "Durabilidad", "Time to use": "Tiempo de uso", "Use time": "Tiempo de uso", Usage: "Uso", Effect: "Efecto", Uses: "Usos" };
+const pon = (t, l) => (l === "en" && E.idioma !== "en" && TITW[t]) || t;
+/** Un artículo de la wiki: ficha con foto a la izquierda y el texto en bloques a la derecha. */
+function articuloW(p, l, t) {
+  const c = vistaW(p.cuerpo), k = deWiki(p.titulo) || deWiki(t), ficha = c.querySelector(":scope>.infow,:scope>div>.infow"), bl = [["", []]], fuera = [];
+  ficha?.remove(); for (const n of [...c.childNodes]) { if (n.nodeName === "H2") bl.push([n.textContent.trim(), []]); else if (n.nodeType === 1 || n.textContent.trim()) bl.at(-1)[1].push(n); }
+  // «X is a Y in Escape from Tarkov» va de subtítulo; una entrada más larga, con la descripción.
+  let sub = ""; bl[0][0] ||= bl.length > 1 ? p.titulo : ""; const ent = bl[0][1], tx = ent.map((n) => n.textContent).join(" ").trim();
+  if (tx.length < 170 && bl.length > 1 && !ent.some((n) => n.querySelector?.("img,figure,table,details"))) { sub = tx; bl.shift(); } else if (bl[1]?.[0] === "Description") { bl[1][1].unshift(...ent); bl.shift(); }
+  const lleno = (x) => x.nodeType === 3 || !/^H[3-6]$/.test(x.nodeName), sec = bl.filter(([, x]) => x.some(lleno)).map(([n, x]) => {
+    const s = document.createElement("section"), d = document.createElement("div"); s.className = "vent"; d.className = "dentro textow"; d.append(...x); if (n) { const h = document.createElement("h2"); h.textContent = pon(n, l); if (!(n in TITW)) h.className = "textow"; s.append(h); } s.append(d);
+    s.corto = d.textContent.length < 620 && !d.querySelector("table,figure,details,.rejw,.galw"); if (!s.corto && !d.querySelector("table,figure,details,.rejw,.galw")) d.classList.add("colw"); return s;
+  });
+  const izq = document.createElement("div"), o = k?.t === "o" ? k.x : null; izq.className = "izq";
+  let dl = ficha?.querySelector("dl"); dl?.querySelectorAll(":scope>div").forEach((d) => {
+    const dt = d.querySelector("dt"), dd = d.querySelector("dd"), n = dt.textContent.trim(), g = dd.querySelector(".rejw") || (dd.querySelectorAll("li").length > 4 && dd.firstElementChild); dt.textContent = pon(n, l); dd.classList.add("textow");
+    if (g) { const s = document.createElement("section"), b = document.createElement("div"); s.className = "vent"; s.innerHTML = `<h2>${esc(pon(n, l))}</h2>`; b.className = "dentro textow"; b.append(g); s.append(b); fuera.push(s); d.remove(); }
+  });
+  if (!dl?.children.length) dl = null;
+  const pie = k?.img || "", foto = o ? `<div class="gran" style="--f:${k.col}"><img src="${foto2(o, "512")}" alt="${esc(o.n)}" ${SINFOTO}></div>` : pie ? `<img class="ancha" src="${k.t === "m" ? pie.replace("mapas/", "mapas/g/") : k.t === "j" ? k.x.pos || pie : pie}" alt="" ${SINFOTO}>` : "";
+  const precio = o && vale(o.i) ? datos([["Lo mejor al vender", `<b>${dinero(vende(o.i).v)}</b>`], flea(o.i) && ["Mercadillo, media 24 h", dinero(flea(o.i))], compra(o.i) && ["Comprar", dinero(compra(o.i).v)]]) : "";
+  if (foto || dl) { izq.innerHTML = `<section class="vent insp">${foto}<div class="dentro">${o ? '<p id="ui-texto"></p>' : ""}${precio}</div></section>`; if (dl) izq.querySelector(".dentro").append(dl); }
+  izq.insertAdjacentHTML("beforeend", ventana("Seguir leyendo", `<div class="tjs">${PORTADA[0][1].filter((x) => x[0] !== p.titulo).slice(0, foto || dl ? 5 : 11).map(([n, f, e]) => tarjeta(rutaW("en", n), fotoP(f), e, E.idioma === "en" ? "" : `<span class="textow">${esc(n)}</span>`, /^[jm]:/.test(f) ? "" : "ob")).join("")}</div>`));
+  const der = document.createElement("div"), art = document.createElement("div"); der.className = "dcha"; art.className = "artw"; const orden = [...sec.slice(0, 1), ...(sec[0]?.corto && sec[1]?.corto ? [sec[1]] : []), ...fuera]; orden.push(...sec.filter((x) => !orden.includes(x)));
+  // Los bloques cortos van de dos en dos; si sobra uno, ocupa todo el ancho.
+  for (let i = 0; i < orden.length; i++) if (orden[i].corto && orden[i + 1]?.corto) { orden[i].classList.add("med"); orden[++i].classList.add("med"); }
+  art.append(...orden); art.insertAdjacentHTML("beforeend", `<div id="ui-wmas">${masW(k)}</div>${pieW(l, p.titulo)}`); der.append(art);
+  const f = document.createElement("div"); f.className = "ficha artf"; izq.lastElementChild.classList.add("seguir"); f.append(izq, der); return { f, k, o, sub };
+}
+/** Bloques de cierre con lo parecido que tiene RAIDMAP. */
+function masW(k) {
+  if (!k) return "";
+  if (k.t === "o") { const c = k.x.cats[0], l = G.o.filter((o) => o !== k.x && !o.preset && o.cats[0] === c).sort((a, b) => vale(b.i) - vale(a.i)).slice(0, 12), q = usoQ(k.x.i).slice(0, 8); return (q.length ? ventana("Misiones que lo piden", tarjetasQ(q)) : "") + (l.length ? ventana("Del mismo tipo", `<div class="tjs">${l.map((o) => tarjetaO(o, vale(o.i) ? dinero(vale(o.i)) : esc(o.c))).join("")}</div>`) : ""); }
+  if (k.t === "q") return otrasQ(k.x);
+  if (k.t === "j") return ventana("Otros jefes", `<div class="tjs">${G.jefesO.filter((b) => b !== k.x && !b.pred && b.img && !b.z.every((z) => z.con)).slice(0, 12).map((b) => tarjeta(enlaceJ(b), b.img, b.n, zonasJ(b).slice(0, 2).map((z) => `${esc(z.n)} ${pct(z.c)}`).join(", "), "ob")).join("")}</div>`);
+  if (k.t === "t") return ventana("Sus misiones", tarjetasQ(G.q.filter((q) => q.c === k.x && sirve(q)).slice(0, 12)));
+  return ventana("Otros mapas", `<div class="tjs">${IDX.maps.filter((m) => m !== k.x).map((m) => tarjeta("#/mapa/" + m.slug, `assets/mapas/${m.slug}.webp`, m.name, `${m.duration} min`)).join("")}</div>`);
+}
 P.wiki = (r) => {
   if (!r) {
     despues = () => V.wq && buscaWiki(V.wq);
+    const tj = (n, f, e) => tarjeta(rutaW("en", n), fotoP(f), e || n, e && E.idioma !== "en" ? `<span class="textow">${esc(n)}</span>` : "", /^[jm]:/.test(f) ? "" : "ob"), jefes = G.jefesO.filter((b) => !b.pred && b.img && !b.z.every((z) => z.con));
     return `<div class="cab"><h1>Wiki</h1></div><p class="intro">La wiki de la comunidad, sin salir de aquí. Las fotos de sitios se ven y se amplían; el resto se abren en Fandom. La inglesa es la más completa y al día.</p><form class="filtros" id="ui-fwiki"><input class="campo" type="search" name="q" value="${esc(V.wq ?? "")}" placeholder="Buscar en la wiki" aria-label="Buscar en la wiki"><button class="btn">Buscar</button></form><div id="ui-rwiki"></div>
-    ${PORTADA2[E.idioma] ? ventana(LENGUA[E.idioma], `<div class="chips">${PORTADA2[E.idioma].map((t) => `<a class="btn" href="${rutaW(E.idioma, t)}">${esc(t)}</a>`).join("")}</div>`) : ""}${PORTADA.map(([n, l]) => ventana(n, `<div class="chips">${l.map((t) => `<a class="btn" href="${rutaW("en", t)}">${esc(t)}</a>`).join("")}</div>`)).join("")}<p><a class="btn" href="${esc(FANDOM + (E.idioma === "en" ? "" : "/" + E.idioma))}" target="_blank" rel="noopener">Portada de la wiki</a></p>${pieW("en", "Escape from Tarkov Wiki")}`;
+    ${PORTADA.map(([n, l]) => ventana(n, `<div class="tjs">${l.map((x) => tj(...x)).join("")}</div>`)).join("")}${ventana("Mapas", `<div class="tjs">${IDX.maps.map((m) => tj(tituloW(m.wiki || m.name), "m:" + m.slug)).join("")}</div>`)}${ventana("Jefes", `<div class="tjs">${jefes.map((b) => tarjeta(rutaW("en", (b.en || b.n).replace(/ \(.*/, "")), b.img, b.n, zonasJ(b).slice(0, 2).map((z) => esc(z.n)).join(", "), "ob")).join("")}</div>`)}
+    ${PORTADA2[E.idioma] ? ventana(LENGUA[E.idioma], `<div class="chips">${PORTADA2[E.idioma].map((t) => `<a class="btn" href="${rutaW(E.idioma, t)}">${esc(t)}</a>`).join("")}</div>`) : ""}<p><a class="btn" href="${esc(FANDOM + (E.idioma === "en" ? "" : "/" + E.idioma))}" target="_blank" rel="noopener">Portada de la wiki</a></p>${pieW("en", "Escape from Tarkov Wiki")}`;
   }
   const l = r.match(/^(es|ru)(?::|%3A)/i)?.[1].toLowerCase() || "en", t = tituloW(l === "en" ? r : r.replace(/^..(:|%3A)/i, "")); document.title = t + " · RAIDMAP";
   despues = async () => {
     const z = $("wiki"); if (!z) return;
-    try { const p = await leeWiki(l, t); if (!z.isConnected) return; z.innerHTML = `<div class="cab"><h1>${esc(p.titulo)}</h1>${p.otros.map((x) => `<a class="btn" href="${esc(rutaW(x.lang, x.title))}">${LENGUA[x.lang]}</a>`).join("")}</div>`; z.append(p.cuerpo.cloneNode(true)); z.insertAdjacentHTML("beforeend", pieW(l, p.titulo)); } catch (e) { if (z.isConnected) z.innerHTML = `<div class="cab"><h1>${esc(t)}</h1></div>` + falloW(l, t, e); }
+    try {
+      const p = await leeWiki(l, t); if (!z.isConnected) return; const { f, k, o, sub } = articuloW(p, l, t), n = k && l !== E.idioma ? k.n : p.titulo;
+      z.innerHTML = cabF([["#/wiki", "Wiki"], ...(k ? [[{ o: "#/objetos", j: "#/jefes", m: "#/", q: "#/misiones", t: "#/comerciantes" }[k.t], { o: "Objetos", j: "Jefes", m: "Mapas", q: "Misiones", t: "Comerciantes" }[k.t]]] : [])], n, `${sub ? `<span class="textow">${esc(sub)}</span> · ` : n !== p.titulo ? `<span>${esc(p.titulo)}</span> · ` : ""}<span>${{ en: "artículo en inglés", es: "artículo en español", ru: "artículo en ruso" }[l]}</span>`, (k ? `<a class="btn fuerte" href="${k.h}">Ver su ficha completa</a>` : "") + p.otros.map((x) => `<a class="btn" href="${esc(rutaW(x.lang, x.title))}">${LENGUA[x.lang]}</a>`).join(""));
+      z.append(f); if (o) unaVez("data/guia/textos.json").then((x) => { const c = $("texto"); if (c && x[o.i]) c.textContent = x[o.i]; }).catch(() => {});
+    } catch (e) { if (z.isConnected) z.innerHTML = `<div class="cab"><h1>${esc(t)}</h1></div>` + falloW(l, t, e); }
   };
-  return `<p><a class="en" href="#/wiki">Buscar otra página</a></p><div id="ui-wiki"><p class="vacio">Cargando ${esc(t)}…</p></div>`;
+  return `<div id="ui-wiki"><p class="vacio">Cargando ${esc(t)}…</p></div>`;
 };
 async function buscaWiki(q) {
   V.wq = q.trim(); const z = $("rwiki"); if (!z) return; if (!V.wq) { z.innerHTML = ""; return; } z.innerHTML = vacio("Buscando…");
@@ -2047,7 +2195,7 @@ async function buscaWiki(q) {
 async function guiaWiki(w) {
   const z = $("guiaw"), t = tituloW(w); if (!z) return;
   const pon = (h, l = "en") => { if (z.isConnected) { z.hidden = false; z.innerHTML = `<h2>Guía de la wiki <small>${l === "ru" ? "en ruso" : "en inglés"}</small></h2><div class="dentro">${h}</div>`; } };
-  const parte = (p) => { const c = document.createElement("div"); c.className = "textow"; let va = false; for (const n of p.cuerpo.children) { if (n.tagName === "H2") { va = /guide|walkthrough|location|gallery|map|note|выполнение|прохождение|гайд|важно|примечани/i.test(n.textContent); continue; } if (va) c.append(n.cloneNode(true)); } return c.textContent.trim() ? c : null; };
+  const parte = (p) => { const c = document.createElement("div"); c.className = "textow"; let va = false; for (const n of vistaW(p.cuerpo).children) { if (n.tagName === "H2") { va = /guide|walkthrough|location|gallery|map|note|выполнение|прохождение|гайд|важно|примечани/i.test(n.textContent); continue; } if (va) c.append(n.cloneNode(true)); } return c.textContent.trim() ? c : null; };
   pon(vacio("Cargando la guía…"));
   try {
     let l = "en", p = await leeWiki("en", t), c = parte(p), tt = t; const o = p.otros.find((x) => x.lang === E.idioma);
@@ -2057,7 +2205,7 @@ async function guiaWiki(w) {
 }
 
 /* ── Navegación de la guía ── */
-const CONPROG = new Set(["logros", "prestigio", "habilidades", "calculadoras"]), LIBRE = new Set(["", "wiki", "menu"]);
+const CONPROG = new Set(["perfil", "logros", "prestigio", "habilidades", "calculadoras"]), LIBRE = new Set(["", "menu"]);
 const guiaAbierta = () => document.body.classList.contains("guia");
 const dondeG = () => PADRE[rutaG.split("/")[0]] ?? rutaG.split("/")[0], titulo = (r) => MENU.find((m) => m && m[0] === r)[1];
 const enlaceM = (r, n, si) => `<a href="#/${r}" ${si ? 'aria-current="page"' : ""}>${n}</a>`;
@@ -2069,7 +2217,7 @@ function pintaMenu() {
 }
 const indice = () => `<div class="menu">${[["Explorar", ["", "jefes", "wiki"]], ...GRUPOS.filter((x) => x[1].length > 1)].map(([n, l]) => `<div><h2>${n}</h2>${l.map((r) => enlaceM(r, titulo(r))).join("")}</div>`).join("")}</div>`;
 P.menu = () => `<div class="cab"><h1>RAIDMAP</h1><select class="idioma" data-idioma aria-label="Idioma / Language / Язык">${Object.entries(LENGUA).map(([k, n]) => `<option value="${k}" ${k === E.idioma ? "selected" : ""}>${n}</option>`).join("")}</select></div>${indice()}${credito()}`;
-const credito = () => `<p class="nota credito">${IDX.built ? `Datos de ${haceRato(Date.parse(IDX.built))}. Los precios del Mercadillo se piden al abrir la página. ` : ""}Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Las fotos son de los autores de la wiki, con licencia <a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
+const credito = () => `<p class="nota credito">${IDX.built ? `Datos de ${haceRato(Date.parse(IDX.built))}. Los precios del Mercadillo se actualizan solos cada 5 minutos. ` : ""}Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Las fotos son de los autores de la wiki, con licencia <a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
 const alturas = {};
 async function pintaGuia(arriba) {
   const yo = ++turnoG, c = $("gcuerpo"), [pag, ...resto] = rutaG.split("/"), arg = resto.join("/");
@@ -2100,7 +2248,7 @@ function pintaIndice() {
   const n = $("indp"), c = $("gcuerpo"); if (!n) return; const l = [...c.querySelectorAll(".dcha .vent>h2")].filter((x) => x.offsetParent);
   l.forEach((x, i) => (x.parentNode.id = "sec" + i)); const txt = (x) => [...x.childNodes].filter((y) => y.nodeName !== "SMALL").map((y) => y.textContent).join("").trim();
   const h = l.map((x, i) => `<button data-va="sec${i}">${esc(txt(x))}</button>`).join(""); if (n.h !== h) { n.innerHTML = n.h = h; } n.hidden = l.length < 3;
-  const z = c.querySelector(".ficha>.izq"); z?.classList.toggle("fija", z.offsetHeight < $("guia").querySelector(".gdcha").clientHeight - 90); dondeVoy();
+  const z = c.querySelector(".ficha>.izq"); if (z) { z.classList.add("fija"); z.style.top = Math.min(64, $("guia").querySelector(".gdcha").clientHeight - z.offsetHeight - 20) + "px"; } dondeVoy();
 }
 function dondeVoy() {
   const n = $("indp"); if (!n || n.hidden) return; const g = $("guia").querySelector(".gdcha"), y = g.getBoundingClientRect().top + 90, b = [...n.children]; if (!b.length) return;
@@ -2822,9 +2970,9 @@ async function abre(id) {
   const m = IDX.maps.find((x) => x.slug === id || x.variants.some((v) => v.id === id)) || IDX.maps[0], v = m.variants.find((x) => x.id === id) || m.variants[0];
   const yo = ++turno, mismo = DEF?.id === v.id, mismoPlano = MAPA === m && map;
   let datos;
-  const fs = Promise.all([fotosDe(m.slug), fotosDe("cajas")]);
+  const fs = Promise.all([fotosDe(m.slug), fotosDe("cajas")]), pv = Promise.race([pidePrecios(E.modo), new Promise((r) => setTimeout(r, 900))]);
   try { datos = await json(`data/${E.modo}/${v.id}.json`); } catch { if (yo === turno) avisa("No he podido cargar los datos del mapa. Comprueba la conexión e inténtalo otra vez."); return; }
-  [FOT, CAJ] = await fs;
+  [FOT, CAJ] = await fs; await pv;
   if (yo !== turno) return;
   globo();
   if (MAPA && !mismo) { T.yo = null; E.fin = 0; }
@@ -2939,7 +3087,7 @@ new ResizeObserver(() => map?.invalidateSize({ animate: false })).observe($("lie
 
 (async () => {
   document.querySelector("#ui-foco button").innerHTML = ico("cerrar"); $("busca").insertAdjacentHTML("afterbegin", ico("lupa"));
-  try { const [i, o] = await Promise.all([json("data/index.json"), json("data/items.json")]); IDX = i; OBJ = o.items; OBJ.precios = o.prices; }
+  try { const [i, o] = await Promise.all([json("data/index.json"), json("data/items.json")]); IDX = i; OBJ = o.items; OBJ.precios = o.prices; OBJ.venta = o.venta; }
   catch { if (!$("gcuerpo").dataset.previa) document.body.innerHTML = '<p style="padding:24px">No se han podido cargar los datos. Recarga la página; si la has abierto como archivo, súbela a un servidor o usa GitHub Pages.</p>'; return; }
   await Promise.all(["600 15px Onest", "800 40px 'Sofia XC'"].map((f) => document.fonts?.load(f, "aЯ"))).catch(() => {});
   document.querySelectorAll("[data-idioma]").forEach((x) => (x.value = E.idioma)); document.querySelector("#ui-barramenu .mv").innerHTML = ico("menu"); $("mapa").insertAdjacentHTML("beforeend", ico("abajo")); $("gbusca").insertAdjacentHTML("afterbegin", ico("lupa"));

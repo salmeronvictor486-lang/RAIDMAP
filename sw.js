@@ -1,6 +1,6 @@
 /* Guarda la web, los datos que se hayan visto y los planos SVG para poder abrirlos sin conexión.
    Siempre pide primero la versión nueva; la copia solo se usa si no hay red. */
-const CACHE = "raidmap-11";
+const CACHE = "raidmap-12";
 const BASE = ["./", "index.html", "assets/leaflet.js", "assets/leaflet.css", "assets/icon.svg", "assets/onest-latin.woff2", "assets/onest-cirilico.woff2", "assets/onest-rublo.woff2", "assets/sofia-latin.woff2", "assets/sofia-cirilico.woff2", "assets/planos/planos.json", "idiomas/en.json", "idiomas/ru.json"];
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE))); });
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n !== CACHE).map((n) => caches.delete(n)))).then(() => self.clients.claim())));

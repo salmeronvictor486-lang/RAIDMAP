@@ -339,6 +339,9 @@ body.guia #ui-guia{display:grid}
 .precios{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:18px}
 .precios>div{background:var(--panel2);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px;align-content:start}.precios small,.precios span{color:var(--tenue);font-size:13.5px}.precios span span.bien{color:var(--pmc)}.precios span span.mal{color:#ff8a76}.precios b{font:800 33px/1 var(--cond)}
 .precios>div:first-child b{color:var(--luz)}
+.nuevo{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:var(--r);padding:12px 12px 12px 18px;margin-bottom:24px;box-shadow:inset 3px 0 var(--luz)}.nuevo p{margin:0 auto 0 0;color:var(--tenue)}.nuevo b{color:var(--tinta)}
+.pasos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}.pasos .leal{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.nref{width:70px;min-height:38px;background:var(--panel2);border:1px solid transparent;border-radius:8px;padding:0 8px;flex:none}.pasos .obj1 img{width:40px;height:40px}.pasos .niveles button{min-width:31px}.dentro>.filtros{margin:0}.pasos .vent{margin:0 0 16px}.suelto{margin:30px 0 8px}.intro.dos{margin-top:0}.filasq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:0 36px;margin-bottom:18px}.filasq .lin{border-top:0;border-bottom:1px solid var(--linea);padding:9px 0}.filasq .chips{flex:none}.filasq .btn{min-height:38px;padding:0 13px}.filasq .btn[aria-pressed=true]{background:var(--luz);color:var(--sobre)}
+.sale{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.sale .en{text-align:left}.kappa{max-width:90ch;margin:0 0 14px}.bar span a{color:inherit;text-underline-offset:3px}.priv{max-width:860px}.priv p,.priv li{line-height:1.6}.priv p:first-child{margin-top:0}
 .dos2{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}
 .lin{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:7px 0;min-height:44px;border-top:1px solid var(--linea)}.lin:first-of-type{border-top:0}
 .lin>.obj1{min-width:0}.obj1>span{min-width:0}.lin>b{white-space:nowrap;margin-left:auto;font-weight:600}.lin>:last-child:not(:first-child){text-align:right}
@@ -1577,8 +1580,8 @@ function tabla(id, cols, filas, orden, nada = "Nada con esos filtros.") {
 const P = {};
 const MENU = [["", "Mapas"], ["objetos", "Objetos"], ["municion", "Munición"], ["llaves", "Llaves"], ["valor", "Qué lootear"], 0, ["misiones", "Misiones"], ["eventos", "Eventos"], ["pendientes", "Lo que necesito"], ["refugio", "Refugio"], ["perfil", "Mi PMC"], 0, ["comerciantes", "Comerciantes"], ["trueques", "Trueques"], ["fabricacion", "Fabricación"], ["calculadoras", "Calculadoras"], 0, ["jefes", "Jefes"], ["logros", "Logros"], ["prestigio", "Prestigio"], ["temporada", "Temporada"], ["habilidades", "Habilidades"], ["wiki", "Wiki"]];
 /** Secciones de la cabecera y las páginas de cada una. */
-const GRUPOS = [["Mapas", [""]], ["Objetos", ["objetos", "municion", "llaves", "valor"]], ["Progreso", ["misiones", "eventos", "pendientes", "refugio", "perfil", "logros", "prestigio", "temporada", "habilidades"]], ["Comercio", ["comerciantes", "trueques", "fabricacion", "calculadoras"]], ["Jefes", ["jefes"]], ["Wiki", ["wiki"]]];
-const PADRE = { objeto: "objetos", mision: "misiones", comerciante: "comerciantes", jefe: "jefes", mapa: "" };
+const GRUPOS = [["Mapas", [""]], ["Objetos", ["objetos", "municion", "llaves", "valor"]], ["Misiones", ["misiones", "eventos", "pendientes", "temporada"]], ["Mi PMC", ["perfil", "refugio", "logros", "prestigio", "habilidades"]], ["Comercio", ["comerciantes", "trueques", "fabricacion", "calculadoras"]], ["Jefes", ["jefes"]], ["Wiki", ["wiki"]]];
+const PADRE = { empezar: "perfil", objeto: "objetos", mision: "misiones", comerciante: "comerciantes", jefe: "jefes", mapa: "" };
 
 /* Inicio y mapas */
 P[""] = () => {
@@ -1592,7 +1595,7 @@ P[""] = () => {
       g && `<span>Goons: <b>${esc(nombreMapa(g.m))}</b> ${haceRato(g.t)}</span>`, t && `<span>Repone antes: <b>${esc(t.n)}</b> <b data-rep="${t.i}"></b></span>`].filter(Boolean).join(""); late();
   };
   const g = IDX.goons[E.modo]?.[0], ve = IDX.maps.find((m) => m.slug === V.portada) || IDX.maps.find((m) => m.variants.some((v) => v.id === E.mapa)) || IDX.maps[0]; V.portada = ve.slug;
-  return `<section class="heroe" id="ui-heroe">${heroe(ve)}</section><section class="elige"><header><h2>Elige mapa</h2><div id="ui-estado"></div></header>
+  return `<section class="heroe" id="ui-heroe">${heroe(ve)}</section><section class="elige">${nuevo() && !E.singuia ? `<aside class="nuevo"><p><b>¿Primera vez aquí?</b> Di tu nivel y las misiones que llevas, y cada mapa te enseñará lo tuyo.</p><a class="btn fuerte" href="#/empezar">Empezar</a><button class="btn" data-act="singuia">Ahora no</button></aside>` : ""}<header><h2>Elige mapa</h2><div id="ui-estado"></div></header>
   <div id="ui-rejilla">${IDX.maps.map((m) => `<div class="mapa ${m === ve ? "ve" : ""}" data-mapa="${m.slug}"><button data-abre="${m.slug}"><span class="foto" style="background-image:url(assets/mapas/${m.slug}.webp)"></span><span class="t"><strong>${esc(m.name)}</strong><span>${m.duration} min${m.scav ? "" : " · solo PMC"}</span><span class="cq"></span></span>${g?.m === m.slug ? `<em>Goons ${haceRato(g.t)}</em>` : ""}</button></div>`).join("")}</div>
   <section class="tablon"><header><h2><span>Antes de entrar en <span id="ui-plan-n">${esc(ve.name)}</span></span></h2><label class="tunivel">Tu nivel <input class="campo" type="number" min="1" max="79" data-pf="nivel" value="${perfil().nivel}"></label></header>${planCaja()}</section>
   <section class="tablon" id="ui-ahora" hidden></section><section class="tablon"><header><h2>Guía de cada mapa</h2></header><nav class="guias">${IDX.maps.map((m) => `<a href="#/mapa/${m.slug}">${esc(m.name)}</a>`).join("")}</nav></section>${credito()}</section>`;
@@ -1821,13 +1824,13 @@ const estrellaQ = (q) => { const s = siguiendo().has(q.id); return `<button clas
 const barra = (n, a, b) => `<div class="bar"><span>${n}</span><b>${num(a)} de ${num(b)}</b><i style="--p:${b ? (a / b) * 100 : 0}%"></i></div>`;
 P.misiones = () => {
   const l = G.q.filter(sirve), k = l.filter((q) => q.kp), f = l.filter((q) => q.lk), h = (x) => x.filter(hecha).length;
-  return { h: `<div class="cab"><h1>Misiones</h1><a class="btn" href="#/perfil">Nivel ${perfil().nivel}</a></div><div class="bars">${barra("Del juego", h(l), l.length)}${barra("Kappa", h(k), k.length)}${f.length ? barra("Farero", h(f), f.length) : ""}</div>
+  return { h: `<div class="cab"><h1>Misiones</h1><a class="btn" href="#/perfil">Nivel ${perfil().nivel}</a></div><div class="bars">${barra("Del juego", h(l), l.length)}${barra(KAPPA, h(k), k.length)}${f.length ? barra("Farero", h(f), f.length) : ""}</div>
     ${fBot("qg", [["", `Todas <small>${G.q.length + G.x.length}</small>`], ["juego", `Del juego <small>${G.q.length}</small>`], ...Object.entries({ act: "Eventos activos", pov: "Povodyr", his: "Historia", ar: "Arena", otr: "Otras", pas: "Eventos pasados", ret: "Retiradas" }).map(([g, n]) => [g, `${n} <small>${[...G.q, ...G.x].filter((q) => (q.g || q.gx) === g).length}</small>`])])}
     ${fBot("qe", [["", "Cualquiera"], ["disp", "Disponibles"], ["sigo", "En curso"], ["no", "Sin hacer"], ["si", "Hechas"]])}
-    ${filtros(fTxt("qq", "Buscar misión u objetivo"), fSel("qt", "Comerciante", [["", "Todos"], ...G.t.map((t, i) => [i, t.n]).filter(([i]) => G.q.some((q) => q.c === i))]), fSel("qm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("qk", "Solo Kappa"))}`, lista: () => {
+    ${filtros(fTxt("qq", "Buscar misión u objetivo"), fSel("qt", "Comerciante", [["", "Todos"], ...G.t.map((t, i) => [i, t.n]).filter(([i]) => G.q.some((q) => q.c === i))]), fSel("qm", "Mapa", [["", "Todos"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("qk", "Solo para Kappa"))}`, lista: () => {
     const ok = buscaTxt("qq"), s = siguiendo();
     const l2 = [...(V.qg && V.qg !== "juego" ? l.filter((q) => q.gx === V.qg) : l), ...(V.qg === "juego" ? [] : G.x.filter((q) => !V.qg || q.g === V.qg))].filter((q) => (!V.qe || { disp: disponible(q), sigo: s.has(q.id), no: !hecha(q), si: hecha(q) }[V.qe]) && (!V.qt || q.c === +V.qt) && (!V.qm || q.m === V.qm || (q.g && mapasQ(q).includes(V.qm)) || q.o.some((o) => o.m?.includes(V.qm))) && (!V.qk || q.kp) && ok(plano(q.n + " " + q.en + " " + q.o.map((o) => o.d).join(" "))));
-    return `<p class="cuenta">${l2.length} misiones${V.qe === "disp" ? ` que puedes hacer con nivel ${perfil().nivel}. Marca las hechas y saldrán las siguientes. Faltan ${l.filter(quiza).length} que el juego abre por diálogo o avance: síguelas con la estrella cuando te las den.` : ""}</p>` + tabla("mis", [
+    return `<p class="cuenta">${l2.length} misiones${V.qe === "disp" ? ` que puedes hacer con nivel ${perfil().nivel}. Marca las hechas y saldrán las siguientes. Faltan ${l.filter(quiza).length} que el juego abre por diálogo o avance: síguelas con la estrella cuando te las den.` : ""}</p>${V.qk ? notaKappa() : ""}` + tabla("mis", [
       { k: "n", n: "Misión", v: (q) => q.n, h: (q) => `<div class="qn ${yaNo(q) ? "vieja" : ""}">${caja(q)}${q.g ? '<i class="sigue"></i>' : estrellaQ(q)}<a class="obj1" href="#/mision/${q.s}">${imgQ(q) ? `<img class="mini2" src="${imgQ(q)}" alt="" loading="lazy" ${SINFOTO}>` : ""}<span><b>${esc(q.n)}</b><small>${[q.en !== q.n && `<span>${esc(q.en)}</span>`, (q.g || q.gx) && `<span class="marca ${(q.g || q.gx) === "act" ? "viva" : ""}">${GRUPOQ[q.g || q.gx]}</span>`].filter(Boolean).join(" ")}</small></span></a></div>` },
       { k: "c", n: "Comerciante", v: (q) => (q.c >= 0 ? q.c : null), h: (q) => (q.c >= 0 ? cara(q.c) : '<span class="tenue">Historia</span>') }, { k: "l", n: "Nivel", num: 1, v: (q) => (q.g ? q.l || (q.g === "act" ? 0 : yaNo(q) ? 1e3 : 999) : q.l || 1), h: (q) => q.l || (q.g ? "–" : 1) },
       { k: "m", n: "Mapas", op: 1, v: (q) => mapasQ(q)[0] ?? null, h: (q) => mapasQ(q).map((m) => esc(nombreMapa(m))).join(", ") }, { k: "x", n: "Experiencia", num: 1, op: 1, v: (q) => q.x || 0, h: (q) => num(q.x || 0) },
@@ -1883,7 +1886,7 @@ P.mision = (s) => {
   ${q.pre || sig.length ? ventana("Cadena", `${q.pre ? `<h3>Antes hay que</h3>${q.pre.map(([i, s]) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">${/failed/.test(s) && !/complete/.test(s) ? "fallarla" : /active/.test(s) ? "tenerla aceptada" : "completarla"} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}${faltan.length > 1 ? `<p class="nota">En total te quedan ${faltan.length} misiones por delante.</p>` : ""}` : ""}${sig.length ? `<h3>Abre el paso a</h3>${sig.map((i) => `<p class="lin">${enlaceQ(G.q[i])}<span class="tenue">nivel ${G.q[i].l || 1} · ${esc(G.t[G.q[i].c].n)}</span></p>`).join("")}` : ""}`) : ""}${otrasQ(q)}</div></div>`;
 };
 /** Todas las misiones que hay que completar antes de una. */
-function previas(q, vistas = new Set()) { for (const [i, s] of q.pre || []) if (/complete/.test(s) && !vistas.has(G.q[i])) { vistas.add(G.q[i]); previas(G.q[i], vistas); } return [...vistas]; }
+function previas(q, vistas = new Set()) { if (q.g) for (const x of previasX(q)) if (!vistas.has(x)) { vistas.add(x); previas(x, vistas); } for (const [i, s] of q.pre || []) if (/complete/.test(s) && !vistas.has(G.q[i])) { vistas.add(G.q[i]); previas(G.q[i], vistas); } return [...vistas]; }
 function marcaHecha(id) {
   const p = perfil(), q = G.q.find((x) => x.id === id) || G.x.find((x) => x.id === id), l = new Set(p.hechas);
   if (l.has(id)) { l.delete(id); } else { const a = previas(q).filter((x) => !l.has(x.id)); l.add(id); a.forEach((x) => l.add(x.id)); if (a.length) avisa(`También he marcado ${a.length === 1 ? "la misión anterior" : `las ${a.length} misiones anteriores`}: hay que hacerlas para llegar a esta.`); const s = siguiendo(); [id, ...a.map((x) => x.id)].forEach((x) => s.delete(x)); E.sigo[E.modo] = [...s]; }
@@ -1897,11 +1900,43 @@ function necesidades(fi = V) {
   if (!fi.nq) G.h.forEach((h, hi) => h.l.forEach((l) => { if (l.l > nivelH(hi) && (!fi.nd || l.l === nivelH(hi) + 1)) for (const [i, n, fir] of l.o || []) if (i !== G.rub) pon(i, n, `<a class="en" href="#/refugio">${esc(h.n)} ${l.l}</a>`, fir); }));
   return [...m.values()];
 }
-P.pendientes = () => ({ h: `<div class="cab"><h1>Lo que necesito</h1></div><p class="intro">Objetos que piden tus misiones sin hacer y las mejoras del refugio que te faltan. Apunta lo que ya tienes guardado.</p>${filtros(fTxt("nn", "Buscar objeto"), fChk("nd", "Solo lo que puedo hacer ahora"), fChk("nk", "Solo Kappa"), fChk("nq", "Sin refugio"), fChk("nf", "Solo encontrado en raid"))}`, lista: () => {
-  const ok = buscaTxt("nn"), t = perfil().tengo, k = (x) => G.o[x.i].id + (x.fir ? "f" : ""), l = necesidades().filter((x) => ok(G.o[x.i].bus) && (!V.nf || x.fir)), f = (x) => Math.max(0, x.n - (t[k(x)] || 0));
+const esDinero = (i) => G.cats[G.o[i].cats.at(-1)]?.s === "money" && G.o[i].s !== "gp-coin";
+P.pendientes = () => ({ h: `<div class="cab"><h1>Lo que necesito</h1><a class="btn" href="#/empezar">Poner mi progreso</a></div><p class="intro">Lo que piden tus misiones y las mejoras del refugio, y en qué mapas sale. Apunta lo que ya tienes guardado.</p>${fBot("nv", [["", "Para lo que puedo hacer ahora"], ["todo", "Todo lo que me queda"]])}${filtros(fTxt("nn", "Buscar objeto"), fSel("nm", "Sale en", [["", "Cualquier mapa"], ...IDX.maps.map((m) => [m.slug, m.name])]), fChk("nf", "Solo encontrado en raid"), fChk("nk", "Solo Kappa"), fChk("nq", "Sin refugio"))}`, lista: () => {
+  const ok = buscaTxt("nn"), t = perfil().tengo, k = (x) => G.o[x.i].id + (x.fir ? "f" : ""), todo = necesidades({ ...V, nd: !V.nv && !V.nk }), sale = (x) => Object.entries(G.donde.loot[x.i] || {}).sort((a, b) => b[1] - a[1]);
+  const l = todo.filter((x) => !esDinero(x.i) && ok(G.o[x.i].bus) && (!V.nf || x.fir) && (!V.nm || G.donde.loot[x.i]?.[V.nm])), f = (x) => Math.max(0, x.n - (t[k(x)] || 0)), din = todo.filter((x) => esDinero(x.i));
   const total = l.reduce((s, x) => s + (x.fir ? 0 : (compra(x.i)?.v || 0) * f(x)), 0);
-  return `<p class="cuenta">${l.filter((x) => !f(x)).length} de ${l.length} completos · comprar lo que se puede comprar: ${dinero(total)}</p>` + tabla("nec", [{ k: "n", n: "Objeto", v: (x) => G.o[x.i].n, h: (x) => objeto1(x.i, x.fir ? '<span class="marca">encontrado en raid</span>' : "") }, { k: "t", n: "Tengo", num: 1, v: (x) => (t[k(x)] || 0) / x.n, h: (x) => `<span class="cuantos"><button data-tengo="${k(x)}" data-mas1="-1" aria-label="Quitar uno">–</button><b>${t[k(x)] || 0}/${num(x.n)}</b><button data-tengo="${k(x)}" data-mas1="1" aria-label="Sumar uno">+</button></span>` }, { k: "f", n: "Faltan", num: 1, op: 1, v: f, h: (x) => f(x) || '<span class="bien">✓</span>' }, { k: "p", n: "Comprar", num: 1, op: 1, v: (x) => (x.fir ? null : (compra(x.i)?.v ?? null)), h: (x) => (x.fir ? "" : dinero(compra(x.i)?.v)) }, { k: "d", n: "Para", op: 1, h: (x) => x.de.slice(0, 5).join(", ") + (x.de.length > 5 ? ` y ${x.de.length - 5} más` : "") }], l, ["f", 1], "Nada pendiente con esos filtros.");
+  return `<p class="cuenta">${l.filter((x) => !f(x)).length} de ${l.length} completos · comprar lo que falta: ${dinero(total)}${din.length ? ` · también piden ${din.map((x) => `${num(x.n)} ${esc(G.o[x.i].c)}`).join(" + ")}` : ""}</p>` + tabla("nec", [
+    { k: "n", n: "Objeto", v: (x) => G.o[x.i].n, h: (x) => objeto1(x.i, x.fir ? '<span class="marca">encontrado en raid</span>' : "") },
+    { k: "s", n: "Dónde sale", op: 1, v: (x) => sale(x).length || null, h: (x) => { const d = sale(x), v = V.nm ? d.filter((y) => y[0] === V.nm) : d.slice(0, 2); return v.length ? `<div class="sale">${v.map(([m]) => verEn(x.i, m)).join("")}${d.length > v.length ? `<small class="tenue">y ${d.length - v.length} más</small>` : ""}</div>` : '<span class="tenue">No sale suelto</span>'; } },
+    { k: "t", n: "Tengo", num: 1, v: (x) => (t[k(x)] || 0) / x.n, h: (x) => `<span class="cuantos"><button data-tengo="${k(x)}" data-mas1="-1" aria-label="Quitar uno">–</button><b>${num(t[k(x)] || 0)}/${num(x.n)}</b><button data-tengo="${k(x)}" data-mas1="1" aria-label="Sumar uno">+</button></span>` },
+    { k: "f", n: "Faltan", num: 1, op: 1, v: (x) => (f(x) ? (x.fir ? 1e6 : 0) + Math.min(f(x), 999999) : -1), h: (x) => (f(x) ? num(f(x)) : '<span class="bien">✓</span>') },
+    { k: "p", n: "Comprarlo", num: 1, op: 1, v: (x) => (x.fir ? null : compra(x.i) ? compra(x.i).v * f(x) : null), h: (x) => (x.fir ? '<span class="tenue">no vale comprado</span>' : compra(x.i) ? dinero(compra(x.i).v * f(x)) + (f(x) > 1 ? `<small>${dinero(compra(x.i).v)} cada uno</small>` : "") : dinero()) },
+    { k: "d", n: "Para", op: 1, h: (x) => { const d = [...new Set(x.de)]; return d.slice(0, 3).join(", ") + (d.length > 3 ? ` y ${d.length - 3} más` : ""); } }], l, ["f", 1], "Nada pendiente con esos filtros.");
 } });
+/** Botón que abre un mapa con ese objeto resaltado. */
+const verEn = (i, m) => `<button class="en" data-ver="obj" data-id="${G.o[i].id}" data-en="${m}">${esc(nombreMapa(m))}</button>`;
+
+/* ── Primeros pasos ── */
+/** Alguien que acaba de llegar: no ha dicho nada de su personaje en este modo. */
+const nuevo = () => { const p = perfil(); return p.nivel === 1 && !p.fac && !p.hechas.length && !Object.keys(p.h).length && !siguiendo().size; };
+/** La tienes ahora en el juego: las anteriores están hechas y esta se sigue en los mapas. */
+function laTengo(id) {
+  const p = perfil(), q = G.q.find((x) => x.id === id) || G.x.find((x) => x.id === id), s = siguiendo(), l = new Set(p.hechas);
+  if (s.has(id)) s.delete(id); else { const a = previas(q); a.forEach((x) => { l.add(x.id); s.delete(x.id); }); l.delete(id); s.add(id); p.nivel = Math.max(p.nivel, q.l || 1); if (a.length) avisa(`${a.length === 1 ? "Doy por hecha la misión anterior" : `Doy por hechas las ${a.length} misiones anteriores`}.`); }
+  p.hechas = [...l]; G.hechas = l; E.sigo[E.modo] = [...s]; guarda();
+}
+P.empezar = () => { const p = perfil(); return { h: `<div class="cab"><h1>Primeros pasos</h1><a class="btn fuerte" href="#/perfil">Listo</a></div><p class="intro">Con esto la web te enseña en cada mapa tus misiones, qué llevar y qué recoger. Se guarda solo en este navegador y vale para <b>${MODOS[E.modo]}</b>.</p>
+  <div class="pasos"><div>${ventana("1. Tu personaje", camposPMC(p))}${ventana("2. Lealtad de los comerciantes", lealtades())}</div>
+  ${ventana("3. Tu refugio", `<div class="leal">${G.h.map((h, i) => `<div class="lin"><a class="obj1" href="#/refugio"><img src="${h.img}" alt="" ${SINFOTO}><b>${esc(h.n)}</b></a><select class="nref" data-hs="${h.s}" aria-label="Nivel de ${esc(h.n)}">${[0, ...h.l.map((l) => l.l)].map((l) => `<option ${nivelH(i) === l ? "selected" : ""}>${l}</option>`).join("")}</select></div>`).join("")}</div>`)}</div>
+  <h2 class="suelto">4. Las misiones que tienes ahora</h2><p class="intro dos">Mira tu lista en el juego y pulsa «La tengo» en cada una. Damos por hechas las anteriores de su cadena. Si has terminado una cadena entera, pulsa «Hecha» en la última.</p>
+  ${filtros(fTxt("eq", "Buscar misión"), fSel("et", "Comerciante", [["", "Todos"], ...G.t.map((t, i) => [i, t.n]).filter(([i]) => G.q.some((q) => q.c === i))]))}`, lista: () => {
+    const ok = buscaTxt("eq"), s = siguiendo(), todas = [...G.q.filter(sirve), ...G.x.filter((q) => ["act", "pov", "his", "otr"].includes(q.g) && (!q.te || E.modo === "season"))], mias = todas.filter((q) => s.has(q.id));
+    const l = todas.filter((q) => !s.has(q.id) && (!V.et || q.c === +V.et) && ok(plano(q.n + " " + q.en))).sort((a, b) => hecha(a) - hecha(b) || !!a.g - !!b.g || Math.abs((a.l || 1) - p.nivel) - Math.abs((b.l || 1) - p.nivel));
+    const fila = (q) => `<div class="lin qn"><a class="obj1" href="#/mision/${q.s}"><img class="mini2" src="${imgQ(q)}" alt="" loading="lazy" ${SINFOTO}><span><b>${esc(q.n)}</b><small>${q.en !== q.n ? `<span>${esc(q.en)}</span> · ` : ""}${subQ(q)}</small></span></a><span class="chips"><button class="btn" data-latengo="${q.id}" aria-pressed="${s.has(q.id)}">La tengo</button><button class="btn" data-hecha="${q.id}" aria-pressed="${hecha(q)}">Hecha</button></span></div>`;
+    return `${mias.length ? `<h3>Las que llevas <small>${mias.length}</small></h3><div class="filasq">${mias.map(fila).join("")}</div>` : ""}<p class="cuenta">${todas.filter(hecha).length} hechas · ${mias.length} en curso</p><div class="filasq">${l.slice(0, 30).map(fila).join("")}</div>${l.length > 30 ? `<p class="nota">Hay ${l.length - 30} más: búscalas por nombre o por comerciante.</p>` : ""}`;
+  } }; };
+const camposPMC = (p) => `<div class="filtros"><label class="fsel"><span>Nivel</span><input class="campo" type="number" min="1" max="79" value="${p.nivel}" data-pf="nivel"></label><label class="fsel"><span>Facción</span><select data-pf="fac">${["", "USEC", "BEAR"].map((f) => `<option ${p.fac === f ? "selected" : ""} value="${f}">${f || "Sin elegir"}</option>`).join("")}</select></label></div>`;
+const lealtades = () => `<div class="leal">${G.t.map((t, i) => (t.l.length > 1 && t.s !== "fence" ? `<div class="lin">${cara(i)}<div class="seg niveles">${t.l.map((l) => `<button data-lt="${t.s}" data-v="${l[0]}" aria-pressed="${nivelT(i) === l[0]}">${l[0]}</button>`).join("")}</div></div>` : "")).join("")}</div>`;
 
 /* ── Refugio ── */
 P.refugio = () => {
@@ -1916,17 +1951,24 @@ const bono = ([, v, t]) => (t === "StashSize" ? num(v) + " casillas" : /Slots/.t
 const reqH = (l) => { const x = [...(l.h || []).map(([h, n]) => `<span class="${nivelH(h) >= n ? "bien" : ""}">${esc(G.h[h].n)} ${n}</span>`), ...(l.c || []).map(([t, v]) => `<span class="${nivelT(t) >= v ? "bien" : ""}">${esc(G.t[t].n)} ${num(v, 2)}</span>`), ...(l.sk || []).map(([s, n]) => `<span>${esc(s)} ${n}</span>`), l.t && `<span>${tiempo(l.t)} de obra</span>`, l.o?.length && `<span>${dinero(coste(l.o))}</span>`].filter(Boolean); return x.length ? `<p class="reqs">${x.join("")}</p>` : ""; };
 
 /* ── Mi PMC ── */
-const avance = () => { const q = G.q.filter(sirve), k = q.filter((x) => x.kp), n = (l) => l.filter(hecha).length; return barra("Misiones", n(q), q.length) + barra("Kappa", n(k), k.length) + barra("Refugio", G.h.reduce((s, h, i) => s + nivelH(i), 0), G.h.reduce((s, h) => s + h.l.length, 0)) + (G.prog ? barra("Logros", perfil().logros.length, G.prog.logros.length) : ""); };
+/** Coleccionista da el contenedor Kappa: qué pide para abrirse y cuántos objetos hay que entregar. */
+const KAPPA = '<a href="#/mision/collector">Contenedor Kappa</a>';
+function notaKappa() {
+  const c = G.q.find((q) => q.s === "collector"); if (!c) return ""; const n = previas(c).filter(sirve).length, obj = c.o.filter((o) => o.t === "giveItem").length;
+  return `<p class="nota kappa">Kappa es el contenedor seguro más grande. Lo da ${enlaceQ(c)}, que se abre en el nivel ${c.l} con estas ${n} misiones hechas${c.rc?.some((r) => r[1] === "level") ? ", lealtad 4 con los comerciantes" : ""} y buena reputación Scav. Después pide entregar ${obj} objetos. <a class="en" href="#/pendientes" data-pone="nk" data-v="1">Ver esos objetos</a></p>`;
+}
+const avance = () => { const q = G.q.filter(sirve), k = q.filter((x) => x.kp), n = (l) => l.filter(hecha).length; return barra("Misiones", n(q), q.length) + barra(KAPPA, n(k), k.length) + barra("Refugio", G.h.reduce((s, h, i) => s + nivelH(i), 0), G.h.reduce((s, h) => s + h.l.length, 0)) + (G.prog ? barra("Logros", perfil().logros.length, G.prog.logros.length) : ""); };
 P.perfil = () => {
-  const p = perfil(); return `<div class="cab"><h1>Mi PMC</h1></div><p class="intro">Se guarda en este navegador, por separado en ${Object.values(MODOS).join(", ")}. Ahora: <b>${MODOS[E.modo]}</b>.</p>
-  ${ventana("Personaje", `<div class="filtros"><label class="fsel"><span>Nivel</span><input class="campo" type="number" min="1" max="79" value="${p.nivel}" data-pf="nivel"></label><label class="fsel"><span>Facción</span><select data-pf="fac">${["", "USEC", "BEAR"].map((f) => `<option ${p.fac === f ? "selected" : ""} value="${f}">${f || "Sin elegir"}</option>`).join("")}</select></label></div>`)}
+  const p = perfil(); return `<div class="cab"><h1>Mi PMC</h1><a class="btn" href="#/empezar">Primeros pasos</a></div><p class="intro">Se guarda en este navegador, por separado en ${Object.values(MODOS).join(", ")}. Ahora: <b>${MODOS[E.modo]}</b>.</p>
+  ${ventana("Personaje", camposPMC(p))}
   <div class="bars">${avance()}</div>
   ${(() => { const l = [...G.x.filter((q) => disponible(q)), ...G.q.filter((q) => sirve(q) && disponible(q))].sort((a, b) => !!b.g - !!a.g || (b.kp || 0) - (a.kp || 0) || (a.l || 0) - (b.l || 0)).slice(0, 12); return l.length ? ventana("Lo que puedes hacer ya", tarjetasQ(l) + '<p><a class="btn" href="#/misiones" data-pone="qe" data-v="disp">Ver todas las disponibles</a></p>') : ""; })()}
-  ${ventana("Lealtad de los comerciantes", `<div class="leal">${G.t.map((t, i) => (t.l.length > 1 && t.s !== "fence" ? `<div class="lin">${cara(i)}<div class="seg niveles">${t.l.map((l) => `<button data-lt="${t.s}" data-v="${l[0]}" aria-pressed="${nivelT(i) === l[0]}">${l[0]}</button>`).join("")}</div></div>` : "")).join("")}</div>`)}
+  ${ventana("Lealtad de los comerciantes", lealtades())}
   ${ventana("Misiones por comerciante", `<div class="bars juntas">${G.t.map((t, i) => { const l = G.q.filter((q) => q.c === i && sirve(q)); return l.length ? barra(esc(t.n), l.filter(hecha).length, l.length) : ""; }).join("")}</div>`)}
   ${ventana("Copia de seguridad", `<p>Descarga tu progreso para pasarlo a otro ordenador o al móvil.</p><div class="chips"><button class="btn" data-copia="baja">Descargar progreso</button><button class="btn" data-copia="sube">Cargar un archivo</button></div>`)}`;
 };
 function copia(que) {
+  if (que === "borra") { if (confirm(tr("¿Borrar tu progreso y tus ajustes de este navegador? No se puede deshacer."))) { try { localStorage.removeItem("raidmap"); } catch { /* navegación privada */ } location.reload(); } return; }
   if (que === "baja") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ raidmap: 1, perfil: E.perfil, sigo: E.sigo })], { type: "application/json" })); a.download = "raidmap-progreso.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); return; }
   const f = Object.assign(document.createElement("input"), { type: "file", accept: ".json" });
   f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (d.raidmap !== 1 || typeof d.perfil !== "object" || !d.perfil) throw 0; E.perfil = Object.fromEntries(Object.keys(MODOS).filter((m) => d.perfil[m]).map((m) => [m, sanea(d.perfil[m])])); E.sigo = Object.fromEntries(Object.keys(MODOS).filter((m) => Array.isArray(d.sigo?.[m])).map((m) => [m, d.sigo[m].map(String)])); G.hechas = new Set(perfil().hechas); guarda(); pintaGuia(); avisa("Progreso cargado."); } catch { avisa("Ese archivo no es una copia de RAIDMAP."); } };
@@ -2240,7 +2282,7 @@ async function guiaWiki(w) {
 }
 
 /* ── Navegación de la guía ── */
-const CONPROG = new Set(["perfil", "logros", "prestigio", "habilidades", "calculadoras"]), LIBRE = new Set(["", "menu"]);
+const CONPROG = new Set(["perfil", "logros", "prestigio", "habilidades", "calculadoras"]), LIBRE = new Set(["", "menu", "privacidad"]);
 const guiaAbierta = () => document.body.classList.contains("guia");
 const dondeG = () => PADRE[rutaG.split("/")[0]] ?? rutaG.split("/")[0], titulo = (r) => MENU.find((m) => m && m[0] === r)[1];
 const enlaceM = (r, n, si) => `<a href="#/${r}" ${si ? 'aria-current="page"' : ""}>${n}</a>`;
@@ -2252,7 +2294,12 @@ function pintaMenu() {
 }
 const indice = () => `<div class="menu">${[["Explorar", ["", "jefes", "wiki"]], ...GRUPOS.filter((x) => x[1].length > 1)].map(([n, l]) => `<div><h2>${n}</h2>${l.map((r) => enlaceM(r, titulo(r))).join("")}</div>`).join("")}</div>`;
 P.menu = () => `<div class="cab"><h1>RAIDMAP</h1><select class="idioma" data-idioma aria-label="Idioma / Language / Язык">${Object.entries(LENGUA).map(([k, n]) => `<option value="${k}" ${k === E.idioma ? "selected" : ""}>${n}</option>`).join("")}</select></div>${indice()}${credito()}`;
-const credito = () => `<p class="nota credito">${IDX.built ? `Datos de ${haceRato(Date.parse(IDX.built))}. Los precios del Mercadillo se actualizan solos cada 5 minutos. ` : ""}Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Las fotos son de los autores de la wiki, con licencia <a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>. Proyecto de fans sin relación con Battlestate Games.</p>`;
+const credito = () => `<p class="nota credito">${IDX.built ? `Datos de ${haceRato(Date.parse(IDX.built))}. Los precios del Mercadillo se actualizan solos cada 5 minutos. ` : ""}Datos de <a href="https://tarkov.dev">tarkov.dev</a> y de la <a href="https://escapefromtarkov.fandom.com">wiki de la comunidad</a>. Las fotos son de los autores de la wiki, con licencia <a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>. Proyecto de fans sin relación con Battlestate Games. <a href="#/privacidad">Privacidad</a></p>`;
+P.privacidad = () => `<div class="cab"><h1>Privacidad</h1></div><div class="priv">
+  ${ventana("Lo que guarda la web", `<p>Tu nivel, tus misiones, tu refugio, lo último que has abierto y tus ajustes. Está en este navegador, no en un servidor: nadie más puede verlo y no hay cuentas ni registro.</p><p>Si borras los datos del navegador, se pierde. Puedes descargar una copia en <a class="en" href="#/perfil">Mi PMC</a>.</p><p><button class="btn" data-copia="borra">Borrar todos mis datos</button></p>`)}
+  ${ventana("Cookies y anuncios", `<p>No hay cookies propias, ni anuncios, ni perfiles de usuario. El alojamiento puede contar visitas con Cloudflare Web Analytics, que no usa cookies ni sigue a cada persona.</p>`)}
+  ${ventana("Con quién habla tu navegador", `<p>Para cargar la web tu navegador se conecta a estos servicios, que reciben tu dirección IP como cualquier página que visitas:</p><ul><li>GitHub Pages y Cloudflare: sirven la web. <a class="en" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Privacidad de GitHub</a> · <a class="en" href="https://www.cloudflare.com/privacypolicy/">Privacidad de Cloudflare</a></li><li>tarkov.dev: precios e imágenes de los objetos.</li><li>Fandom: textos y fotos de la wiki. <a class="en" href="https://www.fandom.com/privacy-policy">Privacidad de Fandom</a></li></ul>`)}
+  ${ventana("Preguntas", `<p>Escribe en la <a class="en" href="https://github.com/salmeronvictor486-lang/raidmap/issues">página del proyecto en GitHub</a>.</p>`)}</div>`;
 const alturas = {};
 async function pintaGuia(arriba) {
   const yo = ++turnoG, c = $("gcuerpo"), [pag, ...resto] = rutaG.split("/"), arg = resto.join("/");
@@ -2436,12 +2483,14 @@ async function buscaG(q) {
 function clicG(b, d) {
   if (d.act === "almapa") alMapa(E.mapa);
   else if (d.act === "reintenta") pintaGuia();
+  else if (d.act === "singuia") { E.singuia = 1; guarda(); b.closest(".nuevo").remove(); }
+  else if (d.latengo) { laTengo(d.latengo); const n = document.querySelector('[data-pf="nivel"]'); if (n) n.value = perfil().nivel; soloLista(); }
   else if (d.act === "limpia") { const c = $("gcuerpo"); c.querySelectorAll("[data-f]").forEach((x) => (V[x.dataset.f] = "")); c.querySelectorAll('.pest [data-fv][data-v=""]').forEach((x) => (V[x.dataset.fv] = "")); pintaGuia(); }
   else if (d.va) document.getElementById(d.va)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
   else if (d.fv) { V[d.fv] = d.v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); soloLista(); }
   else if (d.ord) { const [t, k] = d.ord.split(":"), s = V["t:" + t]; if (s.k === k) s.d ^= 1; else { s.k = k; s.d = ["n", "m", "c", "o", "e", "r", "cal"].includes(k) ? 0 : 1; } s.n = 60; $("glista") ? soloLista() : repinta(); }
   else if (d.mas) { V["t:" + d.mas].n += 120; $("glista") ? soloLista() : repinta(); }
-  else if (d.hecha) { marcaHecha(d.hecha); repinta(); }
+  else if (d.hecha) { marcaHecha(d.hecha); rutaG === "empezar" ? soloLista() : repinta(); }
   else if (d.sigueg) { const s = siguiendo(); s.has(d.sigueg) ? s.delete(d.sigueg) : s.add(d.sigueg); E.sigo[E.modo] = [...s]; guarda(); repinta(); }
   else if (d.tengo) { const t = perfil().tengo; t[d.tengo] = Math.max(0, (t[d.tengo] || 0) + +d.mas1); if (!t[d.tengo]) delete t[d.tengo]; guarda(); soloLista(); }
   else if (d.hn) { perfil().h[d.hn] = +d.v; guarda(); repinta(); }
@@ -2468,7 +2517,8 @@ document.addEventListener("input", (e) => {
   const d = e.target.dataset; if (e.target.id === "ui-gq") buscaG(e.target.value);
   else if (d.f) { V[d.f] = e.target.type === "checkbox" ? e.target.checked : e.target.value; for (const k in V) if (k.startsWith("t:")) V[k].n = 60; soloLista(); }
   else if (d.cal) { V[d.cal] = Math.max(1, +e.target.value || 1); const n = document.createElement("div"); n.innerHTML = $("gcuerpo").lista(); const s = "#ui-glista .datos2,#ui-glista .fsel span", a = document.querySelectorAll(s); n.querySelectorAll(".datos2,.fsel span").forEach((x, i) => (a[i].innerHTML = x.innerHTML)); }
-  else if (d.pf) { const p = perfil(); p[d.pf] = d.pf === "nivel" ? Math.min(79, Math.max(1, +e.target.value || 1)) : e.target.value; guarda(); if ($("plan") && G.q) { pintaPlan(V.portada); pintaCuentas(); } }
+  else if (d.hs) { perfil().h[d.hs] = +e.target.value; guarda(); }
+  else if (d.pf) { const p = perfil(); p[d.pf] = d.pf === "nivel" ? Math.min(79, Math.max(1, +e.target.value || 1)) : e.target.value; guarda(); if ($("plan") && G.q) { pintaPlan(V.portada); pintaCuentas(); } if (rutaG === "empezar") soloLista(); }
 });
 /* Dato del punto bajo el cursor en el gráfico de munición */
 document.addEventListener("pointerover", (e) => { const a = e.target.closest?.("[data-pun]"), o = document.querySelector(".graf.mun output"); if (!o) return; o.hidden = !a; if (a) { o.textContent = a.dataset.pun; const c = a.querySelector("circle"), v = c.ownerSVGElement.viewBox.baseVal; o.style.left = Math.min(80, Math.max(18, (c.cx.baseVal.value / v.width) * 100)) + "%"; o.style.top = `calc(${(c.cy.baseVal.value / v.height) * 100}% - 42px)`; } });

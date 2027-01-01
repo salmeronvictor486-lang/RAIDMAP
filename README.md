@@ -16,6 +16,8 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 - **Loot suelto** coloreado por valor medio, con filtro de precio y las zonas que más valen.
 - **Contenedores, llaves, interruptores, minas, morteros, BTR y francotiradores.**
 - **Misiones**: marcas las que llevas y solo ves sus objetivos. Cada una enlaza a la wiki. Además de las de tarkov.dev están las de eventos (activos y pasados), la historia, Arena, la cadena de Povodyr y las retiradas, que salen de la wiki.
+- **Primeros pasos**: nivel, lealtad, refugio y las misiones que llevas; las anteriores de cada cadena se dan por hechas.
+- **Lo que necesito**: lo que piden tus misiones y el refugio, con los mapas donde sale cada objeto, y descuentas lo que ya tienes.
 - **Eventos**: los activos, con su avance, y todos los anteriores por año.
 - **Reloj de raid** y hora de Tarkov.
 - **Tu posición por capturas**: en Chrome o Edge de PC, eliges la carpeta `Documentos\Escape from Tarkov\Screenshots` y cada captura que haces en el juego te sitúa en el mapa. Solo se leen los nombres de los archivos y no sale nada del navegador. También puedes arrastrar una captura al mapa.
@@ -29,7 +31,6 @@ Mapas interactivos y guía completa de Escape from Tarkov, en **español, inglé
 - **Antes de entrar**: en la portada y en la página de cada mapa, tus misiones disponibles allí, qué llevar y qué recoger de lo que te falta. Las misiones que el juego abre por diálogo o avance no se dan por disponibles hasta que las sigues, porque la fuente no dice qué las desbloquea.
 - **Ahora mismo**: lo que más sube y baja en el Mercadillo, reposición de comerciantes y lo último que has visto.
 - **Buscador**: `/` o `Ctrl+K`, flechas e `Intro`.
-- **Lo que necesito**: suma lo que piden tus misiones y el refugio, y descuentas lo que ya tienes.
 - **Refugio, comerciantes, trueques, fabricación y calculadoras** (comisión, beneficio, bitcoin).
 - **Jefes** (vida, zonas, equipo), **logros, prestigio, temporada y habilidades**.
 - **Wiki**: lector y buscador de la wiki de Fandom sin salir de la web. Las fotos de sitios se ven aquí; las demás se abren en Fandom, que no deja incrustarlas en otras webs.
